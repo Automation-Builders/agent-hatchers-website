@@ -20,6 +20,7 @@
  *   DemoStart       prospect submits the prototype's first screen (custom, prototype/app.js)
  *   DemoComplete    prospect reaches the hatched dashboard        (custom, prototype/app.js)
  *   BookCallClick   any "Book a call" button                      (custom, index/pricing/prototype)
+ *   GetStartedClick a prototype "Get started" button, before the sign-up handoff (custom, prototype/app.js)
  *   Lead            name + email step of the booking modal        (standard, index/pricing)
  *                   or the prototype's "where should we send it" card (prototype/app.js)
  *   Contact         the booking calendar has loaded (calendly.event_type_viewed) — "calendar

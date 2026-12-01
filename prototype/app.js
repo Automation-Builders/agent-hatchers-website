@@ -1275,7 +1275,7 @@
     const sec={label:DX_PAGE_LABEL[t]||(DX_SECTIONS.find(s=>s.k===t)||{label:'Agents'}).label};
     const foot=SHARE_TOKEN
       ?`<div class="dx-foot is-share"><span class="dx-foot-txt">Like what you see? This is what your team could look like.</span><div class="dx-foot-btns">${state.selectedImage?`<button type="button" class="dx-pill" data-action="download">${L('download')}<span>Download your image</span></button>`:''}<a class="dx-pill" href="${escapeHtml(location.pathname)}">Hatch your own agent →</a><button type="button" class="dx-pill is-white" data-action="book" data-source="share">Book a call →</button></div></div>`
-      :`<div class="dx-foot"><div class="dx-foot-btns"><button type="button" class="dx-pill" data-action="back">${L('back')}<span>Back</span></button><button type="button" class="dx-pill" data-action="reset">${L('redo')}<span>Start over</span></button><button type="button" class="dx-pill" data-action="next"><span>Connect your agent</span>${L('arrowRight')}</button>${state.selectedImage?`<button type="button" class="dx-pill" data-action="download">${L('download')}<span>Download your image</span></button>`:''}<button type="button" class="dx-pill" data-action="book" data-source="dashboard"><span>Book a call</span></button></div><button type="button" class="dx-pill is-white" data-action="trial" data-source="dashboard">Get started →</button></div>`;
+      :`<div class="dx-foot"><div class="dx-foot-btns"><button type="button" class="dx-pill" data-action="back">${L('back')}<span>Back</span></button><button type="button" class="dx-pill" data-action="reset">${L('redo')}<span>Start over</span></button><button type="button" class="dx-pill" data-action="next"><span>Connect your agent</span>${L('arrowRight')}</button>${state.selectedImage?`<button type="button" class="dx-pill" data-action="download">${L('download')}<span>Download your image</span></button>`:''}<button type="button" class="dx-pill" data-action="book" data-source="dashboard"><span>Book a call</span></button></div><button type="button" class="dx-pill is-white" data-action="get-started" data-source="dashboard">Get started →</button></div>`;
     return `<div class="dx" data-tab-on="${t}">
       <header class="dx-top">
         <button type="button" class="dx-ws" data-noop="1" aria-label="Switch workspace"><span class="dx-ws-av"><img src="${escapeHtml(yourAvatar())}" alt=""><i></i></span><span class="dx-ws-name">${escapeHtml(co())}</span>${L('upDown')}</button>
@@ -1296,9 +1296,9 @@
   function connectScreen(){
     const name=escapeHtml(state.name||'your agent');
     let panel;
-    if(state.done)panel=`<div class="ob-nobox"><span class="ob-ok">${L('check')}Connected</span><h2>${name} is connected</h2><p>Thanks, ${escapeHtml(co())}. Get started and we’ll bring ${name} online.</p><button type="button" class="ob-pill" data-action="trial" data-source="connected">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connected">Book a call</button><button type="button" class="ob-link" data-action="reset">Start over</button></div>`;
+    if(state.done)panel=`<div class="ob-nobox"><span class="ob-ok">${L('check')}Connected</span><h2>${name} is connected</h2><p>Thanks, ${escapeHtml(co())}. Get started and we’ll bring ${name} online.</p><button type="button" class="ob-pill" data-action="get-started" data-source="connected">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connected">Book a call</button><button type="button" class="ob-link" data-action="reset">Start over</button></div>`;
     else if(state.ownBox)panel=`<div class="ob-connect"><h2>Connect Your Agent</h2>${CONNECT_FIELDS.map(([id,icon,label,ph,secret])=>`<label class="ob-cf" for="${id}"><span class="ob-cf-l">${L(icon)}${label}</span><input id="${id}" type="${secret?'password':'text'}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" autocapitalize="none"></label>`).join('')}<button type="button" class="ob-save" data-action="connect-save">Save and test connection</button></div>`;
-    else panel=`<div class="ob-nobox"><h2>${name}’s computer isn’t set up yet</h2><p>Get started and ${name} moves into its own computer, ready to work. Questions first? Book a call.</p><button type="button" class="ob-pill" data-action="trial" data-source="connect">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connect">Book a call</button><button type="button" class="ob-link" data-action="own-box">I have my own box</button></div>`;
+    else panel=`<div class="ob-nobox"><h2>${name}’s computer isn’t set up yet</h2><p>Get started and ${name} moves into its own computer, ready to work. Questions first? Book a call.</p><button type="button" class="ob-pill" data-action="get-started" data-source="connect">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connect">Book a call</button><button type="button" class="ob-link" data-action="own-box">I have my own box</button></div>`;
     return `<div class="ob ob-connect-page"><header class="ob-top"><div class="ob-brand"><img src="/hatchy-pop.webp" alt=""><span>Agent Hatchers</span></div><button type="button" class="ob-link" data-action="back">${L('back')}Back to the dashboard</button></header><main class="ob-cmain"><div class="ob-chead"><img src="${escapeHtml(state.selectedImage||'/hatchy-pop.webp')}" alt=""><h1>It’s time to hatch ${name}</h1></div><div class="ob-panel">${panel}</div></main></div>`;
   }
   // ---------- Book a call (Calendly) ----------
@@ -1340,10 +1340,10 @@
   // visitor can try again or sign up without their setup; nothing is lost from this page.
   const handoffEndpoint=config.handoffEndpoint||portraitEndpoint.replace('prototype-portrait','playground-handoff');
   const SIGNUP_URL=config.signupUrl||'https://agenthatchers.ai/register?v=4';
-  let trialBusy=false;
-  async function startTrial(el,source){
-    if(trialBusy)return;trialBusy=true;
-    if(window.ahTrack)ahTrack('StartTrialClick',{source:source||'prototype'});
+  let getStartedBusy=false;
+  async function startGetStarted(el,source){
+    if(getStartedBusy)return;getStartedBusy=true;
+    if(window.ahTrack)ahTrack('GetStartedClick',{source:source||'prototype'});
     const label=el.innerHTML;el.setAttribute('aria-busy','true');el.textContent='Getting '+(state.name||'your agent')+' ready…';
     try{
       if(!captureOn||!state.sid)throw new Error('no session');
@@ -1355,7 +1355,7 @@
       if(!r.ok||!j.url)throw new Error(j.error||'handoff '+r.status);
       location.href=j.url;
     }catch(e){
-      trialBusy=false;el.removeAttribute('aria-busy');el.innerHTML=label;
+      getStartedBusy=false;el.removeAttribute('aria-busy');el.innerHTML=label;
       document.querySelectorAll('.create-pop').forEach(p=>p.remove());
       const pop=document.createElement('div');pop.className='create-pop';pop.setAttribute('role','alert');
       pop.innerHTML=`${ci.key}<span>We couldn’t bring ${escapeHtml(state.name||'your agent')} along just now. Press the button again, or <a href="${escapeHtml(SIGNUP_URL)}">sign up without it</a>.</span>`;
@@ -1405,10 +1405,10 @@
   function payPop(msg){
     document.querySelectorAll('.create-pop').forEach(p=>p.remove());
     const pop=document.createElement('div');pop.className='create-pop';
-    // Hitting a free limit is the second place the trial is offered (decision 3, 19 Nov 2026).
+    // Hitting a free limit is the second place sign-up is offered (decision 3, 19 Nov 2026).
     const offer=!VIEW_ONLY&&!!state.selectedImage;
-    pop.innerHTML=`${ci.key}<span>${escapeHtml(msg)}${offer?'<br><button type="button" class="pop-trial">Get started →</button>':''}</span>`;
-    if(offer)pop.querySelector('.pop-trial').onclick=e=>startTrial(e.currentTarget,'limit');
+    pop.innerHTML=`${ci.key}<span>${escapeHtml(msg)}${offer?'<br><button type="button" class="pop-get-started">Get started →</button>':''}</span>`;
+    if(offer)pop.querySelector('.pop-get-started').onclick=e=>startGetStarted(e.currentTarget,'limit');
     document.body.appendChild(pop);setTimeout(()=>pop.classList.add('show'),10);
     setTimeout(()=>{pop.classList.remove('show');setTimeout(()=>pop.remove(),300)},offer?9000:4600);
   }
@@ -2038,7 +2038,7 @@
       if(a==='own-box'){state.ownBox=true;render();document.getElementById('ci-base')?.focus();}
       if(a==='connect-save'){el.textContent='Connecting…';el.disabled=true;setTimeout(()=>{state.ownBox=false;state.done=true;render();celebrate();},900);}
       if(a==='book'){openBooking(el.dataset.source||'prototype')}
-      if(a==='trial'){startTrial(el,el.dataset.source||'prototype')}
+      if(a==='get-started'){startGetStarted(el,el.dataset.source||'prototype')}
       if(a==='download'){downloadPop()}
       if(a==='chat-send'){const box=document.getElementById('chat-box');const t=box?box.value.trim():'';if(!t)return;const i=state.chatActive??8;
         const FREE_TURNS=5;
