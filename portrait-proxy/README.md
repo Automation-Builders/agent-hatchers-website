@@ -122,7 +122,7 @@ shows, and nothing upstream is called.
 - **Team demos:** the sessions page's **Demo mode** button mints a signed pass
   (`GET prototype-session?key=…&by=<name>&pass=1[&hours=12]`, logged) and stores it in that
   browser: 30 days on a team member's own computer, 12 hours on someone else's. The page sends it
-  as `x-ah-pass`, also on session saves and the trial handoff, so office demos and email tests
+  as `x-ah-pass`, also on session saves and the sign-up handoff, so office demos and email tests
   aren't held by the per-IP limits. A valid pass skips every limit and the daily cap. Passes are
   signed with `STAFF_PASS_SECRET` only. Without it no pass works and everyone, team included, has
   the visitor limits. Rotating it revokes every pass. The old `?unlimited=1` switch is gone.
