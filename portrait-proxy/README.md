@@ -120,7 +120,7 @@ shows, and nothing upstream is called.
   other profiles are re-dressed in the chosen look). A kept look edit redraws the marketplace again.
   The portrait limits are sized for a visitor who uses all three hatches and all three edits.
 - **Team demos:** the sessions page's **Demo mode** button mints a signed pass
-  (`GET prototype-session?key=…&by=<name>&pass=1[&hours=12]`, logged) and stores it in that
+  (`GET prototype-session?by=<name>&pass=1[&hours=12]`, logged) and stores it in that
   browser: 30 days on a team member's own computer, 12 hours on someone else's. The page sends it
   as `x-ah-pass`, also on session saves and the sign-up handoff, so office demos and email tests
   aren't held by the per-IP limits. A valid pass skips every limit and the daily cap. Passes are
@@ -184,8 +184,9 @@ mates[2-3 catalog ids], team}`. Same model/escalation as `prototype-team.js`
 Every prototype session (business, team, hatched look, marketplace portraits, created profiles,
 chat turns — as small JPEG thumbnails, never the person's reference photo) is posted here and
 kept in a **private Vercel Blob** store under `sessions/<sid>.json`, with a summary in
-`sessions-index/`. Nothing is readable by URL: `GET ?key=<SESSIONS_KEY>` lists the summaries and
-`GET ?key=…&sid=…` returns one session, both for **agenthatchers.com/prototype/sessions.html**.
+`sessions-index/`. Nothing is readable by URL. Every keyed call sends `SESSIONS_KEY` in the `x-sessions-key`
+header; a `?key=` in the URL is refused, because URLs end up in logs and browser history.
+`GET` lists the summaries and `GET ?sid=…` returns one session, both for **agenthatchers.com/prototype/sessions.html**.
 
 Setup once: Vercel → Storage → Create **Blob** (access **Private**, tick "add a read-write
 token env var") → connect it to this project (that injects `BLOB_READ_WRITE_TOKEN`), then set
@@ -194,6 +195,14 @@ token env var") → connect it to this project (that injects `BLOB_READ_WRITE_TO
 ```bash
 cd portrait-proxy && npx vercel env add SESSIONS_KEY production && npx vercel --prod
 ```
+
+**Rotating `SESSIONS_KEY`.** Unsubscribe links in prospect emails are signed with `UNSUB_SECRET`,
+or with `SESSIONS_KEY` when that is not set (`lib/unsubscribe.js`). So set `UNSUB_SECRET` first,
+or every unsubscribe link already sent stops working:
+1. If `UNSUB_SECRET` is not set in Vercel, set it to the **current** `SESSIONS_KEY` value (copy it
+   inside Vercel; don't paste it anywhere else).
+2. Set `SESSIONS_KEY` to a new random value of 32+ characters, save it in 1Password, and redeploy.
+3. Tell the team: each browser asks for the new key once on the sessions page.
 
 ### Slack ping on a finished hatch
 
@@ -207,15 +216,15 @@ Each card on the sessions page has a `⋯` menu: **Open dashboard** loads that p
 session into the prototype at `/prototype/?session=<sid>` (read-only review mode — nothing is
 saved back, generated or counted; the sessions key comes from the browser's localStorage), and
 **Delete session…** removes it. The key is shared, so the page asks for **your name** (top-left,
-remembered per browser): `DELETE ?key=…&sid=…&by=<name>` is refused without one. Every delete
+remembered per browser): `DELETE ?sid=…&by=<name>` is refused without one. Every delete
 and every dashboard open is written to `sessions-log/<time>-<action>-<sid>.json` with the name,
-IP and browser, shown under **Activity** at the bottom of the sessions page (`GET ?key=…&log=1`),
+IP and browser, shown under **Activity** at the bottom of the sessions page (`GET ?log=1`),
 and deletes also post to the Slack webhook.
 
 ### Share links — sending a hatched dashboard to the prospect (build 62, Sep 2026)
 
 The sessions page's `⋯` menu has **Share with the prospect…**: it `PATCH`es
-`?key=…&sid=…&by=<name>&share=1`, the function mints an 18-byte random token
+`?sid=…&by=<name>&share=1`, the function mints an 18-byte random token
 (`sessions-share/<token>.json → { sid }`, also stored on the session's index) and the page
 copies `https://agenthatchers.com/prototype/?share=<token>` to the clipboard. That link is
 **public** — no key, no prompt — and opens exactly that one saved dashboard read-only (same
@@ -227,9 +236,9 @@ back. A token can only ever read the session it points at — never the list, lo
 
 Deletes are soft: the two blobs move to `sessions-trash/` and `sessions-trash-index/` (with
 `deletedAt`/`deletedBy`), an **Undo** toast appears on the page, and the **Trash** panel lists
-what's recoverable with a Restore button (`PUT ?key=…&sid=…&by=<name>`, also logged and pinged).
+what's recoverable with a Restore button (`PUT ?sid=…&by=<name>`, also logged and pinged).
 Anything older than `TRASH_DAYS` (default 30) is purged the next time the trash is listed
-(`GET ?key=…&trash=1`).
+(`GET ?trash=1`).
 
 ## `api/playground-handoff.js` — playground to sign-up (Nov 2026)
 

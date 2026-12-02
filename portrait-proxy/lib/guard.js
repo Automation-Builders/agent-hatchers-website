@@ -147,7 +147,7 @@ export function subjectOf(req) {
 
 // ---------- staff pass ----------
 const PASS_HOURS = 30 * 24;
-// Its own secret, never SESSIONS_KEY (which travels in query strings). Without it no pass is
+// Its own secret, never SESSIONS_KEY (a shared key the whole team types). Without it no pass is
 // minted or accepted, and the limits apply to everyone, team included.
 const passSecret = () => {
   const s = process.env.STAFF_PASS_SECRET || '';

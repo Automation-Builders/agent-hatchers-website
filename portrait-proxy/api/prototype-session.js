@@ -1,15 +1,16 @@
 // Vercel serverless function: keep a copy of each prospect's prototype session in Vercel Blob
 // so the team can look at what people hatched, and list them for the sessions page.
 //   POST <snapshot JSON>            → stores sessions/<sid>.json + a small sessions-index/<sid>.json
-//   GET  ?key=<SESSIONS_KEY>        → { sessions:[index summaries…], count }
-//   GET  ?key=<SESSIONS_KEY>&sid=…  → the full session snapshot
-//   GET  ?key=…&sid=…&view=1&by=<name> → same, and logs that <name> opened that dashboard
-//   GET  ?key=…&log=1              → { log:[…] } who deleted / opened what (newest first)
-//   DELETE ?key=…&sid=…&by=<name>  → moves that session to the trash; refused without a name; logged + Slack
-//   PUT  ?key=…&sid=…&by=<name>    → restores it from the trash (logged + Slack)
-//   GET  ?key=…&trash=1            → { trash:[…] } what can still be restored (kept TRASH_DAYS, then purged)
-//   PATCH ?key=…&sid=…&by=<name>&share=1 → mints (or returns) that session's share token; logged
-//   PATCH ?key=…&sid=…&by=<name>&share=0 → revokes it (the link stops working); logged
+// Every keyed call sends the key in the `x-sessions-key` header (a `?key=` in the URL is refused).
+//   GET                             → { sessions:[index summaries…], count }
+//   GET  ?sid=…                     → the full session snapshot
+//   GET  ?sid=…&view=1&by=<name> → same, and logs that <name> opened that dashboard
+//   GET  ?log=1                    → { log:[…] } who deleted / opened what (newest first)
+//   DELETE ?sid=…&by=<name>  → moves that session to the trash; refused without a name; logged + Slack
+//   PUT  ?sid=…&by=<name>    → restores it from the trash (logged + Slack)
+//   GET  ?trash=1                  → { trash:[…] } what can still be restored (kept TRASH_DAYS, then purged)
+//   PATCH ?sid=…&by=<name>&share=1 → mints (or returns) that session's share token; logged
+//   PATCH ?sid=…&by=<name>&share=0 → revokes it (the link stops working); logged
 //   GET  ?share=<token>             → PUBLIC, no key: the full snapshot for /prototype/?share=<token>,
 //                                    counted + logged as a view, Slack-pinged at most once an hour
 // Share links are how the team sends a hatched dashboard to the prospect: the token is 18 random
@@ -27,7 +28,7 @@
 // or SLACK_WEBHOOK_URL (legacy incoming webhook) to get pings on new sessions, hatches and connections.
 // SLACK_CHANNEL defaults to C0CCA9T995K when using the bot token.
 import { put, list, get, del } from '@vercel/blob';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { sendAgentEmail, emailKey } from '../lib/agent-email.js';
 import { unsubUrl, unsubPath } from '../lib/unsubscribe.js';
 import { upsertContact, contactUnsubscribed } from '../lib/resend-contacts.js';
@@ -157,6 +158,21 @@ async function mailAgentLink(index, req) {
   index.mailed = { at: Date.now(), ok: r.sent, reason: r.sent ? '' : r.reason };
   if (r.sent) { try { await putJson(mailKey, { at: Date.now(), sid: index.sid }); } catch { /* the email still went */ } }
 }
+// The sessions key travels only in the `x-sessions-key` header, never in the URL: query strings
+// end up in Vercel's request logs, proxies and browser history (security review, 2 Dec 2026).
+// Answers null when the key is right, or the [status, error] to send.
+function keyRefusal(req) {
+  if (req.query && req.query.key) return [400, 'Send the sessions key in the x-sessions-key header, not the URL'];
+  const want = process.env.SESSIONS_KEY || '';
+  if (!want) return [500, 'SESSIONS_KEY is not set'];
+  const given = String(req.headers['x-sessions-key'] || '');
+  // Compare digests so the check takes the same time whatever the length or content.
+  const a = createHash('sha256').update(given).digest();
+  const b = createHash('sha256').update(want).digest();
+  if (!given || !timingSafeEqual(a, b)) return [401, 'Wrong key'];
+  return null;
+}
+
 async function readJson(pathname) {
   const r = await get(pathname, { access: 'private', useCache: false });
   if (!r || r.statusCode !== 200 || !r.stream) return null;
@@ -198,9 +214,7 @@ export default async function handler(req, res) {
       } catch (e) { res.status(502).json({ error: 'Could not read this preview: ' + (e && e.message) }); }
       return;
     }
-    const key = (req.query && req.query.key) || req.headers['x-sessions-key'] || '';
-    if (!process.env.SESSIONS_KEY) { res.status(500).json({ error: 'SESSIONS_KEY is not set' }); return; }
-    if (!key || key !== process.env.SESSIONS_KEY) { res.status(401).json({ error: 'Wrong key' }); return; }
+    { const refused = keyRefusal(req); if (refused) { res.status(refused[0]).json({ error: refused[1] }); return; } }
     // Demo pass for the team: lifts the playground's free limits in the browser that holds it
     // (lib/guard.js verifies it on every call). Minted from the sessions page; logged.
     if (req.query && req.query.pass) {
@@ -259,8 +273,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'DELETE') {
-    const key = (req.query && req.query.key) || req.headers['x-sessions-key'] || '';
-    if (!process.env.SESSIONS_KEY || key !== process.env.SESSIONS_KEY) { res.status(401).json({ error: 'Wrong key' }); return; }
+    { const refused = keyRefusal(req); if (refused) { res.status(refused[0]).json({ error: refused[1] }); return; } }
     const sid = clean(req.query && req.query.sid, 64);
     if (!/^[a-z0-9-]{8,64}$/i.test(sid)) { res.status(400).json({ error: 'Bad session id' }); return; }
     const { by, ip } = actor(req);
@@ -284,8 +297,7 @@ export default async function handler(req, res) {
     return;
   }
   if (req.method === 'PATCH') {
-    const key = (req.query && req.query.key) || req.headers['x-sessions-key'] || '';
-    if (!process.env.SESSIONS_KEY || key !== process.env.SESSIONS_KEY) { res.status(401).json({ error: 'Wrong key' }); return; }
+    { const refused = keyRefusal(req); if (refused) { res.status(refused[0]).json({ error: refused[1] }); return; } }
     const sid = clean(req.query && req.query.sid, 64);
     if (!/^[a-z0-9-]{8,64}$/i.test(sid)) { res.status(400).json({ error: 'Bad session id' }); return; }
     const { by } = actor(req);
@@ -315,8 +327,7 @@ export default async function handler(req, res) {
     return;
   }
   if (req.method === 'PUT') {
-    const key = (req.query && req.query.key) || req.headers['x-sessions-key'] || '';
-    if (!process.env.SESSIONS_KEY || key !== process.env.SESSIONS_KEY) { res.status(401).json({ error: 'Wrong key' }); return; }
+    { const refused = keyRefusal(req); if (refused) { res.status(refused[0]).json({ error: refused[1] }); return; } }
     const sid = clean(req.query && req.query.sid, 64);
     if (!/^[a-z0-9-]{8,64}$/i.test(sid)) { res.status(400).json({ error: 'Bad session id' }); return; }
     const { by } = actor(req);
