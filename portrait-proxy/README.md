@@ -196,6 +196,14 @@ token env var") → connect it to this project (that injects `BLOB_READ_WRITE_TO
 cd portrait-proxy && npx vercel env add SESSIONS_KEY production && npx vercel --prod
 ```
 
+**Rotating `SESSIONS_KEY`.** Unsubscribe links in prospect emails are signed with `UNSUB_SECRET`,
+or with `SESSIONS_KEY` when that is not set (`lib/unsubscribe.js`). So set `UNSUB_SECRET` first,
+or every unsubscribe link already sent stops working:
+1. If `UNSUB_SECRET` is not set in Vercel, set it to the **current** `SESSIONS_KEY` value (copy it
+   inside Vercel; don't paste it anywhere else).
+2. Set `SESSIONS_KEY` to a new random value of 32+ characters, save it in 1Password, and redeploy.
+3. Tell the team: each browser asks for the new key once on the sessions page.
+
 ### Slack ping on a finished hatch
 
 Set `SLACK_WEBHOOK_URL` to a Slack *incoming webhook* URL and the session function posts to that
