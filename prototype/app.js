@@ -509,8 +509,8 @@
     if(!share&&!key)return fail('No sessions key — open the sessions page, enter the key, then come back.');
     let d;
     try{
-      const url=share?`${sessionEndpoint}?share=${encodeURIComponent(SHARE_TOKEN)}`:`${sessionEndpoint}?key=${encodeURIComponent(key)}&sid=${encodeURIComponent(REVIEW_SID)}&view=1&by=${encodeURIComponent(by)}`;
-      const r=await fetch(url,{cache:'no-store'});
+      const url=share?`${sessionEndpoint}?share=${encodeURIComponent(SHARE_TOKEN)}`:`${sessionEndpoint}?sid=${encodeURIComponent(REVIEW_SID)}&view=1&by=${encodeURIComponent(by)}`;
+      const r=await fetch(url,share?{cache:'no-store'}:{cache:'no-store',headers:{'x-sessions-key':key}});
       if(!r.ok){if(share)throw new Error(r.status===404||r.status===400?'This preview link isn’t active any more — ask Agent Hatchers for a fresh one.':'We couldn’t open this preview right now (HTTP '+r.status+'). Try again in a moment.');throw new Error(r.status===401?'wrong sessions key':r.status===404?'it has been deleted':'HTTP '+r.status);}
       d=await r.json();
     }
