@@ -1,11 +1,11 @@
-// Walks the build-96 onboarding: business-type tiles (or "Something else" + a typed description),
+// Walks the build-98 onboarding: the business-type list (or the write-your-own row underneath),
 // then one question per card — team size → where the time goes → company + website → tools →
 // agent name → look. Stops on the look question unless `generate` is set, or earlier at `stopAt`.
 // Research starts when the "where the time goes" card is continued.
 async function walkWizard(page,{type,biz,size='2–5',pains=[],company='Test Co',site='',tools=[],name='Pip',look='',stopAt,generate=false}={}){
   await page.waitForSelector('[data-biz-type]');
   if(type)await page.click(`[data-biz-type="${type}"]`);
-  else{await page.click('[data-biz-type="other"]');await page.fill('#biz-intro',biz);await page.click('[data-action="team"]');}
+  else{await page.fill('#biz-intro',biz);await page.click('[data-action="team"]');}   // the write-your-own row
   const at=async q=>{await page.waitForSelector(`.wz[data-q="${q}"]`);return stopAt===q;};
   if(await at('size'))return;
   await page.click(`[data-size="${size}"]`);
