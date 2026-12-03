@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 99 (3 Dec): onboarding (steps 0–3) wears the main site's paper/ink look — Instrument Serif questions, Space Mono labels, Hatch Blue — with formal copy; systems and style questions are vertical lists too. The dashboard stays dark.
+
 Build 98 (3 Dec): answers as a vertical numbered list with a write-your-own row underneath (first screen, team size, where the time goes).
 
 Build 97 (3 Dec): first screen cut to five professional-services tiles plus "Something else" (health clinics and recruitment dropped for now).
