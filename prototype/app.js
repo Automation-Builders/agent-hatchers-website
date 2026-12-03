@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 96;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 97;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -663,21 +663,15 @@
     users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>'
   });
-  // The businesses we build for (Dec 2026: health clinics and professional services). One tap
+  // The businesses we build for (Dec 2026: professional services first — five tiles, and anything
+  // else is typed under "Something else"). One tap
   // picks the business AND its industry, so nothing has to be typed to get started.
   const BIZ_TYPES=[
-    {g:'Health clinics',id:'dental',label:'Dental clinic',biz:'dental clinic',ind:'Health & wellness',ic:'dental'},
-    {g:'Health clinics',id:'physio',label:'Physiotherapy',biz:'physiotherapy clinic',ind:'Health & wellness',ic:'physio'},
-    {g:'Health clinics',id:'gp',label:'GP / medical',biz:'GP medical practice',ind:'Health & wellness',ic:'Health & wellness'},
-    {g:'Health clinics',id:'allied',label:'Allied health',biz:'allied health clinic (chiro, podiatry, psychology)',ind:'Health & wellness',ic:'heart'},
-    {g:'Health clinics',id:'vet',label:'Vet clinic',biz:'veterinary clinic',ind:'Health & wellness',ic:'paw'},
-    {g:'Health clinics',id:'skin',label:'Skin & beauty clinic',biz:'cosmetic and skin clinic',ind:'Health & wellness',ic:'other'},
     {g:'Professional services',id:'accounting',label:'Accounting firm',biz:'accounting and bookkeeping firm',ind:'Financial services',ic:'calc'},
     {g:'Professional services',id:'law',label:'Law firm',biz:'law firm',ind:'Legal & professional services',ic:'Legal & professional services'},
     {g:'Professional services',id:'mortgage',label:'Mortgage broker',biz:'mortgage broking business',ind:'Financial services',ic:'piggy'},
     {g:'Professional services',id:'planner',label:'Financial planner',biz:'financial planning practice',ind:'Financial services',ic:'trend'},
-    {g:'Professional services',id:'realestate',label:'Real estate agency',biz:'real estate agency',ind:'Real estate',ic:'Real estate'},
-    {g:'Professional services',id:'recruitment',label:'Recruitment agency',biz:'recruitment agency',ind:'Legal & professional services',ic:'users'}
+    {g:'Professional services',id:'realestate',label:'Real estate',biz:'real estate agency',ind:'Real estate',ic:'Real estate'}
   ];
   const bizType=()=>BIZ_TYPES.find(t=>t.id===state.bizType)||null;
   const bizGroup=()=>{const t=bizType();return t?t.g:(guessIndustry(state.biz)==='Health & wellness'?'Health clinics':'');};
@@ -715,11 +709,11 @@
   }
   function refreshWzTeam(){const el=root.querySelector('.wz-team');if(el){el.innerHTML=wzTeamHtml();el.classList.toggle('is-done',!state.teamBusy&&!!state.team);}}
   function welcome(){
-    let k=0;
-    const groups=[...new Set(BIZ_TYPES.map(t=>t.g))].map(g=>`<div class="wz-group"><h2 class="wz-gh">${g}</h2><div class="wz-grid is-types">${BIZ_TYPES.filter(t=>t.g===g).map(t=>`<button type="button" class="wz-tile${state.bizType===t.id?' is-on':''}" style="--i:${k++}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}">${wzIcon(t.ic)}<span>${escapeHtml(t.label)}</span></button>`).join('')}</div></div>`).join('');
     const other=state.bizType==='other'||(!!state.biz&&!state.bizType);
+    const tiles=BIZ_TYPES.map((t,k)=>`<button type="button" class="wz-tile${state.bizType===t.id?' is-on':''}" style="--i:${k}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}">${wzIcon(t.ic)}<span>${escapeHtml(t.label)}</span></button>`).join('')
+      +`<button type="button" class="wz-tile is-else${other?' is-on':''}" style="--i:${BIZ_TYPES.length}" data-biz-type="other" aria-pressed="${other}">${wzIcon('pencil')}<span>Something else</span></button>`;
     const form=`<form class="wz-prompt" id="wz-prompt" novalidate${other?'':' hidden'}><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a travel agency" value="${other?escapeHtml(state.biz):''}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
-    return screen({cls:'is-intro wz-intro',title:'What type of business do you run?',sub:'Tap one. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="wz-types">${groups}<button type="button" class="wz-else${other?' is-on':''}" data-biz-type="other">${wzIcon('pencil')}<span>Something else? Describe it</span></button>${form}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
+    return screen({cls:'is-intro wz-intro',title:'What type of business do you run?',sub:'Tap one. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="wz-types"><div class="wz-grid is-types">${tiles}</div>${form}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
   }
   function wizardBody(q){
     let k=0;

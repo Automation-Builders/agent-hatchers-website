@@ -1911,3 +1911,9 @@ body.wz-on .rs-pop{display:none}   /* the card's own research line takes over wh
 .ob .wz-grid.is-pains{grid-template-columns:repeat(2,1fr)}
 .ob .wz-grid.is-pains .wz-tile{min-height:52px;padding-right:28px}
 .ob .wz-pulse.is-idle{animation:none;background:var(--v4-faint)}
+/* build 97: five professional-services tiles + "Something else" as the sixth */
+.ob .wz-types{max-width:680px}
+.ob .wz-grid.is-types .wz-tile{min-height:76px;font-size:16px}
+.ob .wz-grid.is-types .wz-tile.is-else{border-style:dashed;border-color:rgba(255,255,255,.18);background:transparent;color:var(--v4-fg-2)}
+.ob .wz-grid.is-types .wz-tile.is-else.is-on{border-color:var(--sky);color:var(--v4-fg)}
+.ob .wz-intro::before{top:90px;height:380px}
