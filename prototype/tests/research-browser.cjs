@@ -2,11 +2,12 @@
 //  1. a slow research answer was thrown away when "Type of company" no longer matched the intro
 //     answer word for word, leaving the stock team;
 //  2. a first run that failed was never retried, even once the company name was known.
-//  3. (Dec 2026) research starts while step 1 is being filled in; pressing Next must reuse that
+//  3. (Dec 2026, build 94) research starts on the first answer; the rest of the wizard must reuse that
 //     run rather than start a second one.
 // Serve the repo root at PROTOTYPE_TEST_URL (default http://127.0.0.1:8768). No remote calls.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {walkWizard}=require('./wizard-helper.cjs');
 const ROLES=[['support','Booking Change Agent'],['sales','Group Quote Agent'],['documents','Itinerary Pack Agent'],['invoices','Supplier Payment Agent'],['marketing','Deal Alert Agent'],['website','Fare Page Agent']];
 const team=()=>({intro:'You juggle fares and changes all week.',researched:true,team:ROLES.map(([id,name])=>({id,name,does:`Handles your ${name.toLowerCase()} work.`,job:'does the job'})),more:[]});
 (async()=>{
@@ -29,20 +30,23 @@ const team=()=>({intro:'You juggle fares and changes all week.',researched:true,
         if(url.pathname==='/prototype/app.js'){const r=await route.fetch();let s=await r.text();s=s.replace('  root.dataset.build=BUILD;','  window.testApp={state};\n  root.dataset.build=BUILD;');return route.fulfill({response:r,body:s});}
         return route.continue();
       });
-      await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
+      await page.goto(origin+'/prototype/');
       const long='Y Travels is a family-run travel agency in Brisbane booking group tours and cruises';   // over 60 characters
-      await page.fill('#biz-co','Y Travels');await page.fill('#biz-intro',long);
-      if(mode==='slow'){await page.waitForTimeout(2000);assert.equal(asks.length,1,'research started before Next');}
-      await page.click('[data-action="team"]');
-      await page.waitForSelector('#agent-name');
+      // Research starts on the very first answer, before the wizard's other questions.
+      await walkWizard(page,{biz:long,stopAt:'industry'});
+      await page.waitForTimeout(300);assert.equal(asks.length,1,'research started on the first answer');
       if(mode==='fail-then-ok')await page.waitForFunction(()=>window.testApp.state.team&&window.testApp.state.team.source==='fallback',null,{timeout:15000});
-      await page.fill('#agent-name','Yara');
+      await page.click('[data-industry="Hospitality"]');await page.waitForSelector('#biz-co');
+      await page.fill('#biz-co','Y Travels');await page.click('[data-action="wz-next"]');
+      await page.click('[data-action="wz-skip"]');await page.click('[data-action="wz-next"]');
+      await page.fill('#agent-name','Yara');await page.click('[data-action="wz-next"]');
+      if(mode==='slow')assert.equal(asks.length,1,'industry, company and tools did not start another run');
       await page.click('[data-action="generate"]');
       await page.waitForFunction(()=>{const t=window.testApp.state.team;return t&&!window.testApp.state.teamBusy&&t.source!=='fallback';},null,{timeout:20000});
       const t=await page.evaluate(()=>window.testApp.state.team);
       assert.equal(t.agents.support.name,'Booking Change Agent');
       if(mode==='fail-then-ok')assert.equal(asks.at(-1).company,'Y Travels','the retry knows the company');
-      if(mode==='slow')assert.equal(asks.length,1,'Next reused the early run');
+      if(mode==='slow')assert.equal(asks.length,1,'the wizard reused the early run');
       assert.deepEqual(errors,[]);
       console.log(JSON.stringify({mode,asks:asks.length,team:Object.values(t.agents).map(a=>a.name)}));
       await context.close();

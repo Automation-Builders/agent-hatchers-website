@@ -6,6 +6,7 @@
 // pickable, and a retry that works must hatch normally.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {walkWizard}=require('./wizard-helper.cjs');
 const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 (async()=>{
   const origin=process.env.PROTOTYPE_TEST_URL||'http://127.0.0.1:8768';
@@ -23,11 +24,8 @@ const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAA
         if(/prototype-session/.test(u.pathname))return route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});
         if(/prototype-verify/.test(u.pathname))return route.fulfill({status:503,contentType:'application/json',body:'{"ok":false,"error":"not-configured"}'});   // code service off: let through
         return route.fulfill({status:400,contentType:'application/json',body:'{}'});});
-      await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-      await page.fill('#biz-co','Fly Co');await page.fill('#biz-intro','small travel agency');
-      await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
-      await page.fill('#agent-name','Traveley');await page.fill('#agent-look','like an airplane');
-      await page.click('[data-action="generate"]');
+      await page.goto(origin+'/prototype/');
+      await walkWizard(page,{biz:'small travel agency',company:'Fly Co',name:'Traveley',look:'like an airplane',generate:true});
       await page.fill('#who-name','Test Person');await page.fill('#who-email','test@example.com');await page.click('.who-btn');
       await page.waitForFunction(()=>document.querySelectorAll('.egg-cell.is-failed').length===3,null,{timeout:30000});
       assert.equal(await page.locator('.egg-cell.is-failed').count(),3,'all three designs show as not drawn');

@@ -7,6 +7,7 @@
 // verified with a 6-digit code first; if the code service is down the prospect is let through.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {walkWizard}=require('./wizard-helper.cjs');
 (async()=>{
   const origin=process.env.PROTOTYPE_TEST_URL||'http://127.0.0.1:8768';
   const shot=process.env.SHOT||'';
@@ -27,11 +28,8 @@ const assert=require('node:assert/strict');
       // the gate needs the portrait call to succeed.
       if(/prototype-portrait/.test(u.pathname))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='})});
       return route.fulfill({status:400,contentType:'application/json',body:'{}'});});
-    await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-    await page.fill('#biz-co','Pipe Pros');await page.fill('#biz-intro','small Brisbane plumbing business');
-    await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
-    await page.fill('#agent-name','Pip');await page.fill('#agent-look','a robot plumber with a wrench');
-    await page.click('[data-action="generate"]');
+    await page.goto(origin+'/prototype/');
+    await walkWizard(page,{biz:'small Brisbane plumbing business',company:'Pipe Pros',name:'Pip',look:'a robot plumber with a wrench',generate:true});
     await page.waitForSelector('#who-card');
     assert.ok(await page.$('.hatch-row.is-veiled'),'designs start veiled');
     await page.waitForSelector('.egg-cell.is-ready',{timeout:20000});await page.waitForTimeout(1500);

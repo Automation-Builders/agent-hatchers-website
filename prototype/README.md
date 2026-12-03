@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 94 (3 Dec): onboarding rebuilt as a one-box first screen plus a one-question-per-screen wizard (after tutero.ai); research starts on the first answer.
+
 Build 92 (24 Nov): a tab closed while the team research was running asks again on reload, instead of keeping the stock names for good.
 
 Build 91 (24 Nov): dashboard cards use chroma-key cut-outs on dark surfaces, including the prospect’s own agent. Saved market and profile portraits keep transparency with WebP (PNG fallback).
@@ -10,14 +12,16 @@ Build 91 (24 Nov): dashboard cards use chroma-key cut-outs on dark surfaces, inc
 
 Every page runs the same hatching experience (shared code in `app.js` / `styles.css`):
 
-1. **What can our agents do for you?** — company name, industry, what the business does,
-   website and tools. Written for people who have never used an AI agent. The team research
-   starts **while this screen is being filled in** (`warmResearch` in `app.js`: on the industry
-   pick, ~1.4s after the description stops changing, on website change; at most 4 runs per
-   load), and Next reuses that run unless the answers changed. (The separate "Your team" screen
-   was removed in September; the researched team shows up in the dashboard.)
-2. **Design your agent** — agent name and the look (description, photo or website brand). It no
-   longer asks the type of company again (Dec 2026).
+1. **What does your business do?** (build 94, Dec 2026, modelled on tutero.ai's first-run
+   flow) — one question and one prompt box (with mic and send), three tappable examples and
+   "More ideas". Sending it **starts the team research at once** (`startResearch` in `app.js`).
+2. **The wizard** — one question per card, Hatchy asking in a speech bubble, a progress bar and
+   back arrow on top, the business text pinned top right (`WQ` / `wizardBody` / `wizardNext`):
+   industry (tiles; our guess from their words is pre-highlighted and one tap moves on) →
+   company name → website (skippable; a new website is the only answer that starts a second
+   research run) → tools (logo tiles, plus a free-text one) → agent name (with suggestions) →
+   look (style tiles, or describe it, or a photo / website brand) → **Hatch 3 designs**. Answers
+   are saved as they're typed and survive Back and reload (`state.q` is the question).
 3. **Hatch** — three eggs hatch into three different designs behind frosted glass until the
    prospect **verifies their email** (Dec 2026): name + email → "Email me a code" → the 6-digit
    code from `portrait-proxy/api/prototype-verify` → the veil lifts and they pick a design. The
