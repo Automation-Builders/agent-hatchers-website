@@ -174,7 +174,7 @@ class PrototypeContractTests(unittest.TestCase):
     def test_first_screen_asks_which_tools_and_profiles_lead_with_them(self):
         # The intro asks for the company's tools; both agent modals split connections into
         # "Your tools" then "Other connections available"; the answer is saved and captured.
-        self.assertIn("ask:'Which systems does your firm use?'", self.app)
+        self.assertIn("ask:'What do you use?'", self.app)
         self.assertIn("const WQ=['size','pains','company','tools','name','look'];", self.app)
         self.assertIn("Other connections available", self.app)
         self.assertEqual(self.app.count("mcpSection("), 3)   # definition + both modals

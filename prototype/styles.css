@@ -2053,3 +2053,5 @@ body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(-
 .ob .hatch-card .egg-cell{flex:1 1 0;min-width:0;padding:8px 4px 6px}
 .ob .hatch-card .hx6{width:100%;max-width:170px}
 .ob .hatch-card .hatch-number{text-align:center}
+/* Emoji beside each onboarding answer (build 104) — plain emoji, no tile behind it */
+.wz-emo{flex:0 0 26px;width:26px;display:grid;place-items:center;font-size:20px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
