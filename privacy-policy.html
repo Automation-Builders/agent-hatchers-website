@@ -1337,7 +1337,7 @@ html.lenis,html.lenis body{height:auto;}
   <div class="legal-header">
     <div class="eyebrow">Legal</div>
     <h1>Privacy <span class="grad-text">Policy</span></h1>
-    <p>Last updated: 27 November 2026 &nbsp;·&nbsp; Agent Hatchers Pty Ltd ACN 690 308 242</p>
+    <p>Last updated: 3 December 2026 &nbsp;·&nbsp; Agent Hatchers Pty Ltd ACN 690 308 242</p>
   </div>
 
   <div class="legal-body">
@@ -1414,8 +1414,9 @@ html.lenis,html.lenis body{height:auto;}
     <section>
       <h2>5. Data Logging, Storage, and Maintenance Records</h2>
       <h3>5.1 Data Logging and Storage</h3>
-      <p>When we set up your Platform, it runs on a dedicated Linode server that we operate for your business alone, with a private Google Cloud Storage bucket for your business that sits in our Google Cloud account. These store the content your agents work with (for example documents, emails and files you connect or upload) and the agents' working memory (the notes, preferences and history that let them do the job consistently). Your team's profile pictures are kept in a separate bucket that can be viewed publicly, so your sign-in page can show them before anyone signs in.</p>
-      <p>We keep this information for as long as you use the service. If you leave, you can request a support-assisted handover of your data and Agent configuration within the exit period in our <a href="terms-of-service.html">Terms of Service</a>. A handover does not include server handover or migration. We then delete your server and storage as described in those Terms. Recovery images held by our hosting provider may remain for up to 21 days after deletion, and deleted storage data may remain recoverable for our storage provider's soft-delete period. Billing and account records are kept where the law requires.</p>
+      <p>We offer two plans: Small (cloud-hosted, run by us) and Large (self-hosted, on your own hardware). On the Small plan, your Platform runs on a dedicated Linode server that we operate for your business alone, with a private Google Cloud Storage bucket for your business that sits in our Google Cloud account. These store the content your agents work with (for example documents, emails and files you connect or upload) and the agents' working memory (the notes, preferences and history that let them do the job consistently). Your team's profile pictures are kept in a separate bucket that can be viewed publicly, so your sign-in page can show them before anyone signs in.</p>
+      <p>On the Small plan, we keep this information for as long as you use the service. If you leave, you can request a support-assisted handover of your data and Agent configuration within the exit period in our <a href="terms-of-service.html">Terms of Service</a>. A handover does not include server handover or migration. We then delete your server and storage as described in those Terms. Recovery images held by our hosting provider may remain for up to 21 days after deletion, and deleted storage data may remain recoverable for our storage provider's soft-delete period. Billing and account records are kept where the law requires.</p>
+      <p>On the Large plan, your Platform runs on hardware you own, with storage in your own Google Cloud or Microsoft Azure bucket, and your agents' memory is stored in your own GitHub account. That information stays in your systems, and you decide how long it is kept. We can see it only while you give us access to your server, for example during setup or when you ask us for support.</p>
       <p>When you connect an app you already use (such as your email, CRM or accounting software), the data in that app stays there under that app's own terms. Your Agents read or change it only with the permissions approved for that connection, and anything they bring into the Platform is stored on your server.</p>
       <p>We also keep administrative records (billing, accounts and projects).</p>
       <h3>5.2 Internal Maintenance Records</h3>
@@ -1441,13 +1442,14 @@ html.lenis,html.lenis body{height:auto;}
       <h2>7. Security and Compliance</h2>
       <p>The company applies reasonable technical and organisational measures to protect information from misuse, loss, or unauthorised access.</p>
       <p>Security also depends on the safeguards of our service providers and of the apps you connect. We recommend you review the privacy and security documentation of the apps you connect.</p>
-      <p>Your server's disk and your storage are encrypted at rest. Our team reaches your server only over a private, encrypted network, using individual non-administrator accounts, and each connection is logged with who connected, from which device and when. Data sent to AI providers and connected apps is protected by those services' own security, such as HTTPS.</p>
-      <p>A small, named group of our support staff can access your server when needed to provide support. We access only what is needed for that work, and we ask for your approval before looking at the content of your data, except in urgent security or outage situations, which we explain afterwards. Our <a href="terms-of-service.html">Terms of Service</a> (clause 5.4) set out how this works.</p>
+      <p>On the Small plan, your server's disk and your storage are encrypted at rest. Our team reaches your server only over a private, encrypted network, using individual non-administrator accounts, and each connection is logged with who connected, from which device and when. Data sent to AI providers and connected apps is protected by those services' own security, such as HTTPS.</p>
+      <p>On the Small plan, a small, named group of our support staff can access your server when needed to provide support. We access only what is needed for that work, and we ask for your approval before looking at the content of your data, except in urgent security or outage situations, which we explain afterwards. Our <a href="terms-of-service.html">Terms of Service</a> (clause 5.4) set out how this works.</p>
+      <p>On the Large plan, you control who can connect to your server. We connect during setup, and after that only when you allow it. The same rules apply whenever you give us access, and the record of our connections is kept on your own network (Terms of Service clause 15).</p>
     </section>
 
     <section>
       <h2>8. International Data Transfers</h2>
-      <p>Your business's server and storage are in Sydney, Australia (see our <a href="providers.html">service providers page</a>). Some information is processed outside Australia, mainly in the United States:</p>
+      <p>On the Small plan, your business's server and storage are in Sydney, Australia (see our <a href="providers.html">service providers page</a>). On the Large plan, they are wherever you choose to put them, and your agents' AI requests go through your own OpenRouter account rather than ours. Some information is processed outside Australia, mainly in the United States:</p>
       <ul>
         <li><strong>OpenRouter</strong> (United States) &mdash; routes the AI requests your agents make to the model provider that answers them. New Platforms use Google as the primary model provider and OpenAI as the fallback. AI processing takes place outside Australia. We do not use your data to train AI models, and model providers are not permitted to train on it, but they may keep requests and responses under their own policies.</li>
         <li><strong>Mixpanel</strong> and <strong>Meta</strong> (United States) &mdash; website analytics and advertising measurement, as described in section 3.1.</li>

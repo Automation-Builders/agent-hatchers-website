@@ -1337,7 +1337,7 @@ html.lenis,html.lenis body{height:auto;}
   <div class="legal-header">
     <div class="eyebrow">Legal</div>
     <h1>Terms of <span class="grad-text">Service</span></h1>
-    <p>Last updated: 1 December 2026 &nbsp;·&nbsp; Agent Hatchers Pty Ltd ACN 690 308 242</p>
+    <p>Last updated: 3 December 2026 &nbsp;·&nbsp; Agent Hatchers Pty Ltd ACN 690 308 242</p>
   </div>
 
   <div class="legal-body">
@@ -1345,7 +1345,7 @@ html.lenis,html.lenis body{height:auto;}
     <section>
       <h2>1. Introduction</h2>
       <h3>1.1 Who we are</h3>
-      <p>Agent Hatchers Pty Ltd (ACN 690 308 242) is an Australian company based in Victoria. We provide hosted AI agents and related services to businesses.</p>
+      <p>Agent Hatchers Pty Ltd (ACN 690 308 242) is an Australian company based in Victoria. We provide AI agents and related services to businesses, either hosted by us or on hardware the business owns.</p>
       <h3>1.2 These Terms</h3>
       <p>These Terms are the agreement between you and us for the Services.</p>
       <p>You accept these Terms when you tick the box at sign-up or pay for a Subscription. If you sign up for a business, you confirm you are authorised to bind that business, and "you" means that business. If we agree a written order form or proposal with you, it applies together with these Terms and prevails if they conflict.</p>
@@ -1361,12 +1361,18 @@ html.lenis,html.lenis body{height:auto;}
     <section>
       <h2>2. The Services</h2>
       <h3>2.1 What we provide</h3>
-      <p>We provide a hosted AI agent platform built on Hermes (the <strong>Platform</strong>). It includes a dedicated server and private storage for your business, the AI agents you choose from our library or that we build for you (<strong>Agents</strong>), the Agent Hatchers dashboard, and ongoing monitoring, maintenance and updates (together, the <strong>Subscription</strong>). We may also provide setup, custom agent builds, training or consulting where agreed in writing (<strong>Additional Services</strong>).</p>
+      <p>We provide an AI agent platform built on Hermes (the <strong>Platform</strong>). It includes the AI agents you choose from our library or that we build for you (<strong>Agents</strong>), the Agent Hatchers dashboard, and ongoing monitoring, maintenance and updates (together, the <strong>Subscription</strong>). We may also provide setup, custom agent builds, training or consulting where agreed in writing (<strong>Additional Services</strong>).</p>
+      <p>We offer two plans:</p>
+      <ul>
+        <li>(a) <strong>Small plan (cloud-hosted).</strong> We host and run the Platform for you, on a dedicated server and private storage for your business in Sydney, in our own accounts.</li>
+        <li>(b) <strong>Large plan (self-hosted).</strong> The Platform runs on hardware, storage and accounts that you own. We offer it on request, and clause 15 sets out how it differs from the Small plan.</li>
+      </ul>
+      <p>Unless clause 15 says otherwise, clauses that refer to your server, your storage, our AI account, our backups or deletion of your server describe the Small plan.</p>
       <h3>2.2 How the Platform works</h3>
-      <p>Your business has its own dedicated cloud server. Hermes Agent, open-source software developed by Nous Research, runs on that server and coordinates your Agents' conversations, AI requests and tools. When an Agent needs an AI model, the request is sent through OpenRouter to the model provider. New Platforms use a Google Gemini model as the primary model and an OpenAI model as the fallback. The models in use for your Platform may differ, and the current providers are listed on our providers page.</p>
+      <p>On the Small plan, your business has its own dedicated cloud server. Hermes Agent, open-source software developed by Nous Research, runs on that server and coordinates your Agents' conversations, AI requests and tools. When an Agent needs an AI model, the request is sent through OpenRouter to the model provider. New Platforms use a Google Gemini model as the primary model and an OpenAI model as the fallback. The models in use for your Platform may differ, and the current providers are listed on our providers page.</p>
       <p>What an Agent can do depends on the tools, connected accounts and settings enabled for it.</p>
       <h3>2.3 Teams</h3>
-      <p>Your plan sets how many people can use the Platform. On the standard plan, up to 10 people, including the account owner, can sign in and share your Agents. Each Agent's name, instructions, skills and shared knowledge are the same for everyone on your team.</p>
+      <p>Your plan sets how many people can use the Platform. On the Small plan, up to 10 people, including the account owner, can sign in and share your Agents. Each Agent's name, instructions, skills and shared knowledge are the same for everyone on your team.</p>
       <p>The owner invites and removes teammates and chooses each person's role and what they can see. The owner cannot be removed. By default every teammate can use every Agent, and the owner can limit an Agent to specific people.</p>
       <p>Each person's chats, scheduled jobs and personal memory are private to them, including from the owner. Conversations held in other apps, such as Slack or Microsoft Teams, are also visible in those apps to the people taking part, under that app's rules. Privacy between teammates does not limit our support access under clause 5.4.</p>
       <h3>2.4 Relationship</h3>
@@ -1420,12 +1426,13 @@ html.lenis,html.lenis body{height:auto;}
       <h3>5.2 Where Your Data is stored and processed</h3>
       <p>Your server and your storage are located in Sydney, New South Wales, Australia. Your server's disk is encrypted, and your storage is encrypted at rest. Your Data is kept in a private storage bucket set up for your business alone. Your team's profile pictures are kept in a separate bucket that can be viewed publicly, so your sign-in page can show them before anyone signs in. That bucket is not used for any other data.</p>
       <p>Not all processing happens in Australia. When an Agent uses an AI model, the request, which can include your instructions, conversation history, document extracts and tool results, is sent through OpenRouter to the model provider, and the AI processing takes place outside Australia. Apps you connect process data under their own terms, and a file an Agent sends to another app, such as a messaging app, creates a copy held by that app.</p>
+      <p>Your dashboard accounts and sign-ins are held on our dashboard server. If you use Microsoft Teams, your Teams messages pass through our dashboard server on their way to your server.</p>
       <p>Our team reaches your server over a private, encrypted network. Data sent to AI providers and connected apps is protected by those services' own security, such as HTTPS.</p>
       <h3>5.3 AI training and provider retention</h3>
       <p>We do not use Your Data to train AI models, and we set up OpenRouter so that the model providers it uses are not permitted to train on Your Data. This applies to the primary and fallback models and to any models used for summaries or image analysis.</p>
       <p>Not training on Your Data is different from not keeping it. OpenRouter and the model provider may keep AI requests and responses under their own policies and settings, including where the law requires them to. We do not promise that AI providers keep no copy of Your Data.</p>
       <h3>5.4 Support access</h3>
-      <p>A small group of our support staff can connect to your server to diagnose and fix problems, maintain the Platform and operate the Services. They connect over our private network with their own non-administrator accounts.</p>
+      <p>A small group of our support staff can connect to your server to diagnose and fix problems, maintain the Platform and operate the Services. They connect over our private network with their own non-administrator accounts. Our automated setup server can also connect to your server over the same network to build and update it.</p>
       <p>Once connected, our support staff are technically able to see everything the Platform holds on your server, including conversations (including chats that are private between teammates), files, logs, configuration and data from connected apps. We record who connected to your server, from which device and when. We do not currently offer a read-only support mode or keep a record of what was viewed during a session.</p>
       <p>How we use that access:</p>
       <ul>
@@ -1484,7 +1491,7 @@ html.lenis,html.lenis body{height:auto;}
     <section>
       <h2>8. Intellectual Property</h2>
       <h3>8.1 Hermes</h3>
-      <p>The Platform is built on Hermes, which is open-source software. Your rights to Hermes itself are governed by its open-source licence, and nothing in these Terms limits them. The way we set up, configure, connect and host Hermes for you is part of Our Materials (clause 8.2).</p>
+      <p>The Platform is built on Hermes Agent, which is open-source software. On the Small plan, your server runs our own private version of it. On the Large plan, you receive a licence to a version based on the open-source edition (clause 15.3). Your rights to the open-source Hermes Agent itself are governed by its open-source licence, and nothing in these Terms limits them. Our changes to Hermes, and the way we set up, configure, connect and host it for you, are part of Our Materials (clause 8.2).</p>
       <h3>8.2 Our materials</h3>
       <p>We own the Agent Hatchers dashboard, our Agent library, and our other software, templates, methods and know-how (<strong>Our Materials</strong>). While your Subscription is active, we give you a non-exclusive, non-transferable licence to use Our Materials as part of the Services for your business. You agree not to copy, resell, sublicense or reverse engineer Our Materials, or use them to build a competing product. This does not apply to Hermes, which you may use under its open-source licence (clause 8.1).</p>
       <h3>8.3 Your materials</h3>
@@ -1539,7 +1546,7 @@ html.lenis,html.lenis body{height:auto;}
       <h3>13.4 Accrued rights</h3>
       <p>Termination does not affect rights or obligations that arose before it.</p>
       <h3>13.5 Survival</h3>
-      <p>Clauses 5, 8, 9, 10, 11, 12, 13.4 to 13.7 and 14, and any other clause that by its nature is intended to continue, survive the end of your Subscription.</p>
+      <p>Clauses 5, 8, 9, 10, 11, 12, 13.4 to 13.7, 14 and 15, and any other clause that by its nature is intended to continue, survive the end of your Subscription.</p>
       <h3>13.6 Leaving Agent Hatchers</h3>
       <p>When your Subscription ends for any reason, your Agents stop working at the end of your paid period. Then:</p>
       <ul>
@@ -1578,15 +1585,40 @@ html.lenis,html.lenis body{height:auto;}
     </section>
 
     <section>
-      <h2>15. Definitions</h2>
+      <h2>15. Large Plan (Self-hosted)</h2>
+      <h3>15.1 What the Large plan is</h3>
+      <p>On the Large plan, the Platform runs on hardware you own (a Mac Studio or a Linode server), with storage in your own Google Cloud or Microsoft Azure bucket, on your own private Tailscale network. We offer the Large plan on request. Its price, licences, setup and support are set out in a written order form or proposal (clause 1.2). For the Large plan, this clause 15 applies where it differs from the rest of these Terms.</p>
+      <h3>15.2 What you own and pay for</h3>
+      <p>You own, and pay for, the hardware, storage, private network and your own OpenRouter account. Your AI usage runs through your own OpenRouter key and is billed to you directly by OpenRouter, so clauses 6.6, 6.7 and 6.8, and the spending-limit exception in clause 2.6, do not apply. Any spending limits are set in your own OpenRouter account. The money-back guarantee in clause 6.11 applies to the Small plan only, unless your order form says otherwise.</p>
+      <h3>15.3 Licences</h3>
+      <p>You buy, up front, a licence to use the Agent Hatchers dashboard on your server and a licence to our version of Hermes Agent based on its open-source edition, on the terms in your order form. You must not resell, sublicense or transfer these licences. Clause 8.2 otherwise applies to Our Materials.</p>
+      <h3>15.4 Where Your Data is</h3>
+      <p>Your Data is held on your server and in your bucket, wherever you choose to put them, so the Sydney location in clause 5.2 does not apply. Your dashboard accounts and sign-ins are held on your server, and Microsoft Teams messages run through your own account rather than our dashboard server. AI requests go through your own OpenRouter key, and where AI processing takes place depends on the models you choose.</p>
+      <p>We do not use Your Data to train AI models. During setup we configure your OpenRouter account so that model providers that train on customer data are not used, but that account and its settings are yours to control, and clause 5.3 otherwise applies.</p>
+      <h3>15.5 Our access</h3>
+      <p>We connect to your server during setup. After setup, we connect only if you allow it, and only for as long as you allow it. Clause 5.4 applies whenever you give us access. We have no direct access to your bucket. Records of our access are kept in your own Tailscale logs, on your network.</p>
+      <h3>15.6 Updates</h3>
+      <p>We update our version of Hermes monthly, followed by updates to the open-source edition. An agent on your server checks for updates daily and either installs them automatically or waits for your approval, as you choose.</p>
+      <h3>15.7 Support and maintenance</h3>
+      <p>We need your permission to connect before we can diagnose or repair your server. Our maintenance obligations in clause 7.3 do not cover the hardware, storage, network or accounts you own, and you are responsible for securing them and for deciding who can connect to them. Clause 4.4 applies to the parts we provide and to any access you give us.</p>
+      <h3>15.8 Memory and backups</h3>
+      <p>Your Agents' memory is stored in your own GitHub account. The daily backups in clause 5.5 do not apply, and you are responsible for backing up your server and bucket.</p>
+      <h3>15.9 When the Large plan ends</h3>
+      <p>You already hold your server, your bucket and Your Data, so the handover and deletion steps in clause 13.6(a) to (d) do not apply. What happens to your licences when the Services end is set out in your order form.</p>
+    </section>
+
+    <section>
+      <h2>16. Definitions</h2>
       <div class="definitions-grid">
         <div class="def-item"><strong>ACL</strong><p>Australian Consumer Law (Schedule 2 to the Competition and Consumer Act 2010 (Cth))</p></div>
         <div class="def-item"><strong>Additional Services</strong><p>Setup, custom agent builds, training or consulting agreed in writing (clause 2.1)</p></div>
         <div class="def-item"><strong>Agents</strong><p>The AI agents you choose from our library or that we build for you (clause 2.1)</p></div>
         <div class="def-item"><strong>GST</strong><p>Goods and Services Tax under the A New Tax System (Goods and Services Tax) Act 1999 (Cth)</p></div>
+        <div class="def-item"><strong>Large plan</strong><p>The self-hosted plan, where the Platform runs on hardware, storage and accounts you own (clauses 2.1 and 15)</p></div>
         <div class="def-item"><strong>Our Materials</strong><p>Our dashboard, Agent library, software, templates, methods and know-how (clause 8.2)</p></div>
-        <div class="def-item"><strong>Platform</strong><p>The hosted AI agent platform built on Hermes that we set up for your business (clause 2.1)</p></div>
+        <div class="def-item"><strong>Platform</strong><p>The AI agent platform built on Hermes that we set up for your business, hosted by us on the Small plan or on your own hardware on the Large plan (clause 2.1)</p></div>
         <div class="def-item"><strong>Services</strong><p>The Subscription and any Additional Services</p></div>
+        <div class="def-item"><strong>Small plan</strong><p>The cloud-hosted plan, where we host and run the Platform for you in Sydney (clause 2.1)</p></div>
         <div class="def-item"><strong>Subscription</strong><p>The Platform, your Agents, the dashboard, and monitoring, maintenance and updates (clause 2.1)</p></div>
         <div class="def-item"><strong>Your Data</strong><p>The data, files and content that you, your team or your Agents bring into the Platform (clause 5.1)</p></div>
       </div>
