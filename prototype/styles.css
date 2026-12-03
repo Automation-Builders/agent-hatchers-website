@@ -1833,3 +1833,61 @@ body.dx-dash .rs-pop{bottom:68px}
 @keyframes wzBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.ob .wz-av,.ob .wz-idea,.ob .wz-body{animation:none}}
 @media(max-width:480px){.ob .wz-echo{right:12px;max-width:70%}.ob .wz-ask{margin:18px 0 16px}.ob .wz-av{flex-basis:44px;width:44px;height:44px}.ob .wz-q{font-size:18px}.ob .wz-tile{font-size:13px;padding:10px 12px}}
+/* ===== Wizard polish (build 95) ===== */
+body.wz-on .rs-pop{display:none}   /* the card's own research line takes over while they answer */
+.ob .wz-intro{position:relative}
+.ob .wz-intro::before{content:'';position:absolute;left:50%;top:180px;width:min(720px,100vw);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(90,180,238,.16),rgba(90,180,238,0));pointer-events:none;z-index:0}
+.ob .wz-intro>*{position:relative;z-index:1}
+.ob .wz-idea{animation-delay:calc(var(--i,0)*60ms)}
+.ob .wz-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:6px 0 0;font-size:13px;color:var(--v4-faint)}
+.ob .wz-trust span{display:inline-flex;align-items:center;gap:6px}
+.ob .wz-trust span::before{content:'';width:14px;height:14px;border-radius:50%;background:rgba(52,211,153,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
+/* card */
+.ob .wz-card{background:linear-gradient(180deg,#161a20,#12151a);overflow:hidden}
+.ob .wz-count{flex:0 0 auto;min-width:28px;text-align:right;font:600 12px/16px 'Inter',system-ui;color:var(--v4-muted);font-variant-numeric:tabular-nums}
+.ob .wz-slide.is-fwd{animation:wzInR .38s cubic-bezier(.22,1,.36,1) both}
+.ob .wz-slide.is-back{animation:wzInL .38s cubic-bezier(.22,1,.36,1) both}
+.ob .wz-body{animation:none}
+@keyframes wzInR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes wzInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.ob .wz-tile{position:relative;animation:wzTile .34s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*28ms + 80ms)}
+@keyframes wzTile{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.ob .wz-ic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(90,180,238,.12);color:var(--sky);transition:background-color .15s,color .15s}
+.ob .wz-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ob .wz-tile.is-on .wz-ic{background:var(--sky);color:#06121c}
+.ob .wz-tl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ob .wz-tl small{font:400 12px/15px 'Inter',system-ui;color:var(--v4-faint);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.ob .wz-grid:not(.is-tools):not(.is-looks) .wz-tile{min-height:64px}
+.ob .wz-check{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;opacity:0;transform:scale(.5);transition:opacity .15s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.ob .wz-tile.is-on .wz-check{opacity:1;transform:none}
+/* look: real robot pictures */
+.ob .wz-grid.is-looks{grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.ob .wz-grid.is-looks{grid-template-columns:repeat(2,1fr)}}
+.ob .wz-tile.is-pic{flex-direction:column;align-items:stretch;gap:8px;padding:8px 8px 12px;min-height:0;text-align:center}
+.ob .wz-pic{display:block;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#f4f7fb,#dfe6ef);overflow:hidden}
+.ob .wz-pic img{width:100%;height:100%;object-fit:contain;transform:scale(1.08);transition:transform .25s ease}
+.ob .wz-tile.is-pic:hover .wz-pic img{transform:scale(1.16)}
+.ob .wz-tile.is-pic.is-on{box-shadow:0 0 0 3px rgba(90,180,238,.25)}
+/* company + website on one card */
+.ob .wz-label{display:block;margin:0 0 6px;font:600 13px/18px 'Inter',system-ui;color:var(--v4-fg-2)}
+.ob .wz-label span{font-weight:400;color:var(--v4-faint);margin-left:4px}
+.ob .wz-input+.wz-label{margin-top:14px}
+/* the live research line at the foot of the card */
+.ob .wz-team{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px -20px -20px;padding:12px 20px;border-top:1px solid var(--hair);background:rgba(255,255,255,.02);font-size:13px;line-height:18px;color:var(--v4-muted)}
+@media(min-width:640px){.ob .wz-team{margin:26px -32px -32px;padding:14px 32px}}
+.ob .wz-team b{color:var(--v4-fg);font-weight:600}
+.ob .wz-pulse{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(90,180,238,.6);animation:wzPulse 1.4s ease-out infinite}
+@keyframes wzPulse{to{box-shadow:0 0 0 9px rgba(90,180,238,0)}}
+.ob .wz-tick{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.16);color:#34d399;font-size:11px;font-weight:700}
+.ob .wz-team.is-done{animation:wzDone .5s ease both}
+@keyframes wzDone{from{background:rgba(52,211,153,.10)}to{background:rgba(255,255,255,.02)}}
+.ob .wz-names{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ob .wz-names i{font-style:normal;padding:2px 10px;border-radius:999px;background:var(--v4-raised);color:var(--v4-fg-2);font-size:12px;white-space:nowrap}
+@media(max-width:480px){.ob .wz-names{margin-left:28px}.ob .wz-tl small{display:none}.ob .wz-ic{flex-basis:32px;width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.ob .wz-slide,.ob .wz-tile,.ob .wz-pulse,.ob .wz-team.is-done{animation:none}}
+.ob .wz-tile.is-pic{justify-content:flex-start}
+.ob .wz-tile.is-pic>span:last-child{min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:17px}
+.ob .wz-team{flex-wrap:wrap}
+.ob .wz-team>span:nth-child(2){flex:1 1 0;min-width:0}
+.ob .wz-pulse,.ob .wz-tick{flex:0 0 auto}
+@media(max-width:480px){.ob .wz-names{flex-basis:100%}}

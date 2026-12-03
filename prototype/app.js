@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 94;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 95;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -548,7 +548,7 @@
     const screens = [welcome,welcome,nameScreen,hatchScreen,marketScreen,connectScreen];
     const inner = screens[state.step]();
     root.innerHTML = state.step>=4 ? inner : layout(inner);
-    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);   // the whole flow is v4-dark, dialogs included
+    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);document.body.classList.toggle('wz-on',state.step===2);   // the whole flow is v4-dark, dialogs included
     bind();
     if(typeof drawNotifs==='function')drawNotifs();
     if(state.step===3)applyCutouts(root);
@@ -638,43 +638,71 @@
   // right. The research runs the whole time, so the team is ready when the dashboard opens.
   const IDEAS=[['🦷','Dental clinic'],['🔧','Plumbing business'],['👗','Online clothing store'],['☕','Café'],['🏡','Real estate agency'],['📊','Accounting firm'],['💪','Physio clinic'],['⚖️','Law firm'],['💇','Hair salon'],['🚚','Freight company'],['🏋️','Gym'],['🎨','Marketing agency'],['🍽️','Restaurant'],['⚡','Electrician'],['🏨','Boutique hotel'],['🎓','Tutoring centre']];
   let ideaPage=0;
-  const ideaChips=()=>{const n=3,start=(ideaPage*n)%IDEAS.length;return [0,1,2].map(k=>IDEAS[(start+k)%IDEAS.length]).map(([e,t])=>`<button type="button" class="wz-idea" data-idea="${escapeHtml(t)}"><span aria-hidden="true">${e}</span>${escapeHtml(t)}</button>`).join('');};
-  const IND_ICON={'Retail & e-commerce':'🛍️','Hospitality':'☕','Trades & construction':'🔨','Health & wellness':'🩺','Financial services':'💼','Legal & professional services':'⚖️','Real estate':'🏡','Education & training':'🎓','Technology & software':'💻','Manufacturing & logistics':'🏭','Marketing & creative':'🎨'};
+  const ideaChips=()=>{const n=3,start=(ideaPage*n)%IDEAS.length;return [0,1,2].map(k=>IDEAS[(start+k)%IDEAS.length]).map(([e,t],k)=>`<button type="button" class="wz-idea" style="--i:${k}" data-idea="${escapeHtml(t)}"><span aria-hidden="true">${e}</span>${escapeHtml(t)}</button>`).join('');};
+  // Line icons (Lucide) rather than emoji: they render the same on every phone and sit in the
+  // dark UI's Hatch Blue.
+  const WZI={
+    'Retail & e-commerce':'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    'Hospitality':'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+    'Trades & construction':'<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+    'Health & wellness':'<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+    'Financial services':'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    'Legal & professional services':'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    'Real estate':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'Education & training':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    'Technology & software':'<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>',
+    'Manufacturing & logistics':'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    'Marketing & creative':'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/>',
+    other:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>'
+  };
+  const wzIcon=k=>`<span class="wz-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WZI[k]||WZI.other}</svg></span>`;
   // A best guess from their words, so the industry tile is usually one tap away.
   const IND_GUESS=[[/marketing|creative|design studio|ad agency|advertis|photograph|branding|media|video/,'Marketing & creative'],[/real estate|property|strata|realty|conveyanc/,'Real estate'],[/dental|dentist|physio|clinic|medical|health|gym|fitness|chiro|wellness|pharmac|salon|beauty|spa|vet\b|veterin|massage|psycholog|gp\b/,'Health & wellness'],[/plumb|electric|builder|construct|carpent|roof|landscap|trade|hvac|paint|tiler|concret|renovat/,'Trades & construction'],[/caf[eé]|restaurant|\bbar\b|hotel|\bpub\b|cater|bakery|coffee|brewer|winery|motel|hospitality/,'Hospitality'],[/account|bookkeep|mortgage|broker|financ|insur|\btax\b|adviser|advisor|wealth/,'Financial services'],[/\blaw\b|legal|solicitor|lawyer|barrister|consult|recruit|architect|engineer/,'Legal & professional services'],[/tutor|school|educat|training|childcare|\brto\b|course|academy|kinder/,'Education & training'],[/saas|software|\bapp\b|it support|\btech|startup|developer|cyber|managed service/,'Technology & software'],[/manufactur|factory|wholesal|freight|logistic|warehouse|transport|distribut|courier/,'Manufacturing & logistics'],[/shop|store|retail|boutique|e-?commerce|clothing|florist|gift|fashion|jewel/,'Retail & e-commerce']];
   const guessIndustry=t=>{t=String(t||'').toLowerCase();const hit=IND_GUESS.find(([re])=>re.test(t));return hit?hit[1]:'';};
   const NAME_IDEAS=['Pip','Scout','Atlas','Nova','Juno','Ziggy'];
-  const LOOKS=[['🤖','Friendly robot','a friendly rounded robot in blue and white'],['✨','Sleek & modern','a sleek modern humanoid robot with clean lines and a glossy finish'],['🧸','Cute mascot','a cute chunky mascot robot with big round eyes, like a vinyl toy'],['🧰','Dressed for the job',null]];
+  // Each style shows a real hatched robot from our library, so the choice is a picture, not a word.
+  const LOOKS=[['/assets/agents/hatchy-lib-sales.webp','Friendly robot','a friendly rounded robot in blue and white'],['/assets/agents/agent-reception.webp','Sleek & modern','a sleek modern humanoid robot with clean lines and a glossy finish'],['/hatchy-pop.webp','Cute mascot','a cute chunky mascot robot with big round eyes, like a vinyl toy'],['/assets/agents/agent-security.webp','Dressed for the job',null]];
   const lookFor=l=>l[2]||`a friendly robot dressed for a day's work at a ${(state.biz||'small business').toLowerCase()}, holding a tool of the trade`;
-  const WQ=['industry','company','website','tools','name','look'];
+  const WQ=['industry','company','tools','name','look'];
+  let wzDir='fwd';
+  const shortBiz=()=>String(state.biz||'your business').replace(/\s*\([^)]*\)\s*$/,'');
+  // The research runs while they answer; this line in the card shows it working, then what it found.
+  function wzTeamHtml(){
+    const t=state.team;
+    if(state.teamBusy||!t)return `<span class="wz-pulse" aria-hidden="true"></span><span>Researching ${escapeHtml(state.company||shortBiz())} while you answer…</span>`;
+    const names=(t.ids||[]).map(id=>t.agents&&t.agents[id]&&t.agents[id].name).filter(Boolean);
+    if(t.source==='fallback'||!names.length)return `<span class="wz-tick" aria-hidden="true">✓</span><span>Your starter team is ready</span>`;
+    return `<span class="wz-tick" aria-hidden="true">✓</span><span><b>${names.length} agents</b> designed for you</span><span class="wz-names">${names.slice(0,2).map(n=>`<i>${escapeHtml(n)}</i>`).join('')}${names.length>2?`<i>+${names.length-2}</i>`:''}</span>`;
+  }
+  function refreshWzTeam(){const el=root.querySelector('.wz-team');if(el){el.innerHTML=wzTeamHtml();el.classList.toggle('is-done',!state.teamBusy&&!!state.team);}}
   function welcome(){
-    const form=`<form class="wz-prompt" id="wz-prompt" novalidate><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a dental clinic in Perth" value="${escapeHtml(state.biz)}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form><div class="wz-ideas" id="wz-ideas">${ideaChips()}</div><button type="button" class="wz-more" data-action="more-ideas">${L('refresh')}More ideas</button>`;
+    const form=`<form class="wz-prompt" id="wz-prompt" novalidate><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a dental clinic in Perth" value="${escapeHtml(state.biz)}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form><div class="wz-ideas" id="wz-ideas">${ideaChips()}</div><button type="button" class="wz-more" data-action="more-ideas">${L('refresh')}More ideas</button><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`;
     return screen({cls:'is-intro wz-intro',title:'What does your business do?',sub:'A few words is plenty. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="ob-art" aria-hidden="true">${hatch5()}</div>${form}`});
   }
   function wizardBody(q){
-    const tile=(attrs,on,inner)=>`<button type="button" class="wz-tile${on?' is-on':''}" ${attrs} aria-pressed="${!!on}">${inner}</button>`;
+    let k=0;
+    const tile=(attrs,on,inner,cls='')=>`<button type="button" class="wz-tile${cls}${on?' is-on':''}" style="--i:${k++}" ${attrs} aria-pressed="${!!on}">${inner}</button>`;
     const cont=(label='Continue',extra='')=>`<div class="wz-foot">${extra}<button type="submit" class="wz-go" data-action="wz-next">${label}</button></div>`;
     if(q==='industry'){
       const guess=state.industry||guessIndustry(state.biz);
-      return {ask:'Which industry is closest?',hint:guess&&!state.industry?`Looks like ${guess.toLowerCase()} — tap to confirm.`:'',body:`<div class="wz-grid">${INDUSTRIES.filter(i=>i.label!==OTHER).map(i=>tile(`data-industry="${escapeHtml(i.label)}"`,i.label===guess,`<span class="wz-emo" aria-hidden="true">${IND_ICON[i.label]||'•'}</span><span>${escapeHtml(i.label)}</span>`)).join('')}${tile(`data-industry="${OTHER}"`,state.industry===OTHER,`<span class="wz-emo" aria-hidden="true">✳️</span><span>Something else</span>`)}</div>`};
+      return {ask:'Which industry is closest?',hint:guess&&!state.industry?`Looks like ${guess.toLowerCase()} — tap to confirm.`:'Tap the closest one.',body:`<div class="wz-grid">${INDUSTRIES.filter(i=>i.label!==OTHER).map(i=>tile(`data-industry="${escapeHtml(i.label)}"`,i.label===guess,`${wzIcon(i.label)}<span class="wz-tl"><span>${escapeHtml(i.label)}</span><small>${escapeHtml('e.g. '+i.eg.replace(/^e\.g\.\s*/,'').split(',')[0])}</small></span>`)).join('')}${tile(`data-industry="${OTHER}"`,state.industry===OTHER,`${wzIcon('other')}<span class="wz-tl"><span>Something else</span><small>We’ll work it out</small></span>`)}</div>`};
     }
-    if(q==='company')return {ask:'What’s your company called?',hint:'It goes on your dashboard and your agents’ name badges.',body:`<form class="wz-form" novalidate><input class="wz-input" id="biz-co" maxlength="40" autocomplete="organization" placeholder="e.g. Peak Physio" value="${escapeHtml(state.company||config.company||'')}" aria-label="Company name">${cont()}</form>`};
-    if(q==='website')return {ask:'Got a website?',hint:'We’ll read it so your agents know what you actually do. Totally optional.',body:`<form class="wz-form" novalidate><input class="wz-input" id="biz-site" maxlength="120" autocomplete="url" inputmode="url" placeholder="e.g. peakphysio.com.au" value="${escapeHtml(state.website)}" aria-label="Your website">${cont('Continue',`<button type="button" class="wz-skip" data-action="wz-skip">Skip</button>`)}</form>`};
+    if(q==='company')return {ask:'Tell us about your company',hint:'Your name goes on the dashboard. With a website, we read it so your agents know what you actually do.',body:`<form class="wz-form" novalidate><label class="wz-label" for="biz-co">Company name</label><input class="wz-input" id="biz-co" maxlength="40" autocomplete="organization" placeholder="e.g. Peak Physio" value="${escapeHtml(state.company||config.company||'')}"><label class="wz-label" for="biz-site">Website <span>optional</span></label><input class="wz-input" id="biz-site" maxlength="120" autocomplete="url" inputmode="url" placeholder="e.g. peakphysio.com.au" value="${escapeHtml(state.website)}">${cont()}</form>`};
     if(q==='tools'){
       const pop=TOOLS.filter(t=>POPULAR_TOOLS.has(t.n)).map(t=>t.n);
       const all=[...pop,...(state.tools||[]).filter(n=>!pop.includes(n))];
       const n=(state.tools||[]).length;
-      return {ask:'Which tools do you use?',hint:'Pick any — your agents plug into them. Skip if you’re not sure.',body:`<form class="wz-form" novalidate><div class="wz-grid is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span>${escapeHtml(t)}</span>`)).join('')}</div><input class="wz-input is-small" id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Something else? Type it and press Enter" aria-label="Add another tool">${cont(n?`Continue with ${n} tool${n===1?'':'s'}`:'Skip for now')}</form>`};
+      return {ask:'Which tools do you use?',hint:'Pick any — your agents plug into them. Skip if you’re not sure.',body:`<form class="wz-form" novalidate><div class="wz-grid is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span>${escapeHtml(t)}</span><span class="wz-check" aria-hidden="true"></span>`)).join('')}</div><input class="wz-input is-small" id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Something else? Type it and press Enter" aria-label="Add another tool">${cont(n?`Continue with ${n} tool${n===1?'':'s'}`:'Skip for now')}</form>`};
     }
-    if(q==='name')return {ask:'What should we call your agent?',hint:'Your first agent leads the team. You can rename it later.',body:`<form class="wz-form" novalidate><input class="wz-input" id="agent-name" maxlength="28" autocomplete="off" placeholder="e.g. Pip" value="${escapeHtml(state.name)}" aria-label="Agent name"><div class="wz-ideas is-left">${NAME_IDEAS.map(n=>`<button type="button" class="wz-idea" data-name-idea="${n}">${n}</button>`).join('')}</div>${cont()}</form>`};
+    if(q==='name')return {ask:'What should we call your agent?',hint:'Your first agent leads the team. You can rename it later.',body:`<form class="wz-form" novalidate><input class="wz-input" id="agent-name" maxlength="28" autocomplete="off" placeholder="e.g. Pip" value="${escapeHtml(state.name)}" aria-label="Agent name"><div class="wz-ideas is-left">${NAME_IDEAS.map((n,i)=>`<button type="button" class="wz-idea" style="--i:${i}" data-name-idea="${n}">${n}</button>`).join('')}</div>${cont()}</form>`};
     // look
     const picked=LOOKS.findIndex(l=>lookFor(l)===state.look);
-    return {ask:`How should ${escapeHtml(state.name||'your agent')} look?`,hint:'Pick a style or describe it — we’ll hatch three designs to choose from.',body:`<form class="wz-form" novalidate><div class="wz-grid is-looks">${LOOKS.map((l,i)=>tile(`data-look="${i}"`,i===picked,`<span class="wz-emo" aria-hidden="true">${l[0]}</span><span>${l[1]}</span>`)).join('')}</div><textarea class="wz-input look-field" id="agent-look" maxlength="600" rows="2" placeholder="Or describe it — e.g. a robot barista with a tiny apron" aria-label="Describe how it should look">${picked>=0?'':escapeHtml(state.look)}</textarea><details class="wz-more-ref"${hasReference()?' open':''}><summary>Use a photo or your website’s brand</summary>${referenceBlock()}</details><div class="wz-foot"><button type="button" class="wz-go is-hatch" data-action="generate">Hatch 3 designs</button></div></form>`};
+    return {ask:`How should ${escapeHtml(state.name||'your agent')} look?`,hint:'Pick a style or describe it — we’ll hatch three designs to choose from.',body:`<form class="wz-form" novalidate><div class="wz-grid is-looks">${LOOKS.map((l,i)=>tile(`data-look="${i}"`,i===picked,`<span class="wz-pic"><img src="${l[0]}" alt="" loading="lazy"></span><span>${l[1]}</span>`,' is-pic')).join('')}</div><textarea class="wz-input look-field" id="agent-look" maxlength="600" rows="2" placeholder="Or describe it — e.g. a robot barista with a tiny apron" aria-label="Describe how it should look">${picked>=0?'':escapeHtml(state.look)}</textarea><details class="wz-more-ref"${hasReference()?' open':''}><summary>Use a photo or your website’s brand</summary>${referenceBlock()}</details><div class="wz-foot"><button type="button" class="wz-go is-hatch" data-action="generate">Hatch 3 designs</button></div></form>`};
   }
   function nameScreen(){
     const qi=Math.max(0,Math.min(WQ.length-1,state.q|0));const q=WQ[qi];const w=wizardBody(q);
     const pct=Math.round((qi+1)/(WQ.length+1)*100);
-    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div></div><div class="wz-body">${w.body}</div></div></section>`;
+    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="wz-count">${qi+1}/${WQ.length}</span></div><div class="wz-slide is-${wzDir}"><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div></div><div class="wz-body">${w.body}</div></div><div class="wz-team${!state.teamBusy&&state.team?' is-done':''}" role="status" aria-live="polite">${wzTeamHtml()}</div></div></section>`;
   }
   function designScreen(){return screen({title:`Describe how ${escapeHtml(state.name)} should look`,sub:'Write a short, practical description and we’ll hatch three designs for you to choose from.',body:`<div class="ob-form"><div class="mic-field"><textarea class="look-field" id="agent-look" maxlength="600" placeholder="e.g. a friendly rounded robot medic in blue and white, holding a checklist" aria-label="Describe the avatar">${escapeHtml(state.look)}</textarea><button type="button" class="mic-btn" data-mic="agent-look" aria-label="Dictate image description">${micSvg}</button></div>${referenceBlock()}</div>`,actions:pill('Hatch 3 designs','generate')+pill('Back','back',true)});}
   // The same continuous split-egg hatch as the welcome screen, one per design.
@@ -2114,17 +2142,31 @@
     // The industry tile comes after this starts, so the first run uses our guess from their words.
     const ind=industryOf(state.industry),industry=ind&&ind.label!==OTHER?ind.label:guessIndustry(state.biz);
     const connectors=[...new Set(catalog.flatMap(a=>a.mcps).concat(TOOLS.map(t=>t.n)))];
-    researchTeam(state.biz,state.biz,{industry,connectors}).then(()=>{if(state.teamBusy)return;researchPopDone(state.team);teamLanded();});
+    researchTeam(state.biz,state.biz,{industry,connectors}).then(()=>{if(state.teamBusy)return;researchPopDone(state.team);refreshWzTeam();teamLanded();});
+    refreshWzTeam();
   }
-  function wizardTo(qi){state.q=qi;render();const f=root.querySelector('.wz-input');if(f&&!('ontouchstart' in window))f.focus();}
+  function wizardTo(qi){wzDir=qi<(state.q|0)?'back':'fwd';state.q=qi;render();const f=root.querySelector('.wz-input');if(f&&!('ontouchstart' in window))f.focus();}
   function wizardNext(){
     const q=WQ[state.q|0];
-    if(q==='company'){const el=document.getElementById('biz-co');const v=el?el.value.trim():'';if(!v){el?.setAttribute('aria-invalid','true');el?.focus();return;}state.company=v;}
-    if(q==='website'){const el=document.getElementById('biz-site');state.website=el?el.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'').slice(0,120):'';
+    if(q==='company'){const el=document.getElementById('biz-co');const v=el?el.value.trim():'';if(!v){el?.setAttribute('aria-invalid','true');el?.focus();return;}state.company=v;
+      const site=document.getElementById('biz-site');state.website=site?site.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'').slice(0,120):'';
       if(state.website&&researchKey()!==warmKey&&warmRuns<3)startResearch();}
     if(q==='tools'){const el=document.getElementById('wz-tool-other');const v=el?el.value.trim().slice(0,30):'';if(v&&!hasTool(v))state.tools=[...(state.tools||[]),v];}
     if(q==='name'){const el=document.getElementById('agent-name');const v=el?el.value.trim():'';if(!v){el?.setAttribute('aria-invalid','true');el?.focus();return;}state.name=v;}
     if((state.q|0)<WQ.length-1)wizardTo((state.q|0)+1);
+  }
+  // The landing box's placeholder types out example businesses until they start typing.
+  let typeTimer=0;
+  function typePlaceholder(el){
+    clearTimeout(typeTimer);if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const ex=['a dental clinic in Perth','a family plumbing business','an online clothing store','a café with two locations','a mortgage broking firm','a physio clinic'];
+    let w=0,c=0,del=false;
+    const tick=()=>{if(!document.body.contains(el)||el.value||document.activeElement===el&&el.value)return;const word=ex[w%ex.length];
+      c+=del?-1:1;el.placeholder='e.g. '+word.slice(0,c);
+      if(!del&&c>=word.length){del=true;typeTimer=setTimeout(tick,1600);return;}
+      if(del&&c<=0){del=false;w++;}
+      typeTimer=setTimeout(tick,del?28:60);};
+    typeTimer=setTimeout(tick,1200);
   }
   function bindIdeas(){root.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{const el=document.getElementById('biz-intro');if(!el)return;el.value=b.dataset.idea;root.querySelector('[data-action="team"]')?.click();});}
   function bind(){
@@ -2185,7 +2227,7 @@
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
     });
     const prompt=document.getElementById('wz-prompt');if(prompt){prompt.onsubmit=e=>{e.preventDefault();root.querySelector('[data-action="team"]')?.click();};bindIdeas();}
-    const bi=document.getElementById('biz-intro');if(bi)bi.oninput=()=>bi.removeAttribute('aria-invalid');
+    const bi=document.getElementById('biz-intro');if(bi){bi.oninput=()=>bi.removeAttribute('aria-invalid');typePlaceholder(bi);}
     root.querySelectorAll('.wz-form').forEach(f=>f.onsubmit=e=>{e.preventDefault();wizardNext();});
     root.querySelectorAll('[data-industry].wz-tile').forEach(t=>t.onclick=()=>{state.industry=t.dataset.industry;wizardNext();});
     root.querySelectorAll('[data-tool-tile]').forEach(t=>t.onclick=()=>{const n=t.dataset.toolTile;const on=!hasTool(n);state.tools=on?[...(state.tools||[]),n]:(state.tools||[]).filter(x=>x.toLowerCase()!==n.toLowerCase());t.classList.toggle('is-on',on);t.setAttribute('aria-pressed',on);const go=root.querySelector('.wz-go');const k=state.tools.length;if(go)go.textContent=k?`Continue with ${k} tool${k===1?'':'s'}`:'Skip for now';saveSession();});

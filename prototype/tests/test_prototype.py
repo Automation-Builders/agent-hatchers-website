@@ -119,7 +119,7 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertNotIn("catalog.find(a=>a.id===id);if(!agent)return;", self.app)
         # the ~20s wait is a console-style card that thinks out loud, cleared on Start over
         self.assertIn("researchPopStart();", self.app)
-        self.assertIn("if(state.teamBusy)return;researchPopDone(state.team);teamLanded();", self.app)   # always resolves the card, even on step 1 after Back
+        self.assertIn("if(state.teamBusy)return;researchPopDone(state.team);refreshWzTeam();teamLanded();", self.app)   # always resolves the card, even on step 1 after Back
         self.assertIn("if(a==='reset'){researchPopStop();", self.app)
         self.assertIn(".rs-pop{position:fixed;", self.css)
         # ten more researched roles for the marketplace ride the same call and the same overlay
@@ -175,7 +175,7 @@ class PrototypeContractTests(unittest.TestCase):
         # The intro asks for the company's tools; both agent modals split connections into
         # "Your tools" then "Other connections available"; the answer is saved and captured.
         self.assertIn("ask:'Which tools do you use?'", self.app)
-        self.assertIn("const WQ=['industry','company','website','tools','name','look'];", self.app)
+        self.assertIn("const WQ=['industry','company','tools','name','look'];", self.app)
         self.assertIn("Other connections available", self.app)
         self.assertEqual(self.app.count("mcpSection("), 3)   # definition + both modals
         self.assertEqual(self.app.count("tools:state.tools||[]"), 4)   # snapshot, capture, profile request, team research
