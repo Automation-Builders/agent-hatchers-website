@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 104;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 105;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -706,7 +706,7 @@
   // Each style shows a real hatched robot from our library, so the choice is a picture, not a word.
   // Stand-in picture before the agent has its own: a plain robot, or Hatchy only if they picked the Hatchy style.
   function fallbackAv(){return /mascot robot/.test(state.look||'')?'/hatchy-pop.webp':'/assets/agents/agent-reception.webp';}
-  const LOOKS=[['/assets/agents/agent-sales.webp','Professional','Smart attire suited to your firm',null],['/assets/agents/agent-reception.webp','Refined','Clean lines and a polished metallic finish','a refined modern humanoid robot with clean lines and a polished metallic finish'],['/assets/agents/agent-research.webp','Approachable','Rounded and friendly, in blue and white','a friendly rounded robot in blue and white'],['/hatchy-pop.webp','Hatchy','The Agent Hatchers character','a cute chunky mascot robot with big round eyes, like a vinyl toy']];
+  const LOOKS=[['/assets/agents/agent-sales.webp','Professional','Suit and tie',null],['/assets/agents/agent-reception.webp','Refined','Sleek and shiny','a refined modern humanoid robot with clean lines and a polished metallic finish'],['/assets/agents/agent-research.webp','Approachable','Round and friendly','a friendly rounded robot in blue and white'],['/hatchy-pop.webp','Hatchy','Our mascot','a cute chunky mascot robot with big round eyes, like a vinyl toy']];
   const lookFor=l=>l[3]||`a polished robot in smart professional attire, suited to a ${(state.biz||'professional services firm').toLowerCase()}`;
   const WQ=['size','pains','company','tools','name','look'];
   let wzDir='fwd';
@@ -748,7 +748,7 @@
     if(q==='name')return {ask:'Name your agent',hint:'',body:`<form class="wz-form" novalidate><input class="wz-input" id="agent-name" maxlength="28" autocomplete="off" placeholder="e.g. Atlas" value="${escapeHtml(state.name)}" aria-label="Agent name"><div class="wz-ideas is-left">${NAME_IDEAS.map((n,i)=>`<button type="button" class="wz-idea" style="--i:${i}" data-name-idea="${n}">${n}</button>`).join('')}</div>${cont()}</form>`};
     // look
     const picked=LOOKS.findIndex(l=>lookFor(l)===state.look);
-    return {ask:`Pick a style for ${escapeHtml(state.name||'your agent')}`,hint:'',body:`<form class="wz-form" novalidate><div class="wz-list is-looks">${LOOKS.map((l,i)=>tile(`data-look="${i}"`,i===picked,`<span class="wz-thumb"><img src="${l[0]}" alt="" loading="lazy"></span><span class="wz-rt"><span>${l[1]}</span><small>${l[2]}</small></span><span class="wz-radio" aria-hidden="true"></span>`,' wz-row')).join('')}<label class="wz-row is-write">${wzEmo('✏️')}<input id="agent-look" maxlength="600" autocomplete="off" placeholder="Something else…" aria-label="Describe how it should look" value="${picked>=0?'':escapeHtml(state.look)}"></label></div><details class="wz-more-ref"${hasReference()?' open':''}><summary>Use a photograph or your website’s branding</summary>${referenceBlock()}</details><div class="wz-foot"><button type="button" class="wz-go is-hatch" data-action="generate">Hatch three designs</button></div></form>`};
+    return {ask:`Pick a style for ${escapeHtml(state.name||'your agent')}`,hint:'',body:`<form class="wz-form" novalidate><div class="wz-list is-looks">${LOOKS.map((l,i)=>tile(`data-look="${i}"`,i===picked,`<span class="wz-thumb"><img src="${l[0]}" alt="" loading="lazy"></span><span class="wz-rt"><span>${l[1]}</span><small>${l[2]}</small></span><span class="wz-radio" aria-hidden="true"></span>`,' wz-row')).join('')}<label class="wz-row is-write">${wzEmo('✏️')}<input id="agent-look" maxlength="600" autocomplete="off" placeholder="Something else…" aria-label="Describe how it should look" value="${picked>=0?'':escapeHtml(state.look)}"></label></div><details class="wz-more-ref"${hasReference()?' open':''}><summary>Use a photo or your website</summary>${referenceBlock()}</details><div class="wz-foot"><button type="button" class="wz-go is-hatch" data-action="generate">Hatch three designs</button></div></form>`};
   }
   function nameScreen(){
     const qi=Math.max(0,Math.min(WQ.length-1,state.q|0));const q=WQ[qi];const w=wizardBody(q);
