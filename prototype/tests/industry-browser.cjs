@@ -38,7 +38,8 @@ const assert=require('node:assert/strict');
       await page.evaluate(async()=>{
         const {state,render,addAgent,writeSession}=window.testApp;state.biz='travel agency';state.added=['inventory'];
         addAgent('returns');if(state.added.includes('returns'))throw Error('invalid add accepted');
-        await writeSession({v:1,build:67,step:4,name:'Test',biz:state.biz,industry:'',slots:[{status:'ready',image:''}],variant:null,team:{ids:['returns','inventory','support'],lines:{}},added:state.added,tab:'market'});
+        sessionStorage.setItem('ah-proto-live:'+location.pathname,'industry-test');   // this tab owns the planted session
+        await writeSession({v:1,build:67,sid:'industry-test',step:4,name:'Test',biz:state.biz,industry:'',slots:[{status:'ready',image:''}],variant:null,team:{ids:['returns','inventory','support'],lines:{}},added:state.added,tab:'market'});
       });
       await page.reload();await page.waitForSelector('.mkt-card');
       assert.equal(await page.locator('.mkt-card[data-agent="returns"]').count(),0);
