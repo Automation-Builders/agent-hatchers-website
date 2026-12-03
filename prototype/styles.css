@@ -1950,3 +1950,81 @@ body.wz-on .rs-pop{display:none}   /* the card's own research line takes over wh
 .ob .wz-intro::before{top:80px;height:460px}
 @media(max-width:480px){.ob .wz-row{min-height:56px;padding:8px 12px 8px 10px;gap:10px}.ob .wz-num{display:none}.ob .wz-rt small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ob .wz-row{animation:none}}
+/* ===== Formal, on-brand onboarding, dark (build 99) =====
+   Steps 0–3 take agenthatchers.com's type and accents — Instrument Serif questions, Space Mono
+   labels, Hatch Blue #216BAC / #C1DCE8, square-ish corners and hairlines — in dark mode, on the
+   brand ink #16150F with paper #F4F1EA as the text colour. The dashboard (step 4+) keeps its own dark. */
+body.ah-brand{background:#16150F;color:#F4F1EA}
+body.ah-brand .ob{--v4-bg:#16150F;--v4-panel:#1D1C16;--v4-card:#1D1C16;--v4-raised:#25241D;--v4-active:#2C2B23;--v4-fg:#F4F1EA;--v4-fg-2:rgba(244,241,234,.8);--v4-muted:rgba(244,241,234,.6);--v4-faint:rgba(244,241,234,.48);--hair:rgba(244,241,234,.13);--sky:#216BAC;--sky-lt:#7FB3DE;--ah-tint:#C1DCE8;
+  color-scheme:dark;background:var(--v4-bg);color:var(--v4-fg)}
+body.ah-brand .ob-top{border-bottom:1px solid var(--hair)}
+body.ah-brand .ob-brand{font:600 15px/20px 'Baloo 2',system-ui,sans-serif;letter-spacing:.01em}
+body.ah-brand .ob .private-pill{background:transparent;border:1px solid var(--hair);color:var(--v4-muted);font:400 11px/16px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;border-radius:4px}
+body.ah-brand .ob-eyebrow,body.ah-brand .ob .wz-eyebrow{margin:0 0 12px;font:400 12px/16px 'Space Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-lt)}
+body.ah-brand .ob-h{font:400 40px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.005em;color:var(--v4-fg)}
+@media(min-width:640px){body.ah-brand .ob-h{font-size:56px}}
+body.ah-brand .ob-sub{color:var(--v4-fg-2);font-size:16px}
+body.ah-brand .ob .wz-intro::before{top:60px;height:420px;background:radial-gradient(closest-side,rgba(33,107,172,.16),rgba(33,107,172,0))}
+/* rows */
+body.ah-brand .ob .wz-row,body.ah-brand .ob .wz-card .wz-row{border-radius:8px;border:1px solid var(--hair);background:var(--v4-panel);box-shadow:none;color:var(--v4-fg)}
+body.ah-brand .ob .wz-card .wz-row{background:var(--v4-raised)}
+body.ah-brand .ob .wz-row:hover,body.ah-brand .ob .wz-card .wz-row:hover{border-color:var(--sky-lt);background:var(--v4-active)}
+body.ah-brand .ob .wz-row.is-on,body.ah-brand .ob .wz-card .wz-row.is-on{border-color:var(--sky-lt);background:rgba(33,107,172,.18);box-shadow:inset 3px 0 0 var(--sky-lt)}
+body.ah-brand .ob .wz-num{border-radius:4px;background:transparent;border:1px solid var(--hair);color:var(--v4-muted);font:400 12px/1 'Space Mono',ui-monospace,monospace}
+body.ah-brand .ob .wz-row.is-on .wz-num,body.ah-brand .ob .wz-row:hover .wz-num{background:var(--sky);border-color:var(--sky);color:#fff}
+body.ah-brand .ob .wz-ic{border-radius:6px;background:rgba(33,107,172,.22);color:var(--ah-tint)}
+body.ah-brand .ob .wz-rt>span:first-child{font-weight:600}
+body.ah-brand .ob .wz-rt small{color:var(--v4-muted)}
+body.ah-brand .ob .wz-row:hover .wz-arrow,body.ah-brand .ob .wz-row.is-on .wz-arrow{color:var(--sky-lt)}
+body.ah-brand .ob .wz-box{border-radius:4px;border-color:rgba(244,241,234,.3)}
+body.ah-brand .ob .wz-row.is-on .wz-box{border-color:var(--sky);background-color:var(--sky);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.ob .wz-radio{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(244,241,234,.3);transition:border-color .15s}
+body.ah-brand .ob .wz-row.is-on .wz-radio{border:6px solid var(--sky-lt);background:var(--v4-bg)}
+.ob .wz-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#EAF3F8,#C1DCE8)}
+.ob .wz-thumb img{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+.ob .wz-list.is-tools .mcp-lg{width:24px;height:24px;flex:0 0 24px}
+.ob .wz-list.is-tools .wz-row{min-height:48px}
+body.ah-brand .ob .wz-row.is-write,body.ah-brand .ob .wz-card .wz-row.is-write{border:1px dashed rgba(244,241,234,.25);background:transparent;cursor:text;box-shadow:none}
+body.ah-brand .ob .wz-row.is-write:focus-within{border-style:solid;border-color:var(--sky-lt);background:var(--v4-panel);box-shadow:0 0 0 3px rgba(33,107,172,.25)}
+body.ah-brand .ob .wz-row.is-write input{color:var(--v4-fg);height:40px}
+body.ah-brand .ob .wz-row.is-write .wz-ic{background:transparent;color:var(--v4-muted)}
+body.ah-brand .ob .wz-send{background:var(--sky);color:#fff;border-radius:6px}
+body.ah-brand .ob .mic-btn{background:transparent;color:var(--v4-muted);border:1px solid var(--hair)}
+body.ah-brand .ob .wz-trust{font:400 11px/16px 'Space Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--v4-muted)}
+body.ah-brand .ob .wz-trust span::before{background-color:transparent;border:1px solid var(--sky-lt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237FB3DE' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+/* the card */
+body.ah-brand .ob .wz-card{background:var(--v4-panel);border:1px solid var(--hair);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+body.ah-brand .ob .wz-ask{display:block;margin:28px 0 22px}
+body.ah-brand .ob .wz-q{font:400 30px/1.15 'Instrument Serif',Georgia,serif;color:var(--v4-fg)}
+@media(min-width:640px){body.ah-brand .ob .wz-q{font-size:36px}}
+body.ah-brand .ob .wz-hint{margin-top:8px;font-size:15px;color:var(--v4-fg-2)}
+body.ah-brand .ob .wz-back{background:transparent;border:1px solid var(--hair);color:var(--v4-fg);border-radius:6px}
+body.ah-brand .ob .wz-back:hover{border-color:var(--v4-fg);background:transparent}
+body.ah-brand .ob .wz-bar{height:3px;background:var(--hair);border-radius:0}
+body.ah-brand .ob .wz-bar i{background:var(--sky-lt);border-radius:0}
+body.ah-brand .ob .wz-count{font:400 12px/16px 'Space Mono',ui-monospace,monospace;color:var(--v4-muted)}
+body.ah-brand .ob .wz-echo{background:transparent;border:1px solid var(--hair);border-radius:4px;color:var(--v4-fg-2);font:400 11px/16px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+body.ah-brand .ob .wz-label{font:400 11px/16px 'Space Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--v4-muted)}
+body.ah-brand .ob .wz-input{background:var(--v4-raised);border:1px solid var(--hair);border-radius:8px;color:var(--v4-fg)}
+body.ah-brand .ob .wz-input:focus{border-color:var(--sky-lt);box-shadow:0 0 0 3px rgba(33,107,172,.25)}
+body.ah-brand .ob .wz-go{background:var(--v4-fg);color:#16150F;border-radius:6px;font-weight:600}
+body.ah-brand .ob .wz-go.is-hatch{background:var(--sky);color:#fff;border-radius:8px}
+body.ah-brand .ob .wz-idea{border-radius:6px;border:1px solid var(--hair);background:var(--v4-raised);color:var(--v4-fg)}
+body.ah-brand .ob .wz-idea:hover{border-color:var(--sky-lt);color:var(--ah-tint)}
+body.ah-brand .ob .wz-more-ref{background:var(--v4-raised);border:1px solid var(--hair);border-radius:8px}
+body.ah-brand .ob .wz-more-ref>summary::before{color:var(--sky-lt)}
+body.ah-brand .ob .wz-team{background:transparent;border-top:1px solid var(--hair);font:400 11px/16px 'Space Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--v4-muted)}
+body.ah-brand .ob .wz-team b{color:var(--v4-fg)}
+body.ah-brand .ob .wz-pulse{background:var(--sky-lt)}
+body.ah-brand .ob .wz-names i{background:var(--v4-raised);border:1px solid var(--hair);border-radius:4px;color:var(--v4-fg-2);text-transform:none;letter-spacing:0}
+body.ah-brand .ob .wz-tick{background:rgba(33,107,172,.25);color:var(--ah-tint)}
+/* hatch screen */
+body.ah-brand .ob .who-card{background:var(--v4-panel);border:1px solid var(--hair);border-radius:10px}
+body.ah-brand .ob .who-h{font:400 24px/1.2 'Instrument Serif',Georgia,serif;color:var(--v4-fg)}
+body.ah-brand .ob .who-card .name-field{background:var(--v4-raised);border:1px solid var(--hair);border-radius:8px;color:var(--v4-fg)}
+body.ah-brand .ob .who-card .name-field:focus{border-color:var(--sky-lt);box-shadow:0 0 0 3px rgba(33,107,172,.25)}
+body.ah-brand .ob .who-btn{background:var(--v4-fg);color:#16150F;border-radius:6px}
+body.ah-brand .ob .who-btn:hover{background:#fff}
+body.ah-brand .ob .hatch-zone .ob-h{font-size:48px}
+body.ah-brand .ob .ob-pill{border-radius:8px;height:56px;font-size:16px}
+body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(--hair);color:var(--v4-fg)}
