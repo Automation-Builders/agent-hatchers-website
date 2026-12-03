@@ -36,7 +36,7 @@
       "url": "https://agenthatchers.com/",
       "logo": "https://agenthatchers.com/agent-hatchers-logo.png",
       "image": "https://agenthatchers.com/agent-hatchers-logo.png",
-      "description": "Australian AI studio. We hatch AI agents for your business on Hermes — your own AI platform, where each agent owns one business job from request to finished deliverable. A$500 per month, with a one-time payment option on request. AI usage billed separately at cost through OpenRouter.",
+      "description": "Australian AI studio. We hatch AI agents for your business on Hermes — your own AI platform, where each agent owns one business job from request to finished deliverable. Small plan: cloud-hosted in Sydney, A$500 per month, with a one-time payment option on request; AI usage billed separately at cost through OpenRouter. Large plan: self-hosted on the client's own hardware, priced on request.",
       "foundingLocation": { "@type": "Place", "name": "Australia" },
       "areaServed": { "@type": "Country", "name": "Australia" },
       "founder": [
@@ -115,7 +115,7 @@
           "name": "How much does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A$500 per month, with a 30-day money-back guarantee. We do not charge GST. A one-time payment option is available on request. The subscription includes the Linode box fee and GCP bucket costs. AI usage is billed separately at cost through OpenRouter: you pay only for what your agents actually use, not a per-seat licence."
+            "text": "There are two plans. Small (cloud-hosted): A$500 per month, with a 30-day money-back guarantee. We do not charge GST. A one-time payment option is available on request. The subscription includes the Linode box fee and GCP bucket costs. AI usage is billed separately at cost through OpenRouter: you pay only for what your agents actually use, not a per-seat licence. Large (self-hosted): your agents run on your own hardware and accounts, priced on request."
           }
         },
         {
@@ -139,7 +139,7 @@
           "name": "Is my data safe? Do you need my passwords?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We never ask for passwords — we connect through each app's official 'Sign in with…' approval screen, and you can revoke any connection yourself at any time. Hermes is installed for your business alone — on its own Linode server, with your files in a private storage bucket just for your business — each agent gets access only to the tools its job needs, by default anything customer-facing waits for a person to approve it, and we don't use your data to train AI models."
+            "text": "We never ask for passwords — we connect through each app's official 'Sign in with…' approval screen, and you can revoke any connection yourself at any time. Hermes is installed for your business alone — on its own Linode server, with your files in a private storage bucket just for your business, or on your own hardware if you self-host — each agent gets access only to the tools its job needs, by default anything customer-facing waits for a person to approve it, and we don't use your data to train AI models."
           }
         },
         {
@@ -147,7 +147,7 @@
           "name": "What if I want to switch it off, or something breaks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can pause an agent, revoke a connection, or remove the app from Slack or Teams — all from your side, in seconds. And if something breaks, your subscription covers it: we monitor, maintain and update your platform and keep your agents healthy. No tickets, no portals, no chasing."
+            "text": "You can pause an agent, revoke a connection, or remove the app from Slack or Teams — all from your side, in seconds. And if something breaks, your subscription covers it: we monitor, maintain and update your platform and keep your agents healthy. If you self-host, we fix things once you let us connect. No tickets, no portals, no chasing."
           }
         }
       ]
@@ -2019,7 +2019,7 @@ html.lenis,html.lenis body{height:auto;}
         <div class="safe-img"><img src="hatchy-sec-storage.webp" alt="Hatchy resting a hand on its own little storage cabinet" width="640" height="640" loading="lazy"></div>
         <div class="safe-body">
           <h3>Your own server, your own storage</h3>
-          <p>Hermes isn't a shared app you log into next to a thousand other companies. It runs on <strong>its own Linode server, set up for your business alone,</strong> and your files live in <strong>a private storage bucket just for your business.</strong> Your server's disk and your storage are encrypted, nobody else's data shares the space — and if you leave, you can request a handover of your data and agent configuration within the exit period in our Terms. A handover does not include server handover or migration. We delete your data as described in the Terms, subject to legal retention requirements.</p>
+          <p>Hermes isn't a shared app you log into next to a thousand other companies. It runs on <strong>its own Linode server, set up for your business alone,</strong> and your files live in <strong>a private storage bucket just for your business.</strong> Your server's disk and your storage are encrypted, nobody else's data shares the space. Want it in-house? On our <a href="pricing.html" class="tlink">Large plan</a>, Hermes runs on hardware you own, and after setup we connect only when you let us. If you leave a Small plan, you can request a handover of your data and agent configuration within the exit period in our Terms. A handover does not include server handover or migration. We delete your data as described in the Terms, subject to legal retention requirements.</p>
         </div>
       </div>
       <div class="safe reveal">
@@ -2073,7 +2073,7 @@ html.lenis,html.lenis body{height:auto;}
       </details>
       <details class="faq-item reveal" id="faq-cost">
         <summary>How much does it cost?<span class="faq-icon">+</span></summary>
-        <div class="faq-body">A$500 per month, with a 30-day money-back guarantee. We do not charge GST. A one-time payment option is available on request — <a href="pricing.html">see pricing</a>. The subscription includes the Linode box fee and GCP bucket costs. AI usage is billed separately at cost through OpenRouter: you pay for what your agents actually use, not a per-seat licence.</div>
+        <div class="faq-body">There are two plans — <a href="pricing.html">see pricing</a>. <strong>Small</strong> (cloud-hosted): A$500 per month, with a 30-day money-back guarantee. We do not charge GST. A one-time payment option is available on request. The subscription includes the Linode box fee and GCP bucket costs. AI usage is billed separately at cost through OpenRouter: you pay for what your agents actually use, not a per-seat licence. <strong>Large</strong> (self-hosted): your agents run on your own hardware and accounts, priced on request.</div>
       </details>
       <details class="faq-item reveal" id="faq-chatgpt">
         <summary>Why not just use ChatGPT or Claude?<span class="faq-icon">+</span></summary>
@@ -2085,11 +2085,11 @@ html.lenis,html.lenis body{height:auto;}
       </details>
       <details class="faq-item reveal" id="faq-data">
         <summary>Is my data safe? Do you need my passwords?<span class="faq-icon">+</span></summary>
-        <div class="faq-body">Never a password — we connect through each app's official "Sign in with…" approval screen, and you can revoke any connection yourself, at any time, from your own admin settings. Hermes is installed for your business alone — on its own Linode server, with your files in a private storage bucket just for your business — each agent gets access only to the tools its job needs, by default anything customer-facing waits for a person to approve it, and we don't use your data to train AI models. More in the <a href="#security" class="tlink">security section</a>.</div>
+        <div class="faq-body">Never a password — we connect through each app's official "Sign in with…" approval screen, and you can revoke any connection yourself, at any time, from your own admin settings. Hermes is installed for your business alone — on its own Linode server, with your files in a private storage bucket just for your business, or on your own hardware if you self-host — each agent gets access only to the tools its job needs, by default anything customer-facing waits for a person to approve it, and we don't use your data to train AI models. More in the <a href="#security" class="tlink">security section</a>.</div>
       </details>
       <details class="faq-item reveal" id="faq-offboard">
         <summary>What if I want out, or something breaks?<span class="faq-icon">+</span></summary>
-        <div class="faq-body">Pause an agent, revoke a connection, or remove the app from Slack or Teams — all from your side, in seconds, and your data comes with you. If something breaks, your subscription covers it: we monitor, maintain and update your platform and keep your agents healthy. No tickets, no portals, no chasing.</div>
+        <div class="faq-body">Pause an agent, revoke a connection, or remove the app from Slack or Teams — all from your side, in seconds, and your data comes with you. If something breaks, your subscription covers it: we monitor, maintain and update your platform and keep your agents healthy. If you self-host, we fix things once you let us connect. No tickets, no portals, no chasing.</div>
       </details>
     </div>
   </div>

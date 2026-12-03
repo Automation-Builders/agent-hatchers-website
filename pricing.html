@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Agent Hatchers — A$500 per month. One-time payment fee available upon request. Includes Linode box fee and GCP bucket costs with subscription. AI usage billed separately through OpenRouter." />
+<meta name="description" content="Agent Hatchers pricing. Small: cloud-hosted in Sydney, A$500 per month including the Linode box fee and GCP bucket costs, AI usage billed at cost through OpenRouter. Large: self-hosted on your own hardware, priced on request." />
 <title>Pricing — Agent Hatchers</title>
 <link rel="canonical" href="https://agenthatchers.com/pricing.html" />
 <link rel="icon" type="image/png" href="agent-hatchers-mark.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://agenthatchers.com/pricing.html" />
 <meta property="og:title" content="Pricing — Agent Hatchers" />
-<meta property="og:description" content="A$500 per month. One-time payment fee available upon request. Includes Linode box fee and GCP bucket costs with subscription. AI usage billed separately through OpenRouter." />
+<meta property="og:description" content="Small: cloud-hosted in Sydney, A$500 per month including the Linode box fee and GCP bucket costs. Large: self-hosted on your own hardware, priced on request." />
 <meta property="og:image" content="https://agenthatchers.com/agent-hatchers-logo.png" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","url":"https://agenthatchers.com/pricing.html","name":"Pricing — Agent Hatchers","about":{"@type":"Organization","name":"Agent Hatchers","url":"https://agenthatchers.com/"}}
@@ -905,8 +905,10 @@ nav.is-scrolled{background:rgba(244,241,234,.98);border-bottom-color:var(--line)
   background:var(--accent);color:#fff;border:1px solid var(--ink);border-radius:999px;
   padding:6px 16px;white-space:nowrap;
 }
+.tiers-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;margin-inline:auto;}
+.price-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:900px){
-  .tiers{grid-template-columns:1fr;gap:22px;}
+  .tiers,.tiers-two{grid-template-columns:1fr;gap:22px;}
   .tier-hot{transform:none;}
   .tier-hot:hover{transform:translateY(-6px);}
   .tier-for{min-height:0;}
@@ -1241,26 +1243,43 @@ html.lenis,html.lenis body{height:auto;}
   <div class="wrap">
     <div class="sec-head reveal">
       <h1 class="sec-title"><em>Pricing.</em></h1>
-      <p class="sec-intro">A$500 per month. One-time payment fee available upon request.</p>
+      <p class="sec-intro">Two ways to run it. Small: we host it for you in Sydney, A$500 per month. Large: self-hosted on your own hardware, priced on request.</p>
     </div>
-    <div class="tiers" style="grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto;">
+    <div class="tiers tiers-two">
       <div class="tier reveal">
-        <h3>Monthly plan</h3>
-        <p class="tier-for">Hatch your own agents with Agent Hatchers.</p>
+        <h3>Small</h3>
+        <p class="tier-for">Cloud-hosted. We run your agents for you.</p>
         <div class="tier-amount">A$500 <span>per month</span></div>
         <p>One-time payment fee available upon request. Contact us for a quote.</p>
         <ul>
-          <li><strong>Included with subscription:</strong> Linode box fee</li>
-          <li><strong>Included with subscription:</strong> GCP bucket costs</li>
+          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage, set up for your business alone</span></li>
+          <li><span><strong>Included with subscription:</strong> Linode box fee and GCP bucket costs</span></li>
+          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
+          <li><span><strong>AI usage:</strong> billed at cost through OpenRouter, no markup</span></li>
         </ul>
         <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;">
           <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-get-started">Get started <span class="arrow">→</span></a>
           <a href="#book" class="btn btn-secondary" data-open-book data-source="pricing-monthly">Book a call <span class="arrow">→</span></a>
         </div>
       </div>
+      <div class="tier tier-hot reveal">
+        <h3>Large</h3>
+        <p class="tier-for">Self-hosted. Your agents run on your own hardware.</p>
+        <div class="tier-amount">On request <span>quoted for your business</span></div>
+        <p>Same agents, dashboard and Slack or Teams setup, on infrastructure you own.</p>
+        <ul>
+          <li><span><strong>Your hardware:</strong> a Mac Studio or Linode box, bought at your cost</span></li>
+          <li><span><strong>Your accounts:</strong> your own storage bucket (GCP or Azure), Tailscale network and OpenRouter key</span></li>
+          <li><span><strong>You decide who connects:</strong> after setup, we connect only with your permission</span></li>
+          <li><span><strong>Licences up front:</strong> the Agent Hatchers dashboard and Hermes, for use in your business</span></li>
+        </ul>
+        <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="#book" class="btn btn-primary" data-open-book data-source="pricing-large">Ask about Large <span class="arrow">→</span></a>
+        </div>
+      </div>
     </div>
 
-    <p class="price-foot reveal">The A$500/month subscription includes the Linode box fee and GCP bucket costs. We do not charge GST. AI usage is billed separately at cost through OpenRouter. Every new subscription comes with a 30-day money-back guarantee.</p>
+    <p class="price-foot reveal">Small: the A$500/month subscription includes the Linode box fee and GCP bucket costs, and AI usage is billed separately at cost through OpenRouter. Every new Small subscription comes with a 30-day money-back guarantee. Large: you pay for your own hardware, storage and AI usage directly, and we quote the setup and licences. We do not charge GST. See our <a href="terms-of-service.html">Terms</a> for how each plan works.</p>
   </div>
 </section>
 </main>
