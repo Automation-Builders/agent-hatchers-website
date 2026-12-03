@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 98 (3 Dec): answers as a vertical numbered list with a write-your-own row underneath (first screen, team size, where the time goes).
+
 Build 97 (3 Dec): first screen cut to five professional-services tiles plus "Something else" (health clinics and recruitment dropped for now).
 
 Build 96 (3 Dec): tap-first — business-type tiles for health clinics and professional services, then one-tap team size and where the time goes; research reads those answers.
@@ -18,10 +20,12 @@ Build 91 (24 Nov): dashboard cards use chroma-key cut-outs on dark surfaces, inc
 
 Every page runs the same hatching experience (shared code in `app.js` / `styles.css`):
 
-1. **What type of business do you run?** (build 97, Dec 2026) — tap-first, after tutero.ai.
-   Five professional-services tiles (accounting firm, law firm, mortgage broker, financial
-   planner, real estate agency — `BIZ_TYPES` in `app.js`) and a sixth, "Something else", that
-   opens a typed box. One tap sets the business and its industry.
+1. **What type of business do you run?** (build 98, Dec 2026) — laid out like a question in a
+   chat app: a vertical, numbered list of five professional-services answers (accounting firm,
+   law firm, mortgage broker, financial planner, real estate — `BIZ_TYPES` in `app.js`; keys 1–5
+   pick on desktop) and a "Something else? Type it" row underneath to write your own.
+   One tap sets the business and its industry. Team size and "where the time goes" use the same
+   vertical rows inside the wizard card.
 2. **The wizard** — one question per card, Hatchy asking in a speech bubble, a progress bar and
    back arrow on top, the business pinned top right (`WQ` / `wizardBody` / `wizardNext`):
    team size (one tap) → where the time goes (tap all that apply; tailored to the group) →

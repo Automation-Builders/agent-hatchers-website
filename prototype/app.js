@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 97;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 98;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -667,11 +667,11 @@
   // else is typed under "Something else"). One tap
   // picks the business AND its industry, so nothing has to be typed to get started.
   const BIZ_TYPES=[
-    {g:'Professional services',id:'accounting',label:'Accounting firm',biz:'accounting and bookkeeping firm',ind:'Financial services',ic:'calc'},
-    {g:'Professional services',id:'law',label:'Law firm',biz:'law firm',ind:'Legal & professional services',ic:'Legal & professional services'},
-    {g:'Professional services',id:'mortgage',label:'Mortgage broker',biz:'mortgage broking business',ind:'Financial services',ic:'piggy'},
-    {g:'Professional services',id:'planner',label:'Financial planner',biz:'financial planning practice',ind:'Financial services',ic:'trend'},
-    {g:'Professional services',id:'realestate',label:'Real estate',biz:'real estate agency',ind:'Real estate',ic:'Real estate'}
+    {g:'Professional services',id:'accounting',sub:'Tax, bookkeeping and advisory',label:'Accounting firm',biz:'accounting and bookkeeping firm',ind:'Financial services',ic:'calc'},
+    {g:'Professional services',id:'law',sub:'Conveyancing, family, commercial',label:'Law firm',biz:'law firm',ind:'Legal & professional services',ic:'Legal & professional services'},
+    {g:'Professional services',id:'mortgage',sub:'Home loans and refinancing',label:'Mortgage broker',biz:'mortgage broking business',ind:'Financial services',ic:'piggy'},
+    {g:'Professional services',id:'planner',sub:'Advice, super and insurance',label:'Financial planner',biz:'financial planning practice',ind:'Financial services',ic:'trend'},
+    {g:'Professional services',id:'realestate',sub:'Sales and property management',label:'Real estate',biz:'real estate agency',ind:'Real estate',ic:'Real estate'}
   ];
   const bizType=()=>BIZ_TYPES.find(t=>t.id===state.bizType)||null;
   const bizGroup=()=>{const t=bizType();return t?t.g:(guessIndustry(state.biz)==='Health & wellness'?'Health clinics':'');};
@@ -708,21 +708,22 @@
     return `<span class="wz-tick" aria-hidden="true">✓</span><span><b>${names.length} agents</b> designed for you</span><span class="wz-names">${names.slice(0,2).map(n=>`<i>${escapeHtml(n)}</i>`).join('')}${names.length>2?`<i>+${names.length-2}</i>`:''}</span>`;
   }
   function refreshWzTeam(){const el=root.querySelector('.wz-team');if(el){el.innerHTML=wzTeamHtml();el.classList.toggle('is-done',!state.teamBusy&&!!state.team);}}
+  // Laid out like a question in a chat app: a vertical, numbered list of answers (1–5 work as
+  // keys), and a row to write your own underneath.
   function welcome(){
-    const other=state.bizType==='other'||(!!state.biz&&!state.bizType);
-    const tiles=BIZ_TYPES.map((t,k)=>`<button type="button" class="wz-tile${state.bizType===t.id?' is-on':''}" style="--i:${k}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}">${wzIcon(t.ic)}<span>${escapeHtml(t.label)}</span></button>`).join('')
-      +`<button type="button" class="wz-tile is-else${other?' is-on':''}" style="--i:${BIZ_TYPES.length}" data-biz-type="other" aria-pressed="${other}">${wzIcon('pencil')}<span>Something else</span></button>`;
-    const form=`<form class="wz-prompt" id="wz-prompt" novalidate${other?'':' hidden'}><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a travel agency" value="${other?escapeHtml(state.biz):''}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
-    return screen({cls:'is-intro wz-intro',title:'What type of business do you run?',sub:'Tap one. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="wz-types"><div class="wz-grid is-types">${tiles}</div>${form}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
+    const typed=state.bizType==='other'||(!!state.biz&&!state.bizType);
+    const rows=BIZ_TYPES.map((t,k)=>`<button type="button" class="wz-row${state.bizType===t.id?' is-on':''}" style="--i:${k}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}"><span class="wz-num">${k+1}</span>${wzIcon(t.ic)}<span class="wz-rt"><span>${escapeHtml(t.label)}</span><small>${escapeHtml(t.sub||'')}</small></span><span class="wz-arrow" aria-hidden="true">${L('right')}</span></button>`).join('');
+    const write=`<form class="wz-row is-write" id="wz-prompt" style="--i:${BIZ_TYPES.length}" novalidate>${wzIcon('pencil')}<input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Something else? Type it" value="${typed?escapeHtml(state.biz):''}" aria-label="Or describe your business"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
+    return screen({cls:'is-intro wz-intro',title:'What type of business do you run?',sub:'Pick one, or write your own. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="wz-list is-types" role="group" aria-label="Type of business">${rows}${write}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
   }
   function wizardBody(q){
     let k=0;
     const tile=(attrs,on,inner,cls='')=>`<button type="button" class="wz-tile${cls}${on?' is-on':''}" style="--i:${k++}" ${attrs} aria-pressed="${!!on}">${inner}</button>`;
     const cont=(label='Continue',extra='')=>`<div class="wz-foot">${extra}<button type="submit" class="wz-go" data-action="wz-next">${label}</button></div>`;
-    if(q==='size')return {ask:'How many people work there?',hint:'Including you. It helps us size the team.',body:`<div class="wz-grid is-sizes">${SIZES.map(z=>tile(`data-size="${z}"`,state.size===z,`<span class="wz-big">${z}</span>`)).join('')}</div>`};
+    if(q==='size')return {ask:'How many people work there?',hint:'Including you. It helps us size the team.',body:`<div class="wz-list">${SIZES.map((z,i)=>tile(`data-size="${z}"`,state.size===z,`<span class="wz-num">${i+1}</span><span class="wz-rt"><span>${z==='Just me'?z:z+' people'}</span></span><span class="wz-arrow" aria-hidden="true">${L('right')}</span>`,' wz-row')).join('')}</div>`};
     if(q==='pains'){
       const list=PAINS[bizGroup()]||PAINS[''];const n=(state.pains||[]).length;
-      return {ask:'Where does most of the time go?',hint:'Tap all that apply — your agents start with these.',body:`<form class="wz-form" novalidate><div class="wz-grid is-pains">${list.map(p=>tile(`data-pain="${escapeHtml(p)}"`,(state.pains||[]).includes(p),`<span>${escapeHtml(p)}</span><span class="wz-check" aria-hidden="true"></span>`)).join('')}</div>${cont(n?'Continue':'Skip for now')}</form>`};
+      return {ask:'Where does most of the time go?',hint:'Tap all that apply — your agents start with these.',body:`<form class="wz-form" novalidate><div class="wz-list is-multi">${list.map((p,i)=>tile(`data-pain="${escapeHtml(p)}"`,(state.pains||[]).includes(p),`<span class="wz-num">${i+1}</span><span class="wz-rt"><span>${escapeHtml(p)}</span></span><span class="wz-box" aria-hidden="true"></span>`,' wz-row')).join('')}</div>${cont(n?'Continue':'Skip for now')}</form>`};
     }
     if(q==='company')return {ask:'Tell us about your company',hint:'Your name goes on the dashboard. With a website, we read it so your agents know what you actually do.',body:`<form class="wz-form" novalidate><label class="wz-label" for="biz-co">Company name</label><input class="wz-input" id="biz-co" maxlength="40" autocomplete="organization" placeholder="e.g. Peak Physio" value="${escapeHtml(state.company||config.company||'')}"><label class="wz-label" for="biz-site">Website <span>optional</span></label><input class="wz-input" id="biz-site" maxlength="120" autocomplete="url" inputmode="url" placeholder="e.g. peakphysio.com.au" value="${escapeHtml(state.website)}">${cont()}</form>`};
     if(q==='tools'){
@@ -2217,6 +2218,11 @@
       typeTimer=setTimeout(tick,del?28:60);};
     typeTimer=setTimeout(tick,1200);
   }
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||!/^[1-9]$/.test(e.key))return;
+    const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    const row=root.querySelectorAll('.wz-list > .wz-row:not(.is-write)')[+e.key-1];if(row){e.preventDefault();row.click();}
+  });
   function bind(){
     bindWho();
     root.querySelectorAll('[data-action]').forEach(el=>el.onclick=()=>{
@@ -2268,7 +2274,7 @@
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
     });
     const prompt=document.getElementById('wz-prompt');if(prompt){prompt.onsubmit=e=>{e.preventDefault();root.querySelector('[data-action="team"]')?.click();};}
-    const bi=document.getElementById('biz-intro');if(bi){bi.oninput=()=>bi.removeAttribute('aria-invalid');if(!document.getElementById('wz-prompt').hidden)typePlaceholder(bi);}
+    const bi=document.getElementById('biz-intro');if(bi){bi.oninput=()=>bi.removeAttribute('aria-invalid');}
     root.querySelectorAll('.wz-form').forEach(f=>f.onsubmit=e=>{e.preventDefault();wizardNext();});
     root.querySelectorAll('[data-biz-type]').forEach(b=>b.onclick=()=>{const id=b.dataset.bizType;
       if(id==='other'){const f=document.getElementById('wz-prompt');if(f){f.hidden=false;b.classList.add('is-on');const i=document.getElementById('biz-intro');i.focus();typePlaceholder(i);}return;}

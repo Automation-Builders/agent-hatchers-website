@@ -1917,3 +1917,36 @@ body.wz-on .rs-pop{display:none}   /* the card's own research line takes over wh
 .ob .wz-grid.is-types .wz-tile.is-else{border-style:dashed;border-color:rgba(255,255,255,.18);background:transparent;color:var(--v4-fg-2)}
 .ob .wz-grid.is-types .wz-tile.is-else.is-on{border-color:var(--sky);color:var(--v4-fg)}
 .ob .wz-intro::before{top:90px;height:380px}
+/* ===== Vertical answers (build 98): numbered rows like a question in a chat app, and a row
+   to write your own underneath ===== */
+.ob .wz-list{width:100%;display:flex;flex-direction:column;gap:8px}
+.ob .wz-list.is-types{max-width:560px}
+.ob .wz-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px 10px 12px;border-radius:14px;border:1px solid var(--hair);background:var(--v4-panel);color:var(--v4-fg);font:500 15px/20px 'Inter',system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s;animation:wzTile .34s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*35ms + 60ms)}
+.ob .wz-card .wz-row{background:var(--v4-raised);border-color:transparent;min-height:52px}
+.ob .wz-row:hover{border-color:rgba(90,180,238,.45);background:#171c23}
+.ob .wz-card .wz-row:hover{background:#222831}
+.ob .wz-row:active{transform:scale(.99)}
+.ob .wz-row:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.ob .wz-row.is-on{border-color:var(--sky);background:rgba(90,180,238,.10)}
+.ob .wz-num{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--v4-muted);font:600 12px/1 'Inter',system-ui;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s}
+.ob .wz-row.is-on .wz-num,.ob .wz-row:hover .wz-num{background:var(--sky);color:#06121c}
+.ob .wz-row .wz-ic{flex-basis:34px;width:34px;height:34px}
+.ob .wz-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ob .wz-rt small{font:400 13px/17px 'Inter',system-ui;color:var(--v4-faint)}
+.ob .wz-arrow{flex:0 0 auto;color:var(--v4-faint);opacity:0;transform:translateX(-4px);transition:opacity .15s,transform .15s}
+.ob .wz-arrow .lu{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob .wz-row:hover .wz-arrow,.ob .wz-row.is-on .wz-arrow{opacity:1;transform:none;color:var(--sky)}
+@media(hover:none){.ob .wz-arrow{opacity:.6;transform:none}}
+.ob .wz-box{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.22);transition:background-color .15s,border-color .15s}
+.ob .wz-row.is-on .wz-box{border-color:var(--sky);background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat}
+/* the write-your-own row */
+.ob .wz-row.is-write{cursor:text;border-style:dashed;border-color:rgba(255,255,255,.18);background:transparent;padding:6px 6px 6px 12px;gap:10px}
+.ob .wz-row.is-write:focus-within{border-style:solid;border-color:rgba(90,180,238,.55);box-shadow:0 0 0 4px rgba(90,180,238,.12);background:var(--v4-panel)}
+.ob .wz-row.is-write input{flex:1;min-width:0;height:44px;border:0;background:none;color:var(--v4-fg);font:400 15px/20px 'Inter',system-ui;outline:none;padding:0}
+.ob .wz-row.is-write input::placeholder{color:var(--v4-muted)}
+.ob .wz-row.is-write input[aria-invalid="true"]::placeholder{color:#f87171}
+.ob .wz-row.is-write .wz-mic{position:static;transform:none;flex:0 0 36px;width:36px;height:36px}
+.ob .wz-row.is-write .wz-send{flex-basis:40px;width:40px;height:40px;border-radius:10px}
+.ob .wz-intro::before{top:80px;height:460px}
+@media(max-width:480px){.ob .wz-row{min-height:56px;padding:8px 12px 8px 10px;gap:10px}.ob .wz-num{display:none}.ob .wz-rt small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ob .wz-row{animation:none}}
