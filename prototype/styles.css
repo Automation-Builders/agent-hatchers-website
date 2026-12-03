@@ -1891,3 +1891,23 @@ body.wz-on .rs-pop{display:none}   /* the card's own research line takes over wh
 .ob .wz-team>span:nth-child(2){flex:1 1 0;min-width:0}
 .ob .wz-pulse,.ob .wz-tick{flex:0 0 auto}
 @media(max-width:480px){.ob .wz-names{flex-basis:100%}}
+/* ===== Tap-first onboarding (build 96): business-type tiles, then size and time-sinks ===== */
+.ob .wz-intro .ob-body{padding-top:28px;gap:16px}
+.ob .wz-types{width:100%;max-width:720px;display:flex;flex-direction:column;gap:18px}
+.ob .wz-gh{margin:0 0 10px;font:600 12px/16px 'Inter',system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--v4-muted)}
+.ob .wz-grid.is-types{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.ob .wz-grid.is-types{grid-template-columns:repeat(2,1fr)}}
+.ob .wz-grid.is-types .wz-tile{min-height:64px;font-size:15px;background:var(--v4-panel);border-color:var(--hair)}
+.ob .wz-grid.is-types .wz-tile:hover{border-color:rgba(90,180,238,.45);background:#171c23}
+.ob .wz-else{display:flex;align-items:center;gap:10px;align-self:center;border:1px dashed rgba(255,255,255,.18);background:none;color:var(--v4-fg-2);border-radius:14px;padding:8px 18px 8px 8px;font:500 14px/20px 'Inter',system-ui;cursor:pointer;transition:border-color .15s,color .15s}
+.ob .wz-else .wz-ic{flex-basis:32px;width:32px;height:32px}
+.ob .wz-else:hover,.ob .wz-else.is-on{border-color:rgba(90,180,238,.5);color:var(--v4-fg)}
+.ob .wz-types .wz-prompt{align-self:center;animation:obArrive .3s ease both}
+.ob .wz-prompt[hidden]{display:none}
+.ob .wz-grid.is-sizes{grid-template-columns:repeat(5,1fr)}
+@media(max-width:560px){.ob .wz-grid.is-sizes{grid-template-columns:repeat(3,1fr)}}
+.ob .wz-grid.is-sizes .wz-tile{justify-content:center;min-height:76px}
+.ob .wz-big{font:600 18px/22px 'Inter',system-ui;letter-spacing:-.01em}
+.ob .wz-grid.is-pains{grid-template-columns:repeat(2,1fr)}
+.ob .wz-grid.is-pains .wz-tile{min-height:52px;padding-right:28px}
+.ob .wz-pulse.is-idle{animation:none;background:var(--v4-faint)}

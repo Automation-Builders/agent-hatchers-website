@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 96 (3 Dec): tap-first — business-type tiles for health clinics and professional services, then one-tap team size and where the time goes; research reads those answers.
+
 Build 95 (3 Dec): wizard down to 5 cards (company + website together), line icons and robot-picture tiles, slide transitions, live research line in the card, typed-out examples and a trust line on the first screen.
 
 Build 94 (3 Dec): onboarding rebuilt as a one-box first screen plus a one-question-per-screen wizard (after tutero.ai); research starts on the first answer.
@@ -14,18 +16,19 @@ Build 91 (24 Nov): dashboard cards use chroma-key cut-outs on dark surfaces, inc
 
 Every page runs the same hatching experience (shared code in `app.js` / `styles.css`):
 
-1. **What does your business do?** (build 94, Dec 2026, modelled on tutero.ai's first-run
-   flow) — one question and one prompt box (with mic and send), three tappable examples and
-   "More ideas". Sending it **starts the team research at once** (`startResearch` in `app.js`).
+1. **What type of business do you run?** (build 96, Dec 2026) — tap-first, after tutero.ai.
+   Twelve tiles in the two groups we build for, **Health clinics** (dental, physio, GP, allied
+   health, vet, skin & beauty) and **Professional services** (accounting, law, mortgage broker,
+   financial planner, real estate, recruitment) — `BIZ_TYPES` in `app.js`. One tap sets the
+   business and its industry. "Something else? Describe it" opens a typed box as the fallback.
 2. **The wizard** — one question per card, Hatchy asking in a speech bubble, a progress bar and
-   back arrow on top, the business text pinned top right (`WQ` / `wizardBody` / `wizardNext`):
-   industry (icon tiles; our guess from their words is pre-highlighted and one tap moves on) →
-   company name + website on one card (a new website is the only answer that starts a second
-   research run) → tools (logo tiles, plus a free-text one) → agent name (with suggestions) →
-   look (picture tiles of real hatched robots, or describe it, or a photo / website brand) →
-   **Hatch 3 designs**. A line at the foot of the card shows the research working, then the
-   agents it found (`wzTeamHtml`). Answers
-   are saved as they're typed and survive Back and reload (`state.q` is the question).
+   back arrow on top, the business pinned top right (`WQ` / `wizardBody` / `wizardNext`):
+   team size (one tap) → where the time goes (tap all that apply; tailored to the group) →
+   company name + website → tools (logo tiles tailored to the group) → agent name (suggestions)
+   → look (pictures of real robots, or describe it, or a photo / website brand) → **Hatch 3
+   designs**. The team research starts when the "where the time goes" card is continued, and
+   reads both tap answers (`researchText`); a line at the foot of the card shows it working, then
+   the agents it found. Size and time-sinks reach the session store and the Slack note.
 3. **Hatch** — three eggs hatch into three different designs behind frosted glass until the
    prospect **verifies their email** (Dec 2026): name + email → "Email me a code" → the 6-digit
    code from `portrait-proxy/api/prototype-verify` → the veil lifts and they pick a design. The
