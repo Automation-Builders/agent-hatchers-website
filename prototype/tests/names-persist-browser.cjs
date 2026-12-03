@@ -37,8 +37,8 @@ const {walkWizard}=require('./wizard-helper.cjs');
     await page.click('[data-action="back"]');await page.waitForSelector('#biz-intro');
     assert.equal(await page.inputValue('#biz-intro'),'small Brisbane plumbing business','business after Back to the start');
     // A business-type tile needs no typing: one tap and the size question is up.
-    await page.click('[data-biz-type="dental"]');await page.waitForSelector('.wz[data-q="size"]');
-    assert.equal(await page.textContent('.wz-echo'),'Dental clinic');
+    await page.click('[data-biz-type="law"]');await page.waitForSelector('.wz[data-q="size"]');
+    assert.equal(await page.textContent('.wz-echo'),'Law firm');
     assert.deepEqual(errors,[]);
     console.log('names persist across Back and reload');
   }finally{await browser.close();}
