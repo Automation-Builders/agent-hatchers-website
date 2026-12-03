@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 95 (3 Dec): wizard down to 5 cards (company + website together), line icons and robot-picture tiles, slide transitions, live research line in the card, typed-out examples and a trust line on the first screen.
+
 Build 94 (3 Dec): onboarding rebuilt as a one-box first screen plus a one-question-per-screen wizard (after tutero.ai); research starts on the first answer.
 
 Build 92 (24 Nov): a tab closed while the team research was running asks again on reload, instead of keeping the stock names for good.
@@ -17,10 +19,12 @@ Every page runs the same hatching experience (shared code in `app.js` / `styles.
    "More ideas". Sending it **starts the team research at once** (`startResearch` in `app.js`).
 2. **The wizard** — one question per card, Hatchy asking in a speech bubble, a progress bar and
    back arrow on top, the business text pinned top right (`WQ` / `wizardBody` / `wizardNext`):
-   industry (tiles; our guess from their words is pre-highlighted and one tap moves on) →
-   company name → website (skippable; a new website is the only answer that starts a second
+   industry (icon tiles; our guess from their words is pre-highlighted and one tap moves on) →
+   company name + website on one card (a new website is the only answer that starts a second
    research run) → tools (logo tiles, plus a free-text one) → agent name (with suggestions) →
-   look (style tiles, or describe it, or a photo / website brand) → **Hatch 3 designs**. Answers
+   look (picture tiles of real hatched robots, or describe it, or a photo / website brand) →
+   **Hatch 3 designs**. A line at the foot of the card shows the research working, then the
+   agents it found (`wzTeamHtml`). Answers
    are saved as they're typed and survive Back and reload (`state.q` is the question).
 3. **Hatch** — three eggs hatch into three different designs behind frosted glass until the
    prospect **verifies their email** (Dec 2026): name + email → "Email me a code" → the 6-digit

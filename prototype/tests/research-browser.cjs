@@ -38,7 +38,7 @@ const team=()=>({intro:'You juggle fares and changes all week.',researched:true,
       if(mode==='fail-then-ok')await page.waitForFunction(()=>window.testApp.state.team&&window.testApp.state.team.source==='fallback',null,{timeout:15000});
       await page.click('[data-industry="Hospitality"]');await page.waitForSelector('#biz-co');
       await page.fill('#biz-co','Y Travels');await page.click('[data-action="wz-next"]');
-      await page.click('[data-action="wz-skip"]');await page.click('[data-action="wz-next"]');
+      await page.waitForSelector('.wz[data-q="tools"]');await page.click('[data-action="wz-next"]');
       await page.fill('#agent-name','Yara');await page.click('[data-action="wz-next"]');
       if(mode==='slow')assert.equal(asks.length,1,'industry, company and tools did not start another run');
       await page.click('[data-action="generate"]');

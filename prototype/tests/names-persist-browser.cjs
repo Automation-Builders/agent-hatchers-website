@@ -21,16 +21,16 @@ const {walkWizard}=require('./wizard-helper.cjs');
     await page.fill('#agent-name','Pip');
     const backTo=async q=>{await page.click('[data-action="back"]');await page.waitForSelector(`.wz[data-q="${q}"]`);};
     await backTo('tools');assert.equal(await page.getAttribute('[data-tool-tile="Xero"]','aria-pressed'),'true','tool after Back');
-    await backTo('website');await backTo('company');
+    await backTo('company');
     assert.equal(await page.inputValue('#biz-co'),'Pipe Pros','company after Back');
-    for(const q of ['website','tools','name']){await page.click('[data-action="wz-next"]');await page.waitForSelector(`.wz[data-q="${q}"]`);}
+    for(const q of ['tools','name']){await page.click('[data-action="wz-next"]');await page.waitForSelector(`.wz[data-q="${q}"]`);}
     assert.equal(await page.inputValue('#agent-name'),'Pip','agent name after Back → Continue');
     await page.click('[data-action="wz-next"]');await page.waitForSelector('#agent-look');
     await page.fill('#agent-look','a robot plumber with a wrench');await page.waitForTimeout(700);   // past the 400ms save debounce
     await page.reload();await page.waitForSelector('#agent-look');
     assert.equal(await page.inputValue('#agent-look'),'a robot plumber with a wrench','look after reload');
     await backTo('name');assert.equal(await page.inputValue('#agent-name'),'Pip','agent name after reload');
-    await backTo('tools');await backTo('website');await backTo('company');
+    await backTo('tools');await backTo('company');
     assert.equal(await page.inputValue('#biz-co'),'Pipe Pros','company after reload');
     await backTo('industry');await page.click('[data-action="back"]');await page.waitForSelector('#biz-intro');
     assert.equal(await page.inputValue('#biz-intro'),'small Brisbane plumbing business','business after Back to the start');
