@@ -2,6 +2,8 @@
 //  1. a slow research answer was thrown away when "Type of company" no longer matched the intro
 //     answer word for word, leaving the stock team;
 //  2. a first run that failed was never retried, even once the company name was known.
+//  3. (Dec 2026) research starts while step 1 is being filled in; pressing Next must reuse that
+//     run rather than start a second one.
 // Serve the repo root at PROTOTYPE_TEST_URL (default http://127.0.0.1:8768). No remote calls.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -29,18 +31,18 @@ const team=()=>({intro:'You juggle fares and changes all week.',researched:true,
       });
       await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
       const long='Y Travels is a family-run travel agency in Brisbane booking group tours and cruises';   // over 60 characters
-      await page.fill('#biz-intro',long);
+      await page.fill('#biz-co','Y Travels');await page.fill('#biz-intro',long);
+      if(mode==='slow'){await page.waitForTimeout(2000);assert.equal(asks.length,1,'research started before Next');}
       await page.click('[data-action="team"]');
       await page.waitForSelector('#agent-name');
       if(mode==='fail-then-ok')await page.waitForFunction(()=>window.testApp.state.team&&window.testApp.state.team.source==='fallback',null,{timeout:15000});
-      await page.fill('#agent-co','Y Travels');await page.fill('#agent-name','Yara');
-      // The prospect tidies "Type of company" while the research is still thinking.
-      if(mode==='slow')await page.fill('#agent-biz','travel agency');
+      await page.fill('#agent-name','Yara');
       await page.click('[data-action="generate"]');
       await page.waitForFunction(()=>{const t=window.testApp.state.team;return t&&!window.testApp.state.teamBusy&&t.source!=='fallback';},null,{timeout:20000});
       const t=await page.evaluate(()=>window.testApp.state.team);
       assert.equal(t.agents.support.name,'Booking Change Agent');
       if(mode==='fail-then-ok')assert.equal(asks.at(-1).company,'Y Travels','the retry knows the company');
+      if(mode==='slow')assert.equal(asks.length,1,'Next reused the early run');
       assert.deepEqual(errors,[]);
       console.log(JSON.stringify({mode,asks:asks.length,team:Object.values(t.agents).map(a=>a.name)}));
       await context.close();

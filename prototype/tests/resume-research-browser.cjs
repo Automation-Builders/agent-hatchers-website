@@ -24,11 +24,11 @@ const team={intro:'Chairs, recalls and claims all week.',researched:true,more:[]
       return route.continue();
     });
     await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-    await page.fill('#biz-intro','family dental clinic in Brisbane');
-    await page.click('[data-action="team"]');await page.waitForSelector('#agent-co');
-    await page.fill('#agent-co','Probe Dental');await page.waitForTimeout(800);   // past the save debounce
+    await page.fill('#biz-co','Probe Dental');await page.fill('#biz-intro','family dental clinic in Brisbane');
+    await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
+    await page.fill('#agent-name','Molar');await page.waitForTimeout(800);   // past the save debounce
     assert.equal(asks,1);
-    await page.reload();await page.waitForSelector('#agent-co');
+    await page.reload();await page.waitForSelector('#agent-name');
     await page.waitForFunction(()=>{const t=window.testApp.state.team;return t&&!window.testApp.state.teamBusy;},null,{timeout:15000});
     const t=await page.evaluate(()=>window.testApp.state.team);
     assert.equal(asks,2,'research asked again after reload');

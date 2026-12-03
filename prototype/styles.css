@@ -1745,3 +1745,18 @@ body.dx-on{background:#0a0a0a;color:#fff}
 .ob .who-card.nudge{animation:whoNudge .45s ease}
 @keyframes whoNudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .ob .hatch-status.is-gate{color:var(--v4-fg-2,#cfcfcf)}
+/* Email verification (hatch screen): the code step of the who-card */
+.ob .who-card .who-sub b{color:var(--v4-fg);font-weight:600}
+.ob .who-row .who-code{flex:0 1 220px;letter-spacing:.35em;font:600 20px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center}
+.ob .who-row .who-code::placeholder{color:var(--v4-faint);letter-spacing:.35em}
+.ob .who-card.is-code .who-row{justify-content:flex-start}
+.ob .who-links{display:flex;gap:8px;align-items:center;margin:10px 2px 0;font:400 13px/18px 'Inter',system-ui,sans-serif;color:var(--v4-faint)}
+.ob .who-link{padding:0;border:0;background:none;color:var(--v4-muted);font:inherit;text-decoration:underline;cursor:pointer}
+.ob .who-link:hover{color:var(--v4-fg)}
+.ob .who-link:disabled{opacity:.5;cursor:default}
+.ob .who-err{margin:10px 2px 0;font:500 13px/18px 'Inter',system-ui,sans-serif;color:#fca5a5}
+.ob .who-row .name-field[aria-invalid="true"]{box-shadow:0 0 0 1.5px #f87171 inset}
+@media(max-width:560px){.ob .who-row .who-code{flex:1 1 100%}}
+/* the research card sits above the dashboard's footer bar instead of over its buttons */
+body.dx-dash .rs-pop{bottom:68px}
+.ob .who-card.is-code{animation:obArrive .3s ease both}
