@@ -99,10 +99,12 @@ class PrototypeContractTests(unittest.TestCase):
         research = (ROOT.parent / "portrait-proxy" / "lib" / "team-research.js").read_text()
         self.assertIn('id="biz-site"', self.app)
         self.assertIn("website:state.website||'',tools:state.tools||[],connectors:extra.connectors||[],roster", self.app)
-        self.assertIn("const research=text&&ind&&ind.noun?`${text} (${ind.label.toLowerCase()})`:biz;", self.app)
-        self.assertIn("researchTeam(f.biz,f.research,{industry:f.industry,connectors})", self.app)
-        # Dec 2026: research starts while step 1 is being filled in, and Next reuses that run
-        self.assertIn("if(f.key!==warmKey||(!state.teamBusy&&!state.team))startResearch(f);", self.app)
+        self.assertIn("researchTeam(state.biz,state.biz,{industry,connectors})", self.app)
+        # Dec 2026 (build 94): research starts the moment the first question is answered, before the
+        # wizard's other questions; only a new website starts a second run.
+        self.assertIn("if(researchKey()!==warmKey||(!state.teamBusy&&!state.team))startResearch();", self.app)
+        self.assertIn("const researchKey=()=>[state.biz,state.website].join('|').toLowerCase();", self.app)
+        self.assertIn("if(state.website&&researchKey()!==warmKey&&warmRuns<3)startResearch();", self.app)
         self.assertIn("import { normaliseInput, researchTeam } from '../lib/team-research.js';", team_fn)
         self.assertIn("plugins: [{ id: 'web', max_results: 5 }]", research)
         self.assertIn("stockNames.has(name.toLowerCase()) || usedNames.has(name.toLowerCase())) return null;", research)   # a stock label is rejected
@@ -172,8 +174,8 @@ class PrototypeContractTests(unittest.TestCase):
     def test_first_screen_asks_which_tools_and_profiles_lead_with_them(self):
         # The intro asks for the company's tools; both agent modals split connections into
         # "Your tools" then "Other connections available"; the answer is saved and captured.
-        self.assertIn("Which tools does your company use?", self.app)
-        self.assertIn("${toolPicker()}", self.app)
+        self.assertIn("ask:'Which tools do you use?'", self.app)
+        self.assertIn("const WQ=['industry','company','website','tools','name','look'];", self.app)
         self.assertIn("Other connections available", self.app)
         self.assertEqual(self.app.count("mcpSection("), 3)   # definition + both modals
         self.assertEqual(self.app.count("tools:state.tools||[]"), 4)   # snapshot, capture, profile request, team research

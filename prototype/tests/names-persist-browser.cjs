@@ -5,6 +5,7 @@
 // name moved to step 1.)
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {walkWizard}=require('./wizard-helper.cjs');
 (async()=>{
   const origin=process.env.PROTOTYPE_TEST_URL||'http://127.0.0.1:8768';
   const browser=await chromium.launch({headless:true,channel:'chromium'});
@@ -14,21 +15,25 @@ const assert=require('node:assert/strict');
     page.on('pageerror',e=>errors.push(e.message));
     await context.route('**/*',route=>new URL(route.request().url()).origin!==origin
       ?route.fulfill({status:400,contentType:'application/json',body:'{}'}):route.continue());
-    await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-    await page.fill('#biz-co','Pipe Pros');await page.fill('#biz-intro','small Brisbane plumbing business');
-    await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
-    const typed={'#agent-name':'Pip','#agent-look':'a robot plumber with a wrench'};
-    const check=async when=>{for(const [sel,v] of Object.entries(typed))assert.equal(await page.inputValue(sel),v,`${sel} after ${when}`);};
-    for(const [sel,v] of Object.entries(typed))await page.fill(sel,v);
-    await page.click('[data-action="back"]');await page.waitForSelector('#biz-intro');
+    await page.goto(origin+'/prototype/');
+    await walkWizard(page,{biz:'small Brisbane plumbing business',company:'Pipe Pros',tools:['Xero'],stopAt:'name'});
+    // Typed but not yet Continued: kept across Back → Continue and across a reload.
+    await page.fill('#agent-name','Pip');
+    const backTo=async q=>{await page.click('[data-action="back"]');await page.waitForSelector(`.wz[data-q="${q}"]`);};
+    await backTo('tools');assert.equal(await page.getAttribute('[data-tool-tile="Xero"]','aria-pressed'),'true','tool after Back');
+    await backTo('website');await backTo('company');
     assert.equal(await page.inputValue('#biz-co'),'Pipe Pros','company after Back');
-    await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
-    await check('Back → Next');
-    await page.fill('#agent-name','Pip');await page.waitForTimeout(700);   // past the 400ms save debounce
-    await page.reload();await page.waitForSelector('#agent-name');
-    await check('reload');
-    await page.click('[data-action="back"]');await page.waitForSelector('#biz-co');
+    for(const q of ['website','tools','name']){await page.click('[data-action="wz-next"]');await page.waitForSelector(`.wz[data-q="${q}"]`);}
+    assert.equal(await page.inputValue('#agent-name'),'Pip','agent name after Back → Continue');
+    await page.click('[data-action="wz-next"]');await page.waitForSelector('#agent-look');
+    await page.fill('#agent-look','a robot plumber with a wrench');await page.waitForTimeout(700);   // past the 400ms save debounce
+    await page.reload();await page.waitForSelector('#agent-look');
+    assert.equal(await page.inputValue('#agent-look'),'a robot plumber with a wrench','look after reload');
+    await backTo('name');assert.equal(await page.inputValue('#agent-name'),'Pip','agent name after reload');
+    await backTo('tools');await backTo('website');await backTo('company');
     assert.equal(await page.inputValue('#biz-co'),'Pipe Pros','company after reload');
+    await backTo('industry');await page.click('[data-action="back"]');await page.waitForSelector('#biz-intro');
+    assert.equal(await page.inputValue('#biz-intro'),'small Brisbane plumbing business','business after Back to the start');
     assert.deepEqual(errors,[]);
     console.log('names persist across Back and reload');
   }finally{await browser.close();}

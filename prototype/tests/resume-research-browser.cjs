@@ -4,6 +4,7 @@
 // Serve the repo root at PROTOTYPE_TEST_URL (default http://127.0.0.1:8768). No remote calls.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {walkWizard}=require('./wizard-helper.cjs');
 const team={intro:'Chairs, recalls and claims all week.',researched:true,more:[],team:[['support','Recall Booking Agent'],['sales','Treatment Plan Agent'],['documents','Clinical Notes Agent'],['invoices','HICAPS Claims Agent']].map(([id,name])=>({id,name,does:`Handles ${name}.`,job:'does the job'}))};
 (async()=>{
   const origin=process.env.PROTOTYPE_TEST_URL||'http://127.0.0.1:8768';
@@ -23,11 +24,10 @@ const team={intro:'Chairs, recalls and claims all week.',researched:true,more:[]
       if(url.pathname==='/prototype/app.js'){const r=await route.fetch();const s=(await r.text()).replace('  root.dataset.build=BUILD;','  window.testApp={state};\n  root.dataset.build=BUILD;');return route.fulfill({response:r,body:s});}
       return route.continue();
     });
-    await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-    await page.fill('#biz-co','Probe Dental');await page.fill('#biz-intro','family dental clinic in Brisbane');
-    await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
+    await page.goto(origin+'/prototype/');
+    await walkWizard(page,{biz:'family dental clinic in Brisbane',company:'Probe Dental',stopAt:'name'});
     await page.fill('#agent-name','Molar');await page.waitForTimeout(800);   // past the save debounce
-    assert.equal(asks,1);
+    assert.equal(asks,1,'one research run across the whole wizard');
     await page.reload();await page.waitForSelector('#agent-name');
     await page.waitForFunction(()=>{const t=window.testApp.state.team;return t&&!window.testApp.state.teamBusy;},null,{timeout:15000});
     const t=await page.evaluate(()=>window.testApp.state.team);

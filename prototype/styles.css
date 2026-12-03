@@ -1760,3 +1760,76 @@ body.dx-on{background:#0a0a0a;color:#fff}
 /* the research card sits above the dashboard's footer bar instead of over its buttons */
 body.dx-dash .rs-pop{bottom:68px}
 .ob .who-card.is-code{animation:obArrive .3s ease both}
+/* ===== Onboarding wizard (build 94) — one question per screen, after tutero.ai's first run =====
+   Screen 1: one big question, one prompt box with mic + send, three example chips, "More ideas".
+   Then a card: back arrow + progress bar, Hatchy asking in a speech bubble, big tap tiles that
+   move on by themselves, and the business they typed pinned top right. */
+.ob .wz-intro .ob-body{justify-content:flex-start;gap:18px;padding-top:24px}
+.ob .wz-intro .ob-art{max-width:150px}
+.ob .wz-prompt{position:relative;width:100%;max-width:620px;display:flex;align-items:center;gap:8px;background:var(--v4-raised);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:8px 8px 8px 20px;transition:border-color .15s,box-shadow .15s}
+.ob .wz-prompt:focus-within{border-color:rgba(90,180,238,.55);box-shadow:0 0 0 4px rgba(90,180,238,.12)}
+.ob .wz-prompt input{flex:1;min-width:0;height:48px;border:0;background:none;color:var(--v4-fg);font:400 17px/24px 'Inter',system-ui,sans-serif;outline:none;padding:0}
+.ob .wz-prompt input::placeholder{color:var(--v4-faint)}
+.ob .wz-prompt input[aria-invalid="true"]::placeholder{color:#f87171}
+.ob .wz-prompt .wz-mic{position:static;transform:none;flex:0 0 40px;width:40px;height:40px}
+.ob .wz-send{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:14px;background:var(--sky);color:#06121c;display:grid;place-items:center;cursor:pointer;transition:transform .15s,opacity .15s}
+.ob .wz-send .lu{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ob .wz-send:hover{opacity:.9}.ob .wz-send:active{transform:scale(.94)}
+.ob .wz-ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px}
+.ob .wz-ideas.is-left{justify-content:flex-start;margin-top:12px}
+.ob .wz-idea{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--v4-fg-2);font:500 14px/20px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;animation:obArrive .35s ease both}
+.ob .wz-idea:hover{background:var(--v4-raised);border-color:rgba(255,255,255,.2);color:var(--v4-fg)}
+.ob .wz-more{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--v4-muted);font:500 14px/20px 'Inter',system-ui;cursor:pointer;padding:4px 8px}
+.ob .wz-more .lu{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob .wz-more:hover{color:var(--v4-fg)}
+/* the card */
+.ob .wz{position:relative;justify-content:flex-start;padding-top:56px}
+@media(min-width:640px){.ob .wz{padding-top:64px}}
+.ob .wz-echo{position:absolute;top:8px;right:max(16px,calc(50% - 320px));max-width:min(60%,320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--v4-raised);color:var(--v4-fg-2);font:500 13px/18px 'Inter',system-ui}
+.ob .wz-card{width:100%;max-width:640px;background:var(--v4-panel);border:1px solid var(--hair);border-radius:24px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media(min-width:640px){.ob .wz-card{padding:28px 32px 32px}}
+.ob .wz-top{display:flex;align-items:center;gap:14px}
+.ob .wz-back{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:0;background:var(--v4-raised);color:var(--v4-fg);display:grid;place-items:center;cursor:pointer}
+.ob .wz-back .lu{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob .wz-back:hover{background:#252a32}
+.ob .wz-bar{flex:1;height:8px;border-radius:999px;background:var(--v4-raised);overflow:hidden}
+.ob .wz-bar i{display:block;height:100%;border-radius:inherit;background:var(--sky);transition:width .4s cubic-bezier(.22,1,.36,1)}
+.ob .wz-ask{display:flex;align-items:flex-start;gap:14px;margin:24px 0 20px}
+.ob .wz-av{flex:0 0 56px;width:56px;height:56px;object-fit:contain;animation:wzBob 2.4s ease-in-out infinite}
+.ob .wz-bubble{position:relative;flex:1;background:var(--v4-raised);border-radius:4px 18px 18px 18px;padding:14px 18px}
+.ob .wz-q{margin:0;font:600 20px/1.3 'Inter',system-ui,sans-serif;letter-spacing:-.01em;color:var(--v4-fg);text-wrap:balance}
+@media(min-width:640px){.ob .wz-q{font-size:22px}}
+.ob .wz-hint{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--v4-muted)}
+.ob .wz-body{animation:obArrive .3s ease both}
+.ob .wz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.ob .wz-grid{grid-template-columns:repeat(3,1fr)}}
+.ob .wz-grid.is-looks{grid-template-columns:repeat(2,1fr)}
+.ob .wz-tile{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid transparent;background:var(--v4-raised);color:var(--v4-fg);font:500 14px/18px 'Inter',system-ui,sans-serif;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s}
+.ob .wz-tile:hover{background:#222831;border-color:rgba(255,255,255,.12)}
+.ob .wz-tile:active{transform:scale(.97)}
+.ob .wz-tile.is-on{border-color:var(--sky);background:rgba(90,180,238,.12)}
+.ob .wz-tile:focus-visible,.ob .wz-idea:focus-visible,.ob .wz-go:focus-visible,.ob .wz-back:focus-visible,.ob .wz-send:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.ob .wz-emo{font-size:22px;line-height:1;flex:0 0 auto}
+.ob .wz-grid.is-tools .mcp-lg{width:24px;height:24px;flex:0 0 24px}
+.ob .wz-grid.is-looks .wz-tile{min-height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.ob .wz-input{width:100%;height:56px;padding:0 18px;border-radius:14px;border:1.5px solid transparent;background:var(--v4-raised);color:var(--v4-fg);font:400 17px/24px 'Inter',system-ui,sans-serif;outline:none}
+.ob textarea.wz-input{height:auto;min-height:72px;padding:14px 18px;margin-top:12px;resize:vertical}
+.ob .wz-input.is-small{height:48px;font-size:15px;margin-top:12px}
+.ob .wz-input:focus{border-color:rgba(90,180,238,.55)}
+.ob .wz-input::placeholder{color:var(--v4-faint)}
+.ob .wz-input[aria-invalid="true"]{border-color:#f87171}
+.ob .wz-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px}
+.ob .wz-go{height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--v4-fg);color:var(--v4-bg);font:600 15px/20px 'Inter',system-ui,sans-serif;cursor:pointer;transition:opacity .15s,transform .12s}
+.ob .wz-go:hover{opacity:.9}.ob .wz-go:active{transform:scale(.97)}
+.ob .wz-go.is-hatch{background:var(--sky);color:#06121c;width:100%;height:56px;font-size:16px}
+.ob .wz-skip{border:0;background:none;color:var(--v4-muted);font:500 15px/20px 'Inter',system-ui;cursor:pointer;padding:8px 12px}
+.ob .wz-skip:hover{color:var(--v4-fg)}
+.ob .wz-more-ref{margin-top:12px;border-radius:14px;background:var(--v4-raised);padding:0 16px}
+.ob .wz-more-ref>summary{cursor:pointer;padding:14px 0;color:var(--v4-fg-2);font:500 14px/20px 'Inter',system-ui;list-style:none}
+.ob .wz-more-ref>summary::-webkit-details-marker{display:none}
+.ob .wz-more-ref>summary::before{content:'+ ';color:var(--sky)}
+.ob .wz-more-ref[open]>summary::before{content:'− '}
+.ob .wz-more-ref[open]{padding-bottom:14px}
+@keyframes wzBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.ob .wz-av,.ob .wz-idea,.ob .wz-body{animation:none}}
+@media(max-width:480px){.ob .wz-echo{right:12px;max-width:70%}.ob .wz-ask{margin:18px 0 16px}.ob .wz-av{flex-basis:44px;width:44px;height:44px}.ob .wz-q{font-size:18px}.ob .wz-tile{font-size:13px;padding:10px 12px}}
