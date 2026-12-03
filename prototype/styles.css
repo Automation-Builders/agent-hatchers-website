@@ -2028,3 +2028,43 @@ body.ah-brand .ob .who-btn:hover{background:#fff}
 body.ah-brand .ob .hatch-zone .ob-h{font-size:48px}
 body.ah-brand .ob .ob-pill{border-radius:8px;height:56px;font-size:16px}
 body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(--hair);color:var(--v4-fg)}
+/* ===== Dashboard in the onboarding's brand dark (build 100) =====
+   Step 4+ wears the same look as the hatching flow: brand ink #16150F with paper #F4F1EA text,
+   Hatch Blue #216BAC / #C1DCE8 accents, Instrument Serif page titles, Space Mono labels and
+   8px corners instead of round pills. Only tokens and type change; layout is untouched. */
+body.dx-dash{background:#16150F}
+body.dx-dash .dx{--v4-bg:#16150F;--v4-panel:#1A1913;--v4-card:#1D1C16;--v4-raised:#25241D;--v4-raised-hover:#2C2B23;--v4-active:#2C2B23;--v4-sunken:#121109;--v4-fg:#F4F1EA;--v4-fg-2:rgba(244,241,234,.8);--v4-muted:rgba(244,241,234,.6);--v4-faint:rgba(244,241,234,.48);--v4-line:rgba(244,241,234,.11);--v4-line-strong:rgba(244,241,234,.26);--v4-tint:#25241D;--v4-tint-2:#2C2B23;--v4-accent:#216BAC;--v4-accent-hover:#2A7BC2;--v4-on-accent:#fff;--v4-accent-soft:rgba(33,107,172,.22);--v4-accent-ink:#C1DCE8;--hair:rgba(244,241,234,.13);--sky:#7FB3DE}
+/* type: serif titles, mono labels */
+body.dx-dash .dx :is(.dx-h5-top h1,.dx-team-h h1,.dx-ph h1,.dx-merch-h h1){font:400 36px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:0}
+body.dx-dash .dx :is(.dx-group-h h2){font:400 28px/1.15 'Instrument Serif',Georgia,serif;letter-spacing:0}
+body.dx-dash .dx :is(.dx-card5-h h2,.dx-an-h){font:400 22px/1.2 'Instrument Serif',Georgia,serif;letter-spacing:0}
+body.dx-dash .dx :is(.dx-h5-lab,.dx-h5-det,.dx-nav-label,.dx-count,.dx-soon,.dx-status,.dx-installed,.dx-chan-n,.dx-soon-pill){font-family:'Space Mono',ui-monospace,monospace;font-weight:400;letter-spacing:.04em}
+body.dx-dash .dx :is(.dx-h5-lab,.dx-nav-label,.dx-soon,.dx-status,.dx-installed){text-transform:uppercase}
+body.dx-dash .dx .dx-h5-lab{font-size:11px;color:var(--sky)}
+body.dx-dash .dx .dx-nav-label{font-size:9.5px}
+body.dx-dash .dx .dx-h5-cell b{font:400 40px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:0}
+/* square-ish corners instead of round pills */
+body.dx-dash .dx :is(.dx-pill,.dx-seg,.dx-seg button,.dx-search,.dx-connect,.dx-acct,.dx-rec,.dx-h5-chip,.dx-h5-chipbtn,.dx-size,.dx-qty,.dx-count,.dx-soon,.dx-soon-pill,.dx-installed,.dx-chan-n,.dx-new){border-radius:6px}
+body.dx-dash .dx :is(.dx-create,.dx-btn){border-radius:6px}
+body.dx-dash .dx :is(.dx-card5,.dx-composer,.dx-ask,.dx-idea,.dx-paywall,.dx-ws-row,.dx-chan-row,.dx-detail,.dx-prod,.dx-chart){border-radius:10px}
+body.dx-dash .dx :is(.dx-card,.dx-mcard,.dx-pic,.dx-group){border-radius:10px}
+body.dx-dash .dx .dx-nav-item{border-radius:6px}
+body.dx-dash .dx .dx-ws{border-radius:6px}
+body.dx-dash .dx .dx-ph-ic{border-radius:6px;background:var(--v4-accent-soft);color:var(--v4-accent-ink)}
+body.dx-dash .dx .dx-seg.is-light button.on,body.dx-dash .dx .dx-platform.on{background:var(--v4-fg);color:#16150F}
+body.dx-dash .dx .dx-foot{border-top-color:var(--hair)}
+body.dx-dash .dx .dx-foot .dx-pill:last-child,body.dx-dash .dx .dx-foot>.dx-pill{border-radius:6px}
+body.dx-dash .dx .dx-paywall,body.dx-dash .dx .dx-paynote{box-shadow:inset 0 0 0 1px rgba(127,179,222,.5)}
+body.dx-dash .dx .dx-bubble{border-radius:10px 10px 2px 10px}
+/* the dashboard's dialogs, menus and side panel: the same warm ink */
+body.dx-dash .modal,body.dx-dash .create-menu,body.dx-dash .notif,body.dx-dash .rs-pop,body.dx-dash .dx-peek{background:#1D1C16;color:#F4F1EA;border-color:rgba(244,241,234,.13)}
+body.dx-dash .modal{border:1px solid rgba(244,241,234,.13);border-radius:12px}
+body.dx-dash .modal h2,body.dx-dash .dx-peek-t h2{font:400 34px/1.1 'Instrument Serif',Georgia,serif;color:#F4F1EA;letter-spacing:0}
+body.dx-dash .modal .eyebrow,body.dx-dash .modal .kicker{font-family:'Space Mono',ui-monospace,monospace;color:#7FB3DE}
+body.dx-dash :is(.modal .close,.modal .btn-secondary,.modal .name-field,.modal .look-field,.modal .cp-field,.dl-file,.dl-hero,.el-current img,.merch-pay,.create-pop,.nc,.dx-peek-av,.dx-peek-x:hover,.dx-peek-body .mcp,.dx-peek-body .mate,.dx-peek-f button.is-dark){background:#25241D}
+body.dx-dash .modal .btn-primary,body.dx-dash .dx-peek-f .dx-pill,body.dx-dash .dx-peek-f button{border-radius:6px}
+body.dx-dash .modal .btn-secondary{border-radius:6px}
+body.dx-dash .create-menu button:hover,body.dx-dash .create-menu button:focus-visible{background:#2C2B23}
+body.dx-dash .dx .dx-group{background:var(--v4-panel);border:1px solid var(--hair)}
+body.dx-dash .dx .dx-nav-label{text-transform:none;letter-spacing:0;font-family:inherit;font-weight:500;font-size:10.5px}
+body.dx-dash .dx .dx-cfg-title{font:400 30px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:0}

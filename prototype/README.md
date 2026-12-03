@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 100 (3 Dec): the dashboard (step 4+) takes the same brand dark as onboarding — brand ink #16150F and paper text, Hatch Blue buttons, Instrument Serif page titles and stat numbers, Space Mono labels, 6–10px corners instead of round pills; its dialogs, menus and side panel match. CSS only (styles.css "build 100" block).
+
 Build 99 (3 Dec): onboarding (steps 0–3) wears the main site's type and blues in dark mode — Instrument Serif questions, Space Mono labels, Hatch Blue on brand ink #16150F — with formal copy; systems and style questions are vertical lists too.
 
 Build 98 (3 Dec): answers as a vertical numbered list with a write-your-own row underneath (first screen, team size, where the time goes).
