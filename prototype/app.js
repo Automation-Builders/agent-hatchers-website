@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 99;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 100;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -548,7 +548,7 @@
     const screens = [welcome,welcome,nameScreen,hatchScreen,marketScreen,connectScreen];
     const inner = screens[state.step]();
     root.innerHTML = state.step>=4 ? inner : layout(inner);
-    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);document.body.classList.toggle('wz-on',state.step===2);document.body.classList.toggle('ah-brand',state.step<=3);   // onboarding wears the main site's type and blues, in dark   // the whole flow is v4-dark, dialogs included
+    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);document.body.classList.toggle('wz-on',state.step===2);document.body.classList.remove('ah-brand');   // build 100: onboarding back to the dashboard's own dark (the build-99 brand theme is off)   // the whole flow is v4-dark, dialogs included
     bind();
     if(typeof drawNotifs==='function')drawNotifs();
     if(state.step===3)applyCutouts(root);
@@ -714,7 +714,7 @@
     const typed=state.bizType==='other'||(!!state.biz&&!state.bizType);
     const rows=BIZ_TYPES.map((t,k)=>`<button type="button" class="wz-row${state.bizType===t.id?' is-on':''}" style="--i:${k}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}"><span class="wz-num">${k+1}</span>${wzIcon(t.ic)}<span class="wz-rt"><span>${escapeHtml(t.label)}</span><small>${escapeHtml(t.sub||'')}</small></span><span class="wz-arrow" aria-hidden="true">${L('right')}</span></button>`).join('');
     const write=`<form class="wz-row is-write" id="wz-prompt" style="--i:${BIZ_TYPES.length}" novalidate>${wzIcon('pencil')}<input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Other — describe your firm" value="${typed?escapeHtml(state.biz):''}" aria-label="Or describe your business"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
-    return screen({cls:'is-intro wz-intro',eyebrow:'Agent Hatchers · Private preview',title:'Which best describes your firm?',sub:'Select one, or describe your own. We will research your firm and hatch a team of AI agents built for it.',body:`<div class="wz-list is-types" role="group" aria-label="Type of business">${rows}${write}</div><p class="wz-trust"><span>No cost</span><span>Approximately one minute</span><span>No card required</span></p>`});
+    return screen({cls:'is-intro wz-intro',title:'Which best describes your firm?',sub:'Select one, or describe your own. We will research your firm and hatch a team of AI agents built for it.',body:`<div class="wz-list is-types" role="group" aria-label="Type of business">${rows}${write}</div><p class="wz-trust"><span>No cost</span><span>Approximately one minute</span><span>No card required</span></p>`});
   }
   function wizardBody(q){
     let k=0;
@@ -740,7 +740,7 @@
   function nameScreen(){
     const qi=Math.max(0,Math.min(WQ.length-1,state.q|0));const q=WQ[qi];const w=wizardBody(q);
     const pct=Math.round((qi+1)/(WQ.length+1)*100);
-    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(bizType()?bizType().label:state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="wz-count">${qi+1} / ${WQ.length}</span></div><div class="wz-slide is-${wzDir}"><div class="wz-ask"><p class="wz-eyebrow">Question ${qi+1} of ${WQ.length}</p><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div><div class="wz-body">${w.body}</div></div><div class="wz-team${!state.teamBusy&&state.team?' is-done':''}" role="status" aria-live="polite">${wzTeamHtml()}</div></div></section>`;
+    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(bizType()?bizType().label:state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="wz-count">${qi+1} / ${WQ.length}</span></div><div class="wz-slide is-${wzDir}"><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div></div><div class="wz-body">${w.body}</div></div><div class="wz-team${!state.teamBusy&&state.team?' is-done':''}" role="status" aria-live="polite">${wzTeamHtml()}</div></div></section>`;
   }
   function designScreen(){return screen({title:`Describe how ${escapeHtml(state.name)} should look`,sub:'Write a short, practical description and we’ll hatch three designs for you to choose from.',body:`<div class="ob-form"><div class="mic-field"><textarea class="look-field" id="agent-look" maxlength="600" placeholder="e.g. a friendly rounded robot medic in blue and white, holding a checklist" aria-label="Describe the avatar">${escapeHtml(state.look)}</textarea><button type="button" class="mic-btn" data-mic="agent-look" aria-label="Dictate image description">${micSvg}</button></div>${referenceBlock()}</div>`,actions:pill('Hatch 3 designs','generate')+pill('Back','back',true)});}
   // The same continuous split-egg hatch as the welcome screen, one per design.

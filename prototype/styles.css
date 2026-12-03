@@ -2028,3 +2028,6 @@ body.ah-brand .ob .who-btn:hover{background:#fff}
 body.ah-brand .ob .hatch-zone .ob-h{font-size:48px}
 body.ah-brand .ob .ob-pill{border-radius:8px;height:56px;font-size:16px}
 body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(--hair);color:var(--v4-fg)}
+/* build 100: onboarding back on the dashboard's own dark (body.ah-brand is no longer set);
+   the selected style still needs a filled radio without the brand block */
+.ob .wz-row.is-on .wz-radio{border:6px solid #5ab4ee;background:#fff}
