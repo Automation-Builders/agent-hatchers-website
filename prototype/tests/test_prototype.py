@@ -99,11 +99,11 @@ class PrototypeContractTests(unittest.TestCase):
         research = (ROOT.parent / "portrait-proxy" / "lib" / "team-research.js").read_text()
         self.assertIn('id="biz-site"', self.app)
         self.assertIn("website:state.website||'',tools:state.tools||[],connectors:extra.connectors||[],roster", self.app)
-        self.assertIn("researchTeam(state.biz,state.biz,{industry,connectors})", self.app)
-        # Dec 2026 (build 94): research starts the moment the first question is answered, before the
-        # wizard's other questions; only a new website starts a second run.
-        self.assertIn("if(researchKey()!==warmKey||(!state.teamBusy&&!state.team))startResearch();", self.app)
-        self.assertIn("const researchKey=()=>[state.biz,state.website].join('|').toLowerCase();", self.app)
+        self.assertIn("researchTeam(state.biz,state.researchFor,{industry,connectors})", self.app)
+        # Dec 2026 (build 96): research starts once the two tap answers (team size, where the time
+        # goes) are in, and reads them; a changed answer or a new website re-researches (capped).
+        self.assertIn("if(q==='pains'&&(researchKey()!==warmKey||(!state.teamBusy&&!state.team))&&warmRuns<3){startResearch();", self.app)
+        self.assertIn("const researchKey=()=>[researchText(),state.website].join('|').toLowerCase();", self.app)
         self.assertIn("if(state.website&&researchKey()!==warmKey&&warmRuns<3)startResearch();", self.app)
         self.assertIn("import { normaliseInput, researchTeam } from '../lib/team-research.js';", team_fn)
         self.assertIn("plugins: [{ id: 'web', max_results: 5 }]", research)
@@ -129,7 +129,7 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertIn('"more": exactly ${MORE_ASK} entries', research)   # #65 asks for a couple spare
         # the researched team survives saving, review and share mode
         self.assertIn("agents:state.team.agents||{},extras:state.team.extras||[]}:null", self.app)
-        self.assertIn("['name','company','biz','industry','website','tools','look','team',", self.app)
+        self.assertIn("['name','company','biz','bizType','size','pains','industry','website','tools','look','team',", self.app)
 
     def test_demo_is_unlisted_from_search_engines(self):
         self.assertIn('name="robots" content="noindex,nofollow,noarchive"', self.demo)
@@ -175,7 +175,7 @@ class PrototypeContractTests(unittest.TestCase):
         # The intro asks for the company's tools; both agent modals split connections into
         # "Your tools" then "Other connections available"; the answer is saved and captured.
         self.assertIn("ask:'Which tools do you use?'", self.app)
-        self.assertIn("const WQ=['industry','company','tools','name','look'];", self.app)
+        self.assertIn("const WQ=['size','pains','company','tools','name','look'];", self.app)
         self.assertIn("Other connections available", self.app)
         self.assertEqual(self.app.count("mcpSection("), 3)   # definition + both modals
         self.assertEqual(self.app.count("tools:state.tools||[]"), 4)   # snapshot, capture, profile request, team research

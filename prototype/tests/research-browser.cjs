@@ -33,10 +33,13 @@ const team=()=>({intro:'You juggle fares and changes all week.',researched:true,
       await page.goto(origin+'/prototype/');
       const long='Y Travels is a family-run travel agency in Brisbane booking group tours and cruises';   // over 60 characters
       // Research starts on the very first answer, before the wizard's other questions.
-      await walkWizard(page,{biz:long,stopAt:'industry'});
-      await page.waitForTimeout(300);assert.equal(asks.length,1,'research started on the first answer');
+      // Nothing is researched until the two tap answers are in; then it starts at once.
+      await walkWizard(page,{biz:long,stopAt:'pains'});
+      assert.equal(asks.length,0,'no research before the tap answers');
+      await page.click('[data-pain="Answering calls & enquiries"]');await page.click('[data-action="wz-next"]');await page.waitForSelector('#biz-co');
+      await page.waitForTimeout(300);assert.equal(asks.length,1,'research started after the tap answers');
+      assert.match(asks[0].business,/2–5 staff\. most of their time goes on answering calls & enquiries/,'the tap answers reach the researcher');
       if(mode==='fail-then-ok')await page.waitForFunction(()=>window.testApp.state.team&&window.testApp.state.team.source==='fallback',null,{timeout:15000});
-      await page.click('[data-industry="Hospitality"]');await page.waitForSelector('#biz-co');
       await page.fill('#biz-co','Y Travels');await page.click('[data-action="wz-next"]');
       await page.waitForSelector('.wz[data-q="tools"]');await page.click('[data-action="wz-next"]');
       await page.fill('#agent-name','Yara');await page.click('[data-action="wz-next"]');

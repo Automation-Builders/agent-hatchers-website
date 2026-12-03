@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 95;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 96;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -17,7 +17,7 @@
     {id:'website',icon:'◇',name:'Website Agent',industries:['all'],keywords:['website','content','publish','webflow','wordpress','page','blog','copy','web','online'],summary:'Keeps website content accurate, on-brand and ready for approval before publishing.',portrait:'/hatchy-website.webp',team:'Marketing',scene:'It is a website agent wearing a comfy hoodie and headphones around its neck, at a dual-monitor desk in a loft studio at night editing a colourful online storefront, with sticky notes on the window and a small cactus by the keyboard.',mcps:['GitHub','Webflow','WordPress','Google Drive','Slack'],outcomes:['Draft new website pages','Update approved copy and details','Check pages for stale information','Prepare search-friendly metadata','Publish only after human approval']},
     {id:'operations',icon:'✓',name:'Operations Agent',industries:['professional-services','construction','healthcare','all'],keywords:['operations','workflow','project','task','deadline','schedule','coordination','process','compliance','ops','clinic','manufacturing'],summary:'Coordinates repeatable workflows and keeps teams informed when work changes state.',portrait:'/hatchy-routing.webp',team:'Operations',scene:'It is an operations agent wearing a project-manager lanyard and holding a marker, standing at a wall-sized kanban board covered in swim-lanes and sticky notes in a bright planning room, with interlocking gears drawn on a whiteboard behind it.',mcps:['Monday.com','Asana','Notion','Slack','Microsoft Teams'],outcomes:['Turn requests into structured work','Monitor deadlines and blockers','Prepare daily operating summaries','Chase missing information','Escalate exceptions to the right person']}
   ];
-  const state = {step:0,q:0,you:'',email:'',contactSaved:false,emailVerified:null,emailProof:'',codeSent:'',verifyTicket:'',lastCodeFor:'',name:'',biz:'',industry:'',website:'',tools:[],toolsOpen:false,look:'',team:null,teamBusy:false,refPhoto:'',brand:null,refBusy:false,refError:'',slots:[],variant:null,selectedImage:'',done:false,marketImages:{},marketRefKey:'',marketStarted:false,added:[],tab:'profiles',chatActive:0,chatExtra:{},chatTyping:{},company:'',editUses:0,profiles:[],sid:'',startedAt:0,merch:{robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false}};
+  const state = {step:0,q:0,bizType:'',size:'',pains:[],you:'',email:'',contactSaved:false,emailVerified:null,emailProof:'',codeSent:'',verifyTicket:'',lastCodeFor:'',name:'',biz:'',industry:'',website:'',tools:[],toolsOpen:false,look:'',team:null,teamBusy:false,refPhoto:'',brand:null,refBusy:false,refError:'',slots:[],variant:null,selectedImage:'',done:false,marketImages:{},marketRefKey:'',marketStarted:false,added:[],tab:'profiles',chatActive:0,chatExtra:{},chatTyping:{},company:'',editUses:0,profiles:[],sid:'',startedAt:0,merch:{robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false}};
   const root = document.getElementById('prototype-app');
   const co = () => state.company || config.company || 'Your Company';
   // What makes the three designs differ. build and finish suit any character; face only applies
@@ -205,7 +205,7 @@
   function rerunResearch(){
     const ind=industryOf(state.industry);
     const connectors=[...new Set(catalog.flatMap(a=>a.mcps).concat(TOOLS.map(t=>t.n)))];
-    researchTeam(state.biz,ind&&ind.label!==OTHER?`${state.biz} (${ind.label.toLowerCase()})`:state.biz,{industry:ind&&ind.label!==OTHER?ind.label:'',connectors}).then(()=>{if(state.teamBusy)return;teamLanded();});
+    researchTeam(state.biz,researchText(),{industry:ind&&ind.label!==OTHER?ind.label:'',connectors}).then(()=>{if(state.teamBusy)return;teamLanded();});
   }
   // A team that lands after the dashboard is up: redraw with its names, and draw portraits for
   // any of its agents (and marketplace extras) that don't have one yet.
@@ -429,7 +429,7 @@
     const profiles=await Promise.all(state.profiles.filter(p=>p.status==='complete'||p.status==='deleted').map(async p=>({name:p.name,desc:p.desc,status:p.status,img:await thumb(p.img,cardMax,true),profile:p.profile||null})));
     let chatNames=[];try{chatNames=chatProfiles().all.map(x=>x.name);}catch(e){}
     return {sid:state.sid,v:1,build:BUILD,page:location.pathname,startedAt:state.startedAt,savedAt:Date.now(),ua:navigator.userAgent.slice(0,160),
-      company:co(),you:state.you||'',email:state.contactSaved?state.email:'',emailVerified:state.contactSaved?state.emailVerified===true:null,emailProof:state.contactSaved&&state.emailVerified===true?state.emailProof||'':'',name:state.name,biz:state.biz,industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,step:state.step,tab:state.tab,done:state.done,editUses:state.editUses,
+      company:co(),you:state.you||'',email:state.contactSaved?state.email:'',emailVerified:state.contactSaved?state.emailVerified===true:null,emailProof:state.contactSaved&&state.emailVerified===true?state.emailProof||'':'',name:state.name,biz:state.biz,size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,step:state.step,tab:state.tab,done:state.done,editUses:state.editUses,
       brand:state.brand?{name:state.brand.name,url:state.brand.url,colors:state.brand.colors}:null,hadPhoto:!!state.refPhoto,
       team:state.team?{ids:state.team.ids,intro:state.team.intro,source:state.team.source,researched:!!state.team.researched,lines:state.team.lines,agents:state.team.agents||{},extras:state.team.extras||[]}:null,
       variant:state.variant,selectedImage:await heroThumb(state.selectedImage),slots,market,profiles,chats:state.chatExtra||{},chatNames};
@@ -449,7 +449,7 @@
     saveTimer=setTimeout(()=>{
       if(state.step<1){return;}
       if(!state.sid){state.sid=uid();state.startedAt=Date.now();}
-      const snap={v:1,build:BUILD,sid:state.sid,startedAt:state.startedAt,savedAt:Date.now(),step:state.step,q:state.q|0,you:state.you,email:state.email,contactSaved:!!state.contactSaved,emailVerified:state.emailVerified,emailProof:state.emailProof||'',codeSent:state.codeSent||'',verifyTicket:state.verifyTicket||'',lastCodeFor:state.lastCodeFor||'',name:state.name,company:state.company,biz:state.biz,industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,team:state.team,axes:state.axes||null,refPhoto:state.refPhoto,brand:state.brand,
+      const snap={v:1,build:BUILD,sid:state.sid,startedAt:state.startedAt,savedAt:Date.now(),step:state.step,q:state.q|0,you:state.you,email:state.email,contactSaved:!!state.contactSaved,emailVerified:state.emailVerified,emailProof:state.emailProof||'',codeSent:state.codeSent||'',verifyTicket:state.verifyTicket||'',lastCodeFor:state.lastCodeFor||'',name:state.name,company:state.company,biz:state.biz,bizType:state.bizType||'',size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,team:state.team,axes:state.axes||null,refPhoto:state.refPhoto,brand:state.brand,
         slots:state.slots.map(s=>s&&s.status==='ready'?{status:'ready',image:s.image||''}:null),variant:state.variant,selectedImage:state.selectedImage,done:state.done,
         marketImages:state.marketImages,marketRefKey:state.marketRefKey,added:state.added||[],tab:state.tab,chatActive:state.chatActive,chatExtra:state.chatExtra,editUses:state.editUses,downloadOffered:!!state.downloadOffered,
         profiles:state.profiles.filter(p=>p.status==='complete'||p.status==='deleted').map(p=>({id:p.id,name:p.name,desc:p.desc,img:p.img,step:p.step,status:p.status,profile:p.profile||null,dismissed:!!p.dismissed}))};
@@ -461,7 +461,7 @@
   async function restoreSession(){
     const snap=await loadSession();
     if(!snap||snap.v!==1||!(snap.step>=1))return false;
-    const fields=['sid','startedAt','q','you','email','contactSaved','emailVerified','emailProof','codeSent','verifyTicket','lastCodeFor','name','company','biz','industry','website','tools','look','team','axes','refPhoto','brand','variant','selectedImage','done','marketImages','marketRefKey','added','tab','chatActive','chatExtra','editUses','downloadOffered'];
+    const fields=['sid','startedAt','q','you','email','contactSaved','emailVerified','emailProof','codeSent','verifyTicket','lastCodeFor','name','company','biz','bizType','size','pains','industry','website','tools','look','team','axes','refPhoto','brand','variant','selectedImage','done','marketImages','marketRefKey','added','tab','chatActive','chatExtra','editUses','downloadOffered'];
     fields.forEach(k=>{if(snap[k]!==undefined)state[k]=snap[k];});
     state.tools=cleanTools(state.tools);
     state.slots=(snap.slots||[]).map(s=>s&&s.status==='ready'?{status:'ready',image:s.image||''}:null);
@@ -505,7 +505,7 @@
       d=await r.json();
     }
     catch(e){return fail(share?(e.message||'We couldn’t open this preview.'):'Could not load this session: '+e.message);}
-    ['name','company','biz','industry','website','tools','look','team','brand','variant','selectedImage','editUses'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)state[k]=d[k];});
+    ['name','company','biz','bizType','size','pains','industry','website','tools','look','team','brand','variant','selectedImage','editUses'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)state[k]=d[k];});
     state.tools=cleanTools(state.tools);
     state.sid=d.sid||REVIEW_SID;state.startedAt=Number(d.startedAt)||0;
     state.slots=(d.slots||[]).map(im=>im?{status:'ready',image:im}:null);
@@ -636,9 +636,6 @@
   // question per screen — Hatchy asks in a speech bubble, answers are big tiles that move on
   // when tapped, a progress bar and back arrow sit on top, and their answer stays pinned top
   // right. The research runs the whole time, so the team is ready when the dashboard opens.
-  const IDEAS=[['🦷','Dental clinic'],['🔧','Plumbing business'],['👗','Online clothing store'],['☕','Café'],['🏡','Real estate agency'],['📊','Accounting firm'],['💪','Physio clinic'],['⚖️','Law firm'],['💇','Hair salon'],['🚚','Freight company'],['🏋️','Gym'],['🎨','Marketing agency'],['🍽️','Restaurant'],['⚡','Electrician'],['🏨','Boutique hotel'],['🎓','Tutoring centre']];
-  let ideaPage=0;
-  const ideaChips=()=>{const n=3,start=(ideaPage*n)%IDEAS.length;return [0,1,2].map(k=>IDEAS[(start+k)%IDEAS.length]).map(([e,t],k)=>`<button type="button" class="wz-idea" style="--i:${k}" data-idea="${escapeHtml(t)}"><span aria-hidden="true">${e}</span>${escapeHtml(t)}</button>`).join('');};
   // Line icons (Lucide) rather than emoji: they render the same on every phone and sit in the
   // dark UI's Hatch Blue.
   const WZI={
@@ -655,6 +652,47 @@
     'Marketing & creative':'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/>',
     other:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>'
   };
+  Object.assign(WZI,{
+    dental:'<path d="M7 3c-2.2 0-4 1.8-4 4.5 0 2 .8 3.5 1.5 5 .7 1.6 1 3.5 1.5 6 .3 1.5 1 2.5 2 2.5s1.6-1 2-2.5l.5-2.5c.2-1 .8-1.5 1.5-1.5s1.3.5 1.5 1.5l.5 2.5c.4 1.5 1 2.5 2 2.5s1.7-1 2-2.5c.5-2.5.8-4.4 1.5-6 .7-1.5 1.5-3 1.5-5C21 4.8 19.2 3 17 3c-1.8 0-3 1-5 1S8.8 3 7 3z"/>',
+    physio:'<circle cx="12" cy="4.5" r="1.5"/><path d="m9 21 3-7 3 7"/><path d="m5 9 7 2 7-2"/><path d="M12 11v3"/>',
+    heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    paw:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    calc:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    piggy:'<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
+    trend:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>'
+  });
+  // The businesses we build for (Dec 2026: health clinics and professional services). One tap
+  // picks the business AND its industry, so nothing has to be typed to get started.
+  const BIZ_TYPES=[
+    {g:'Health clinics',id:'dental',label:'Dental clinic',biz:'dental clinic',ind:'Health & wellness',ic:'dental'},
+    {g:'Health clinics',id:'physio',label:'Physiotherapy',biz:'physiotherapy clinic',ind:'Health & wellness',ic:'physio'},
+    {g:'Health clinics',id:'gp',label:'GP / medical',biz:'GP medical practice',ind:'Health & wellness',ic:'Health & wellness'},
+    {g:'Health clinics',id:'allied',label:'Allied health',biz:'allied health clinic (chiro, podiatry, psychology)',ind:'Health & wellness',ic:'heart'},
+    {g:'Health clinics',id:'vet',label:'Vet clinic',biz:'veterinary clinic',ind:'Health & wellness',ic:'paw'},
+    {g:'Health clinics',id:'skin',label:'Skin & beauty clinic',biz:'cosmetic and skin clinic',ind:'Health & wellness',ic:'other'},
+    {g:'Professional services',id:'accounting',label:'Accounting firm',biz:'accounting and bookkeeping firm',ind:'Financial services',ic:'calc'},
+    {g:'Professional services',id:'law',label:'Law firm',biz:'law firm',ind:'Legal & professional services',ic:'Legal & professional services'},
+    {g:'Professional services',id:'mortgage',label:'Mortgage broker',biz:'mortgage broking business',ind:'Financial services',ic:'piggy'},
+    {g:'Professional services',id:'planner',label:'Financial planner',biz:'financial planning practice',ind:'Financial services',ic:'trend'},
+    {g:'Professional services',id:'realestate',label:'Real estate agency',biz:'real estate agency',ind:'Real estate',ic:'Real estate'},
+    {g:'Professional services',id:'recruitment',label:'Recruitment agency',biz:'recruitment agency',ind:'Legal & professional services',ic:'users'}
+  ];
+  const bizType=()=>BIZ_TYPES.find(t=>t.id===state.bizType)||null;
+  const bizGroup=()=>{const t=bizType();return t?t.g:(guessIndustry(state.biz)==='Health & wellness'?'Health clinics':'');};
+  const SIZES=['Just me','2–5','6–15','16–50','50+'];
+  const PAINS={
+    'Health clinics':['Answering calls & bookings','Reminders & recalls','No-shows & cancellations','Patient intake forms','Health fund & Medicare claims','Chasing unpaid invoices','Reviews & marketing','Admin & paperwork'],
+    'Professional services':['Answering enquiries','Client onboarding','Chasing clients for documents','Billing & unpaid invoices','Following up leads','Booking meetings','Reports & compliance','Admin & paperwork'],
+    '':['Answering calls & enquiries','Bookings & scheduling','Chasing unpaid invoices','Following up leads','Customer support','Admin & paperwork','Reports','Marketing & social']
+  };
+  const TOOL_SETS={
+    'Health clinics':['Gmail','Microsoft 365','Cliniko','Xero','MYOB','Google Calendar','Calendly','Square','Stripe','Mailchimp','Google Drive','Microsoft Teams'],
+    'Professional services':['Gmail','Microsoft 365','Xero','MYOB','QuickBooks','HubSpot','Salesforce','DocuSign','Calendly','Dropbox','Google Drive','Microsoft Teams']
+  };
+  // What the researcher reads: the business plus the two tap answers.
+  const researchText=()=>{const p=(state.pains||[]).join(', ').toLowerCase();return [state.biz+(state.size?` with ${state.size==='Just me'?'one person':state.size+' staff'}`:''),p?`most of their time goes on ${p}`:''].filter(Boolean).join('. ').slice(0,230);};
   const wzIcon=k=>`<span class="wz-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WZI[k]||WZI.other}</svg></span>`;
   // A best guess from their words, so the industry tile is usually one tap away.
   const IND_GUESS=[[/marketing|creative|design studio|ad agency|advertis|photograph|branding|media|video/,'Marketing & creative'],[/real estate|property|strata|realty|conveyanc/,'Real estate'],[/dental|dentist|physio|clinic|medical|health|gym|fitness|chiro|wellness|pharmac|salon|beauty|spa|vet\b|veterin|massage|psycholog|gp\b/,'Health & wellness'],[/plumb|electric|builder|construct|carpent|roof|landscap|trade|hvac|paint|tiler|concret|renovat/,'Trades & construction'],[/caf[eé]|restaurant|\bbar\b|hotel|\bpub\b|cater|bakery|coffee|brewer|winery|motel|hospitality/,'Hospitality'],[/account|bookkeep|mortgage|broker|financ|insur|\btax\b|adviser|advisor|wealth/,'Financial services'],[/\blaw\b|legal|solicitor|lawyer|barrister|consult|recruit|architect|engineer/,'Legal & professional services'],[/tutor|school|educat|training|childcare|\brto\b|course|academy|kinder/,'Education & training'],[/saas|software|\bapp\b|it support|\btech|startup|developer|cyber|managed service/,'Technology & software'],[/manufactur|factory|wholesal|freight|logistic|warehouse|transport|distribut|courier/,'Manufacturing & logistics'],[/shop|store|retail|boutique|e-?commerce|clothing|florist|gift|fashion|jewel/,'Retail & e-commerce']];
@@ -663,12 +701,13 @@
   // Each style shows a real hatched robot from our library, so the choice is a picture, not a word.
   const LOOKS=[['/assets/agents/hatchy-lib-sales.webp','Friendly robot','a friendly rounded robot in blue and white'],['/assets/agents/agent-reception.webp','Sleek & modern','a sleek modern humanoid robot with clean lines and a glossy finish'],['/hatchy-pop.webp','Cute mascot','a cute chunky mascot robot with big round eyes, like a vinyl toy'],['/assets/agents/agent-security.webp','Dressed for the job',null]];
   const lookFor=l=>l[2]||`a friendly robot dressed for a day's work at a ${(state.biz||'small business').toLowerCase()}, holding a tool of the trade`;
-  const WQ=['industry','company','tools','name','look'];
+  const WQ=['size','pains','company','tools','name','look'];
   let wzDir='fwd';
   const shortBiz=()=>String(state.biz||'your business').replace(/\s*\([^)]*\)\s*$/,'');
   // The research runs while they answer; this line in the card shows it working, then what it found.
   function wzTeamHtml(){
     const t=state.team;
+    if(!warmKey)return `<span class="wz-pulse is-idle" aria-hidden="true"></span><span>Two quick taps and we start researching your business</span>`;
     if(state.teamBusy||!t)return `<span class="wz-pulse" aria-hidden="true"></span><span>Researching ${escapeHtml(state.company||shortBiz())} while you answer…</span>`;
     const names=(t.ids||[]).map(id=>t.agents&&t.agents[id]&&t.agents[id].name).filter(Boolean);
     if(t.source==='fallback'||!names.length)return `<span class="wz-tick" aria-hidden="true">✓</span><span>Your starter team is ready</span>`;
@@ -676,23 +715,27 @@
   }
   function refreshWzTeam(){const el=root.querySelector('.wz-team');if(el){el.innerHTML=wzTeamHtml();el.classList.toggle('is-done',!state.teamBusy&&!!state.team);}}
   function welcome(){
-    const form=`<form class="wz-prompt" id="wz-prompt" novalidate><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a dental clinic in Perth" value="${escapeHtml(state.biz)}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form><div class="wz-ideas" id="wz-ideas">${ideaChips()}</div><button type="button" class="wz-more" data-action="more-ideas">${L('refresh')}More ideas</button><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`;
-    return screen({cls:'is-intro wz-intro',title:'What does your business do?',sub:'A few words is plenty. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="ob-art" aria-hidden="true">${hatch5()}</div>${form}`});
+    let k=0;
+    const groups=[...new Set(BIZ_TYPES.map(t=>t.g))].map(g=>`<div class="wz-group"><h2 class="wz-gh">${g}</h2><div class="wz-grid is-types">${BIZ_TYPES.filter(t=>t.g===g).map(t=>`<button type="button" class="wz-tile${state.bizType===t.id?' is-on':''}" style="--i:${k++}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}">${wzIcon(t.ic)}<span>${escapeHtml(t.label)}</span></button>`).join('')}</div></div>`).join('');
+    const other=state.bizType==='other'||(!!state.biz&&!state.bizType);
+    const form=`<form class="wz-prompt" id="wz-prompt" novalidate${other?'':' hidden'}><input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="e.g. a travel agency" value="${other?escapeHtml(state.biz):''}" aria-label="What your business does"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
+    return screen({cls:'is-intro wz-intro',title:'What type of business do you run?',sub:'Tap one. We’ll research it and hatch a team of AI agents built for you.',body:`<div class="wz-types">${groups}<button type="button" class="wz-else${other?' is-on':''}" data-biz-type="other">${wzIcon('pencil')}<span>Something else? Describe it</span></button>${form}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
   }
   function wizardBody(q){
     let k=0;
     const tile=(attrs,on,inner,cls='')=>`<button type="button" class="wz-tile${cls}${on?' is-on':''}" style="--i:${k++}" ${attrs} aria-pressed="${!!on}">${inner}</button>`;
     const cont=(label='Continue',extra='')=>`<div class="wz-foot">${extra}<button type="submit" class="wz-go" data-action="wz-next">${label}</button></div>`;
-    if(q==='industry'){
-      const guess=state.industry||guessIndustry(state.biz);
-      return {ask:'Which industry is closest?',hint:guess&&!state.industry?`Looks like ${guess.toLowerCase()} — tap to confirm.`:'Tap the closest one.',body:`<div class="wz-grid">${INDUSTRIES.filter(i=>i.label!==OTHER).map(i=>tile(`data-industry="${escapeHtml(i.label)}"`,i.label===guess,`${wzIcon(i.label)}<span class="wz-tl"><span>${escapeHtml(i.label)}</span><small>${escapeHtml('e.g. '+i.eg.replace(/^e\.g\.\s*/,'').split(',')[0])}</small></span>`)).join('')}${tile(`data-industry="${OTHER}"`,state.industry===OTHER,`${wzIcon('other')}<span class="wz-tl"><span>Something else</span><small>We’ll work it out</small></span>`)}</div>`};
+    if(q==='size')return {ask:'How many people work there?',hint:'Including you. It helps us size the team.',body:`<div class="wz-grid is-sizes">${SIZES.map(z=>tile(`data-size="${z}"`,state.size===z,`<span class="wz-big">${z}</span>`)).join('')}</div>`};
+    if(q==='pains'){
+      const list=PAINS[bizGroup()]||PAINS[''];const n=(state.pains||[]).length;
+      return {ask:'Where does most of the time go?',hint:'Tap all that apply — your agents start with these.',body:`<form class="wz-form" novalidate><div class="wz-grid is-pains">${list.map(p=>tile(`data-pain="${escapeHtml(p)}"`,(state.pains||[]).includes(p),`<span>${escapeHtml(p)}</span><span class="wz-check" aria-hidden="true"></span>`)).join('')}</div>${cont(n?'Continue':'Skip for now')}</form>`};
     }
     if(q==='company')return {ask:'Tell us about your company',hint:'Your name goes on the dashboard. With a website, we read it so your agents know what you actually do.',body:`<form class="wz-form" novalidate><label class="wz-label" for="biz-co">Company name</label><input class="wz-input" id="biz-co" maxlength="40" autocomplete="organization" placeholder="e.g. Peak Physio" value="${escapeHtml(state.company||config.company||'')}"><label class="wz-label" for="biz-site">Website <span>optional</span></label><input class="wz-input" id="biz-site" maxlength="120" autocomplete="url" inputmode="url" placeholder="e.g. peakphysio.com.au" value="${escapeHtml(state.website)}">${cont()}</form>`};
     if(q==='tools'){
-      const pop=TOOLS.filter(t=>POPULAR_TOOLS.has(t.n)).map(t=>t.n);
+      const pop=TOOL_SETS[bizGroup()]||TOOLS.filter(t=>POPULAR_TOOLS.has(t.n)).map(t=>t.n);
       const all=[...pop,...(state.tools||[]).filter(n=>!pop.includes(n))];
       const n=(state.tools||[]).length;
-      return {ask:'Which tools do you use?',hint:'Pick any — your agents plug into them. Skip if you’re not sure.',body:`<form class="wz-form" novalidate><div class="wz-grid is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span>${escapeHtml(t)}</span><span class="wz-check" aria-hidden="true"></span>`)).join('')}</div><input class="wz-input is-small" id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Something else? Type it and press Enter" aria-label="Add another tool">${cont(n?`Continue with ${n} tool${n===1?'':'s'}`:'Skip for now')}</form>`};
+      return {ask:'Which tools do you use?',hint:'Pick any — your agents plug into them. Skip if you’re not sure.',body:`<form class="wz-form" novalidate><div class="wz-grid is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span>${escapeHtml(t)}</span><span class="wz-check" aria-hidden="true"></span>`)).join('')}</div><input class="wz-input is-small" id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Another tool? Type it, then Enter" aria-label="Add another tool">${cont(n?`Continue with ${n} tool${n===1?'':'s'}`:'Skip for now')}</form>`};
     }
     if(q==='name')return {ask:'What should we call your agent?',hint:'Your first agent leads the team. You can rename it later.',body:`<form class="wz-form" novalidate><input class="wz-input" id="agent-name" maxlength="28" autocomplete="off" placeholder="e.g. Pip" value="${escapeHtml(state.name)}" aria-label="Agent name"><div class="wz-ideas is-left">${NAME_IDEAS.map((n,i)=>`<button type="button" class="wz-idea" style="--i:${i}" data-name-idea="${n}">${n}</button>`).join('')}</div>${cont()}</form>`};
     // look
@@ -702,7 +745,7 @@
   function nameScreen(){
     const qi=Math.max(0,Math.min(WQ.length-1,state.q|0));const q=WQ[qi];const w=wizardBody(q);
     const pct=Math.round((qi+1)/(WQ.length+1)*100);
-    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="wz-count">${qi+1}/${WQ.length}</span></div><div class="wz-slide is-${wzDir}"><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div></div><div class="wz-body">${w.body}</div></div><div class="wz-team${!state.teamBusy&&state.team?' is-done':''}" role="status" aria-live="polite">${wzTeamHtml()}</div></div></section>`;
+    return `<section class="ob-screen wz" data-q="${q}"><div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(bizType()?bizType().label:state.biz)}</div><div class="wz-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="wz-count">${qi+1}/${WQ.length}</span></div><div class="wz-slide is-${wzDir}"><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">${w.ask}</h1>${w.hint?`<p class="wz-hint">${w.hint}</p>`:''}</div></div><div class="wz-body">${w.body}</div></div><div class="wz-team${!state.teamBusy&&state.team?' is-done':''}" role="status" aria-live="polite">${wzTeamHtml()}</div></div></section>`;
   }
   function designScreen(){return screen({title:`Describe how ${escapeHtml(state.name)} should look`,sub:'Write a short, practical description and we’ll hatch three designs for you to choose from.',body:`<div class="ob-form"><div class="mic-field"><textarea class="look-field" id="agent-look" maxlength="600" placeholder="e.g. a friendly rounded robot medic in blue and white, holding a checklist" aria-label="Describe the avatar">${escapeHtml(state.look)}</textarea><button type="button" class="mic-btn" data-mic="agent-look" aria-label="Dictate image description">${micSvg}</button></div>${referenceBlock()}</div>`,actions:pill('Hatch 3 designs','generate')+pill('Back','back',true)});}
   // The same continuous split-egg hatch as the welcome screen, one per design.
@@ -2136,18 +2179,30 @@
   // The key is the business text and website only: picking an industry tile or typing the
   // company name later doesn't start a second (paid, rate-limited) run; a website does.
   let warmKey='',warmTimer=0,warmRuns=0;let marketWaiting=false;
-  const researchKey=()=>[state.biz,state.website].join('|').toLowerCase();
+  const researchKey=()=>[researchText(),state.website].join('|').toLowerCase();
   function startResearch(){
     warmKey=researchKey();warmRuns++;
     // The industry tile comes after this starts, so the first run uses our guess from their words.
     const ind=industryOf(state.industry),industry=ind&&ind.label!==OTHER?ind.label:guessIndustry(state.biz);
+    state.researchFor=researchText();
     const connectors=[...new Set(catalog.flatMap(a=>a.mcps).concat(TOOLS.map(t=>t.n)))];
-    researchTeam(state.biz,state.biz,{industry,connectors}).then(()=>{if(state.teamBusy)return;researchPopDone(state.team);refreshWzTeam();teamLanded();});
+    researchTeam(state.biz,state.researchFor,{industry,connectors}).then(()=>{if(state.teamBusy)return;researchPopDone(state.team);refreshWzTeam();teamLanded();});
     refreshWzTeam();
+  }
+  // A business picked (a tile, or typed under "Something else"): on to the questions. Research
+  // waits for the two tap answers (size, where the time goes) so it knows what to look for.
+  function startWizard({bizType,biz,industry}){
+    const changed=biz!==state.biz;
+    state.bizType=bizType;state.biz=biz;state.industry=industry||guessIndustry(biz)||'';
+    if(window.ahTrack)ahTrack('DemoStart');
+    if(changed){state.q=0;warmKey='';researchPopStop();}
+    clearTimeout(warmTimer);wzDir='fwd';
+    state.step=2;state.q=state.q|0;render();
   }
   function wizardTo(qi){wzDir=qi<(state.q|0)?'back':'fwd';state.q=qi;render();const f=root.querySelector('.wz-input');if(f&&!('ontouchstart' in window))f.focus();}
   function wizardNext(){
     const q=WQ[state.q|0];
+    if(q==='pains'&&(researchKey()!==warmKey||(!state.teamBusy&&!state.team))&&warmRuns<3){startResearch();if(state.teamBusy)researchPopStart();}
     if(q==='company'){const el=document.getElementById('biz-co');const v=el?el.value.trim():'';if(!v){el?.setAttribute('aria-invalid','true');el?.focus();return;}state.company=v;
       const site=document.getElementById('biz-site');state.website=site?site.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'').slice(0,120):'';
       if(state.website&&researchKey()!==warmKey&&warmRuns<3)startResearch();}
@@ -2159,7 +2214,7 @@
   let typeTimer=0;
   function typePlaceholder(el){
     clearTimeout(typeTimer);if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const ex=['a dental clinic in Perth','a family plumbing business','an online clothing store','a café with two locations','a mortgage broking firm','a physio clinic'];
+    const ex=['a travel agency','a family plumbing business','an online clothing store','a café with two locations','an IT support company','a cleaning company'];
     let w=0,c=0,del=false;
     const tick=()=>{if(!document.body.contains(el)||el.value||document.activeElement===el&&el.value)return;const word=ex[w%ex.length];
       c+=del?-1:1;el.placeholder='e.g. '+word.slice(0,c);
@@ -2168,7 +2223,6 @@
       typeTimer=setTimeout(tick,del?28:60);};
     typeTimer=setTimeout(tick,1200);
   }
-  function bindIdeas(){root.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{const el=document.getElementById('biz-intro');if(!el)return;el.value=b.dataset.idea;root.querySelector('[data-action="team"]')?.click();});}
   function bind(){
     bindWho();
     root.querySelectorAll('[data-action]').forEach(el=>el.onclick=()=>{
@@ -2176,16 +2230,9 @@
       if(a==='back'){if(state.step===2&&(state.q|0)>0){wizardTo((state.q|0)-1);return;}state.step=state.step===2?0:Math.max(0,state.step-1);render()}
       if(a==='wz-next'){wizardNext();return;}
       if(a==='wz-skip'){const el=document.getElementById('biz-site');if(el)el.value='';wizardNext();return;}
-      if(a==='more-ideas'){ideaPage++;const box=document.getElementById('wz-ideas');if(box){box.innerHTML=ideaChips();bindIdeas();}return;}
       if(a==='next'){state.step++;render()}
       if(a==='team'){const input=document.getElementById('biz-intro');const text=input?input.value.trim():'';if(!text){input?.focus();input?.setAttribute('aria-invalid','true');return}
-        const changed=text!==state.biz;state.biz=text;if(window.ahTrack)ahTrack('DemoStart');
-        if(changed)state.q=0;   // a new answer starts the questions again (earlier answers stay filled in)
-        // Research starts now, before any other question — the rest of the wizard is its head start.
-        clearTimeout(warmTimer);
-        if(researchKey()!==warmKey||(!state.teamBusy&&!state.team))startResearch();
-        if(state.teamBusy)researchPopStart();
-        state.step=2;state.q=state.q|0;render()}
+        startWizard({bizType:'other',biz:text,industry:''});}
       if(a==='generate'){const input=document.getElementById('agent-name');const name=input?input.value.trim():String(state.name||'').trim();if(!name){if(input){input.focus();input.setAttribute('aria-invalid','true');}else wizardTo(WQ.indexOf('name'));return}state.name=name;const lookTa=document.getElementById('agent-look');state.look=(lookTa&&lookTa.value.trim())||(hasReference()?'a friendly robot mascot':'a friendly rounded robot in blue and white');if(needsResearch())rerunResearch();generateAgents()}
       if(a==='redesign'){if(hatchesLeft()){state.step=2;state.q=WQ.indexOf('look');render()}else hatchPop()}
       if(a==='retry-designs'){retryDesigns(state.slots.map((x,i)=>x&&x.status==='failed'?i:-1).filter(i=>i>=0));return;}
@@ -2212,7 +2259,7 @@
         const s=state.slots[state.variant];
         state.selectedImage=(s&&s.image)||state.selectedImage||((state.slots.find(x=>x&&x.image)||{}).image)||'';
         document.querySelectorAll('.confetti').forEach(c=>c.remove());if(window.ahTrack)ahTrack('DemoComplete');state.step=4;render();generateMarket()}
-      if(a==='reset'){researchPopStop();clearTimeout(warmTimer);warmKey='';warmRuns=0;state.q=0;state.step=0;state.you='';state.email='';state.contactSaved=false;state.emailVerified=null;state.emailProof='';state.codeSent='';state.verifyTicket='';state.lastCodeFor='';state.name='';state.company='';state.biz='';state.industry='';state.website='';state.tools=[];state.toolsOpen=false;state.look='';state.team=null;state.teamBusy=false;state.refPhoto='';state.brand=null;state.refBusy=false;state.refError='';state.slots=[];state.variant=null;state.selectedImage='';state.done=false;state.ownBox=false;state.marketImages={};state.marketStarted=false;state.added=[];state.tab='profiles';state.chatActive=0;state.chatExtra={};state.chatTyping={};state.editUses=0;state.downloadOffered=false;state.profiles=[];state.sid='';state.startedAt=0;notifHidden=false;drawNotifs();clearSession();state.merch={robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false};document.querySelectorAll('.confetti').forEach(c=>c.remove());render()}
+      if(a==='reset'){researchPopStop();clearTimeout(warmTimer);warmKey='';warmRuns=0;state.q=0;state.bizType='';state.size='';state.pains=[];state.step=0;state.you='';state.email='';state.contactSaved=false;state.emailVerified=null;state.emailProof='';state.codeSent='';state.verifyTicket='';state.lastCodeFor='';state.name='';state.company='';state.biz='';state.industry='';state.website='';state.tools=[];state.toolsOpen=false;state.look='';state.team=null;state.teamBusy=false;state.refPhoto='';state.brand=null;state.refBusy=false;state.refError='';state.slots=[];state.variant=null;state.selectedImage='';state.done=false;state.ownBox=false;state.marketImages={};state.marketStarted=false;state.added=[];state.tab='profiles';state.chatActive=0;state.chatExtra={};state.chatTyping={};state.editUses=0;state.downloadOffered=false;state.profiles=[];state.sid='';state.startedAt=0;notifHidden=false;drawNotifs();clearSession();state.merch={robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false};document.querySelectorAll('.confetti').forEach(c=>c.remove());render()}
     });
     root.querySelectorAll('[data-egg-retry]').forEach(b=>b.onclick=e=>{e.stopPropagation();retryDesigns([+b.dataset.eggRetry]);});
     root.querySelectorAll('[data-egg]').forEach(el=>{
@@ -2226,10 +2273,14 @@
       el.onclick=pick;
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
     });
-    const prompt=document.getElementById('wz-prompt');if(prompt){prompt.onsubmit=e=>{e.preventDefault();root.querySelector('[data-action="team"]')?.click();};bindIdeas();}
-    const bi=document.getElementById('biz-intro');if(bi){bi.oninput=()=>bi.removeAttribute('aria-invalid');typePlaceholder(bi);}
+    const prompt=document.getElementById('wz-prompt');if(prompt){prompt.onsubmit=e=>{e.preventDefault();root.querySelector('[data-action="team"]')?.click();};}
+    const bi=document.getElementById('biz-intro');if(bi){bi.oninput=()=>bi.removeAttribute('aria-invalid');if(!document.getElementById('wz-prompt').hidden)typePlaceholder(bi);}
     root.querySelectorAll('.wz-form').forEach(f=>f.onsubmit=e=>{e.preventDefault();wizardNext();});
-    root.querySelectorAll('[data-industry].wz-tile').forEach(t=>t.onclick=()=>{state.industry=t.dataset.industry;wizardNext();});
+    root.querySelectorAll('[data-biz-type]').forEach(b=>b.onclick=()=>{const id=b.dataset.bizType;
+      if(id==='other'){const f=document.getElementById('wz-prompt');if(f){f.hidden=false;b.classList.add('is-on');const i=document.getElementById('biz-intro');i.focus();typePlaceholder(i);}return;}
+      const t=BIZ_TYPES.find(x=>x.id===id);if(t)startWizard({bizType:t.id,biz:t.biz,industry:t.ind});});
+    root.querySelectorAll('[data-size]').forEach(t=>t.onclick=()=>{state.size=t.dataset.size;root.querySelectorAll('[data-size]').forEach(x=>{const on=x===t;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on);});saveSession();setTimeout(()=>wizardNext(),180);});
+    root.querySelectorAll('[data-pain]').forEach(t=>t.onclick=()=>{const p=t.dataset.pain;const on=!(state.pains||[]).includes(p);state.pains=on?[...(state.pains||[]),p]:(state.pains||[]).filter(x=>x!==p);t.classList.toggle('is-on',on);t.setAttribute('aria-pressed',on);const go=root.querySelector('.wz-go');if(go)go.textContent=state.pains.length?'Continue':'Skip for now';saveSession();});
     root.querySelectorAll('[data-tool-tile]').forEach(t=>t.onclick=()=>{const n=t.dataset.toolTile;const on=!hasTool(n);state.tools=on?[...(state.tools||[]),n]:(state.tools||[]).filter(x=>x.toLowerCase()!==n.toLowerCase());t.classList.toggle('is-on',on);t.setAttribute('aria-pressed',on);const go=root.querySelector('.wz-go');const k=state.tools.length;if(go)go.textContent=k?`Continue with ${k} tool${k===1?'':'s'}`:'Skip for now';saveSession();});
     const other=document.getElementById('wz-tool-other');if(other)other.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=other.value.trim().slice(0,30);if(v&&!hasTool(v)){state.tools=[...(state.tools||[]),v];render();document.getElementById('wz-tool-other')?.focus();}}};
     root.querySelectorAll('[data-name-idea]').forEach(b=>b.onclick=()=>{const el=document.getElementById('agent-name');if(el)el.value=b.dataset.nameIdea;state.name=b.dataset.nameIdea;wizardNext();});

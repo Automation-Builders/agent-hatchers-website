@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
         }
         await route.continue();
       });
-      await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
+      await page.goto(origin+'/prototype/');await page.waitForSelector('[data-biz-type]');
       for(const [biz,expected] of [['online travel agency',7],['online clothing retailer',10],['unknown business',7]]){
         await page.evaluate(({biz})=>{const {state,render}=window.testApp;Object.assign(state,{biz,industry:'',name:'Retail Warehouse',look:'shop full of stock',step:4,tab:'market',team:{ids:['returns','inventory','logistics','support'],lines:{}},added:[],variant:null});render();},{biz});
         const cards=await page.locator('.mkt-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.agent));

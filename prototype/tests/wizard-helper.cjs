@@ -1,12 +1,17 @@
-// Walks the build-94 onboarding: the one-box first screen, then the one-question-per-screen
-// wizard (industry → company + website → tools → agent name → look; build 95). Stops on the look question
-// unless `generate` is set. Any answer left out takes the quickest path (guess / skip).
-async function walkWizard(page,{biz,company='Test Co',industry,site='',tools=[],name='Pip',look='',stopAt,generate=false}={}){
-  await page.waitForSelector('#biz-intro');
-  await page.fill('#biz-intro',biz);await page.click('[data-action="team"]');
+// Walks the build-96 onboarding: business-type tiles (or "Something else" + a typed description),
+// then one question per card — team size → where the time goes → company + website → tools →
+// agent name → look. Stops on the look question unless `generate` is set, or earlier at `stopAt`.
+// Research starts when the "where the time goes" card is continued.
+async function walkWizard(page,{type,biz,size='2–5',pains=[],company='Test Co',site='',tools=[],name='Pip',look='',stopAt,generate=false}={}){
+  await page.waitForSelector('[data-biz-type]');
+  if(type)await page.click(`[data-biz-type="${type}"]`);
+  else{await page.click('[data-biz-type="other"]');await page.fill('#biz-intro',biz);await page.click('[data-action="team"]');}
   const at=async q=>{await page.waitForSelector(`.wz[data-q="${q}"]`);return stopAt===q;};
-  if(await at('industry'))return;
-  await page.click(industry?`[data-industry="${industry}"]`:'[data-industry].wz-tile.is-on, [data-industry="Something else"]');
+  if(await at('size'))return;
+  await page.click(`[data-size="${size}"]`);
+  if(await at('pains'))return;
+  for(const p of pains)await page.click(`[data-pain="${p}"]`);
+  await page.click('[data-action="wz-next"]');
   if(await at('company'))return;
   await page.fill('#biz-co',company);if(site)await page.fill('#biz-site',site);
   await page.click('[data-action="wz-next"]');
