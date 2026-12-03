@@ -2031,3 +2031,25 @@ body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(-
 /* build 100: onboarding back on the dashboard's own dark (body.ah-brand is no longer set);
    the selected style still needs a filled radio without the brand block */
 .ob .wz-row.is-on .wz-radio{border:6px solid #5ab4ee;background:#fff}
+/* ===== Hatch screen in the question card (build 101) =====
+   Same card, top bar and Hatchy bubble as the wizard; eggs, the email form and the buttons sit inside it. */
+.ob .hatch-zone .wz-card.hatch-card{max-width:640px}
+.ob .hatch-card .wz-count{white-space:nowrap}
+.ob .hatch-card .wz-hint.ob-sub{margin:4px 0 0;max-width:none;font-size:14px;line-height:20px;color:var(--v4-muted);text-align:left}
+.ob .hatch-card .ob-body{margin:0;width:100%}
+.ob .hatch-card .hatch-row{max-width:none;margin:4px 0 0}
+.ob .hatch-card .who-card{max-width:none;margin:14px 0 0;border-radius:14px;background:var(--v4-raised)}
+.ob .hatch-card .who-row .name-field{background:var(--v4-panel);border:1px solid var(--hair);border-radius:10px}
+.ob .hatch-card .who-done{margin:16px 0 0}
+.ob .hatch-card .hatch-actions{margin:16px 0 0;width:100%}
+.ob .hatch-card .ob-pill{height:52px;font-size:15px}
+.ob .hatch-card .ob-pill:not(.is-back){background:var(--sky);color:#06121c;font-weight:600}
+@media(max-width:520px){.ob .hatch-card .who-row{flex-wrap:wrap}.ob .hatch-card .who-row .name-field{flex:1 1 100%}.ob .hatch-card .who-btn{flex:1 1 100%}}
+.ob .hatch-card{display:block;text-align:left}
+.ob .hatch-card .wz-top{width:100%}
+.ob .hatch-card .wz-bar{flex:1 1 auto}
+.ob .hatch-card .wz-q{text-align:left}
+.ob .hatch-card .hatch-row{min-height:0;gap:clamp(4px,2vw,16px);justify-content:space-between;margin-top:18px}
+.ob .hatch-card .egg-cell{flex:1 1 0;min-width:0;padding:8px 4px 6px}
+.ob .hatch-card .hx6{width:100%;max-width:170px}
+.ob .hatch-card .hatch-number{text-align:center}
