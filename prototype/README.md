@@ -2,7 +2,7 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
-Build 99 (3 Dec): onboarding (steps 0–3) wears the main site's paper/ink look — Instrument Serif questions, Space Mono labels, Hatch Blue — with formal copy; systems and style questions are vertical lists too. The dashboard stays dark.
+Build 99 (3 Dec): onboarding (steps 0–3) wears the main site's type and blues in dark mode — Instrument Serif questions, Space Mono labels, Hatch Blue on brand ink #16150F — with formal copy; systems and style questions are vertical lists too.
 
 Build 98 (3 Dec): answers as a vertical numbered list with a write-your-own row underneath (first screen, team size, where the time goes).
 

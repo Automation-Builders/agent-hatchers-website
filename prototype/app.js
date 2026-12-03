@@ -548,7 +548,7 @@
     const screens = [welcome,welcome,nameScreen,hatchScreen,marketScreen,connectScreen];
     const inner = screens[state.step]();
     root.innerHTML = state.step>=4 ? inner : layout(inner);
-    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);document.body.classList.toggle('wz-on',state.step===2);document.body.classList.toggle('ah-paper',state.step<=3);   // onboarding wears the main site's paper and ink; the dashboard stays dark   // the whole flow is v4-dark, dialogs included
+    document.body.classList.add('dx-on');document.body.classList.toggle('dx-dash',state.step>=4);document.body.classList.toggle('wz-on',state.step===2);document.body.classList.toggle('ah-brand',state.step<=3);   // onboarding wears the main site's type and blues, in dark   // the whole flow is v4-dark, dialogs included
     bind();
     if(typeof drawNotifs==='function')drawNotifs();
     if(state.step===3)applyCutouts(root);
@@ -730,7 +730,7 @@
       const pop=TOOL_SETS[bizGroup()]||TOOLS.filter(t=>POPULAR_TOOLS.has(t.n)).map(t=>t.n);
       const all=[...pop,...(state.tools||[]).filter(n=>!pop.includes(n))];
       const n=(state.tools||[]).length;
-      return {ask:'Which systems does your firm use?',hint:'Select all that apply. Your agents will connect to these.',body:`<form class="wz-form" novalidate><div class="wz-list is-multi is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span class="wz-rt"><span>${escapeHtml(t)}</span></span><span class="wz-box" aria-hidden="true"></span>`,' wz-row')).join('')}<label class="wz-row is-write">${wzIcon('pencil')}<input id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Other — type a system and press Enter" aria-label="Add another system"></label></div>${cont(n?`Continue with ${n} system${n===1?'':'s'}`:'Skip')}</form>`};
+      return {ask:'Which systems does your firm use?',hint:'Select all that apply. Your agents will connect to these.',body:`<form class="wz-form" novalidate><div class="wz-list is-multi is-tools">${all.map(t=>tile(`data-tool-tile="${escapeHtml(t)}"`,hasTool(t),`${mcpIcon(t)}<span class="wz-rt"><span>${escapeHtml(t)}</span></span><span class="wz-box" aria-hidden="true"></span>`,' wz-row')).join('')}<label class="wz-row is-write">${wzIcon('pencil')}<input id="wz-tool-other" maxlength="30" autocomplete="off" placeholder="Other — type, then press Enter" aria-label="Add another system"></label></div>${cont(n?`Continue with ${n} system${n===1?'':'s'}`:'Skip')}</form>`};
     }
     if(q==='name')return {ask:'Name your lead agent',hint:'This agent leads your team. You may rename it at any time.',body:`<form class="wz-form" novalidate><input class="wz-input" id="agent-name" maxlength="28" autocomplete="off" placeholder="e.g. Atlas" value="${escapeHtml(state.name)}" aria-label="Agent name"><div class="wz-ideas is-left">${NAME_IDEAS.map((n,i)=>`<button type="button" class="wz-idea" style="--i:${i}" data-name-idea="${n}">${n}</button>`).join('')}</div>${cont()}</form>`};
     // look
