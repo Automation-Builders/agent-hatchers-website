@@ -2,6 +2,8 @@
 
 Each prospect receives an unlisted GitHub Pages route at `/prototype/<company-slug>/`.
 
+Build 101 (3 Dec): the hatch screen sits in the same card as the questions — back button, full progress bar with "Last step", Hatchy speech bubble with the title — with the eggs, email verification and buttons inside it.
+
 Build 100 (3 Dec): onboarding back on the build-98 look — the dashboard's own cool dark, Inter type, Hatchy speech-bubble questions — keeping 99's vertical systems/style lists and formal copy. The build-99 brand block in styles.css stays but is unused (body.ah-brand is no longer set).
 
 Build 99 (3 Dec): onboarding (steps 0–3) wears the main site's type and blues in dark mode — Instrument Serif questions, Space Mono labels, Hatch Blue on brand ink #16150F — with formal copy; systems and style questions are vertical lists too.

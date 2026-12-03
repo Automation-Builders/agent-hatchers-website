@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 100;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 101;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -379,7 +379,7 @@
   // The hatching flow wears the dashboard's v4 onboarding frame (Hermes-Dashboard
   // Onboarding/SelfServe/SelfServeChrome.tsx): black page, the mark top-left, and each screen
   // a big centred heading, one thing in the middle and full-width pills at the bottom.
-  const layout = content => `<div class="ob"><header class="ob-top"><div class="ob-brand"><img src="/hatchy-pop.webp" alt=""><span>Agent Hatchers</span></div><div class="ob-top-r">${chip()}${state.step===3?'<span class="ob-step">Last step</span>':''}</div></header>${content}</div>`;
+  const layout = content => `<div class="ob"><header class="ob-top"><div class="ob-brand"><img src="/hatchy-pop.webp" alt=""><span>Agent Hatchers</span></div><div class="ob-top-r">${chip()}</div></header>${content}</div>`;
   const screen = ({title,sub='',body='',actions='',cls='',eyebrow=''}) => `<section class="ob-screen ${cls}">${eyebrow?`<p class="ob-eyebrow">${eyebrow}</p>`:''}<h1 class="ob-h">${title}</h1>${sub?`<p class="ob-sub">${sub}</p>`:''}<div class="ob-body">${body}</div>${actions?`<div class="ob-actions">${actions}</div>`:''}</section>`;
   // NextPill / BackPill: white full-width pill, and the raised one under it.
   const pill = (label, action, back=false) => `<button type="button" class="ob-pill${back?' is-back':''}" data-action="${action}">${label}</button>`;
@@ -973,7 +973,9 @@
       if(state.verifyTicket&&state.lastCodeFor===email){state.codeSent=email;redrawWho('who-code');return;}
       sendCode(f.querySelector('.who-btn'));};
   }
-  function hatchScreen(){return `<section class="ob-screen hatch-zone"><h1 class="ob-h">Hatching ${escapeHtml(state.name||'your agent')}…</h1><p class="ob-sub">Three designs in your chosen style. ${gated()?`Verify your email address below to view them.`:`Select your preferred design for ${escapeHtml(state.name||'your agent')}.`}</p><div class="ob-body"><div class="hatch-row${gated()?' is-veiled':''}" aria-live="polite">${[0,1,2].map(eggScene).join('')}</div>${whoCard()}</div><div class="ob-actions hatch-actions">${hatchActionsBar()}</div></section>`;}
+  // Since build 101 the hatch screen sits in the same card as the questions: back button, a full
+  // progress bar, and Hatchy's speech bubble carrying the title and the line under it.
+  function hatchScreen(){return `<section class="ob-screen wz hatch-zone">${state.biz?`<div class="wz-echo" title="${escapeHtml(state.biz)}">${escapeHtml(bizType()?bizType().label:state.biz)}</div>`:''}<div class="wz-card hatch-card"><div class="wz-top"><button type="button" class="wz-back" data-action="back" aria-label="Back">${L('back')}</button><div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><span class="wz-count">Last step</span></div><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">Hatching ${escapeHtml(state.name||'your agent')}…</h1><p class="wz-hint ob-sub">Three designs in your chosen style. ${gated()?`Verify your email address below to view them.`:`Select your preferred design for ${escapeHtml(state.name||'your agent')}.`}</p></div></div><div class="ob-body"><div class="hatch-row${gated()?' is-veiled':''}" aria-live="polite">${[0,1,2].map(eggScene).join('')}</div>${whoCard()}</div><div class="ob-actions hatch-actions">${hatchActionsBar()}</div></div></section>`;}
   function initials(str){return String(str||'AH').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();}
   const marketLoader='<div class="hatch-loader"><img class="loader-egg" src="/egg-closed.webp" alt=""><span class="loader-txt">Hatching…</span></div>';
   // Review/share of a session that never reached the dashboard: its team portraits were never
