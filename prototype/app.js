@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 102;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 103;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -437,9 +437,14 @@
 
   // ---------- Session persistence: come back to the hatch you left ----------
   // Everything a prospect has hatched (designs, marketplace portraits, new profiles) is kept
-  // in IndexedDB per page, so a click-away or refresh resumes where they were. "Start over"
-  // wipes it. Images are data URIs, which is why this is IndexedDB and not localStorage.
+  // in IndexedDB per page, so a refresh or a Back from another page resumes where they were.
+  // Only in the same tab, though: sessionStorage marks the tab that owns the session, so a new
+  // tab, a reopened browser or a later visit starts fresh instead of showing old answers.
+  // "Start over" wipes it. Images are data URIs, which is why this is IndexedDB and not localStorage.
   const SESSION_KEY=location.pathname;
+  const LIVE_KEY='ah-proto-live:'+SESSION_KEY;
+  const liveSid=()=>{try{return sessionStorage.getItem(LIVE_KEY)||'';}catch(e){return '';}};
+  const markLive=sid=>{try{sessionStorage.setItem(LIVE_KEY,sid);}catch(e){}};
   function idb(){return new Promise((ok,bad)=>{if(!window.indexedDB)return bad(new Error('no idb'));const r=indexedDB.open('ah-prototype',1);r.onupgradeneeded=()=>r.result.createObjectStore('session');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error);});}
   async function loadSession(){try{const db=await idb();return await new Promise((ok,bad)=>{const q=db.transaction('session','readonly').objectStore('session').get(SESSION_KEY);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>bad(q.error);});}catch(e){return null;}}
   async function writeSession(v){if(VIEW_ONLY)return;try{const db=await idb();await new Promise((ok,bad)=>{const t=db.transaction('session','readwrite');if(v===null)t.objectStore('session').delete(SESSION_KEY);else t.objectStore('session').put(v,SESSION_KEY);t.oncomplete=ok;t.onerror=()=>bad(t.error);});}catch(e){}}
@@ -449,6 +454,7 @@
     saveTimer=setTimeout(()=>{
       if(state.step<1){return;}
       if(!state.sid){state.sid=uid();state.startedAt=Date.now();}
+      markLive(state.sid);
       const snap={v:1,build:BUILD,sid:state.sid,startedAt:state.startedAt,savedAt:Date.now(),step:state.step,q:state.q|0,you:state.you,email:state.email,contactSaved:!!state.contactSaved,emailVerified:state.emailVerified,emailProof:state.emailProof||'',codeSent:state.codeSent||'',verifyTicket:state.verifyTicket||'',lastCodeFor:state.lastCodeFor||'',name:state.name,company:state.company,biz:state.biz,bizType:state.bizType||'',size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,team:state.team,axes:state.axes||null,refPhoto:state.refPhoto,brand:state.brand,
         slots:state.slots.map(s=>s&&s.status==='ready'?{status:'ready',image:s.image||''}:null),variant:state.variant,selectedImage:state.selectedImage,done:state.done,
         marketImages:state.marketImages,marketRefKey:state.marketRefKey,added:state.added||[],tab:state.tab,chatActive:state.chatActive,chatExtra:state.chatExtra,editUses:state.editUses,downloadOffered:!!state.downloadOffered,
@@ -461,6 +467,7 @@
   async function restoreSession(){
     const snap=await loadSession();
     if(!snap||snap.v!==1||!(snap.step>=1))return false;
+    if(liveSid()!==snap.sid)return false;   // not this tab's session: a fresh visit starts over (left in place for the tab that owns it)
     const fields=['sid','startedAt','q','you','email','contactSaved','emailVerified','emailProof','codeSent','verifyTicket','lastCodeFor','name','company','biz','bizType','size','pains','industry','website','tools','look','team','axes','refPhoto','brand','variant','selectedImage','done','marketImages','marketRefKey','added','tab','chatActive','chatExtra','editUses','downloadOffered'];
     fields.forEach(k=>{if(snap[k]!==undefined)state[k]=snap[k];});
     state.tools=cleanTools(state.tools);
