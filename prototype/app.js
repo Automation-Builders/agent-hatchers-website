@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 101;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 102;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -379,7 +379,7 @@
   // The hatching flow wears the dashboard's v4 onboarding frame (Hermes-Dashboard
   // Onboarding/SelfServe/SelfServeChrome.tsx): black page, the mark top-left, and each screen
   // a big centred heading, one thing in the middle and full-width pills at the bottom.
-  const layout = content => `<div class="ob"><header class="ob-top"><div class="ob-brand"><img src="/hatchy-pop.webp" alt=""><span>Agent Hatchers</span></div><div class="ob-top-r">${chip()}</div></header>${content}</div>`;
+  const layout = content => `<div class="ob"><header class="ob-top"><div class="ob-brand"><img src="/agent-hatchers-mark.png" alt="" width="30" height="30"><span>Agent Hatchers</span></div><div class="ob-top-r">${chip()}</div></header>${content}</div>`;
   const screen = ({title,sub='',body='',actions='',cls='',eyebrow=''}) => `<section class="ob-screen ${cls}">${eyebrow?`<p class="ob-eyebrow">${eyebrow}</p>`:''}<h1 class="ob-h">${title}</h1>${sub?`<p class="ob-sub">${sub}</p>`:''}<div class="ob-body">${body}</div>${actions?`<div class="ob-actions">${actions}</div>`:''}</section>`;
   // NextPill / BackPill: white full-width pill, and the raised one under it.
   const pill = (label, action, back=false) => `<button type="button" class="ob-pill${back?' is-back':''}" data-action="${action}">${label}</button>`;
@@ -693,7 +693,7 @@
   const guessIndustry=t=>{t=String(t||'').toLowerCase();const hit=IND_GUESS.find(([re])=>re.test(t));return hit?hit[1]:'';};
   const NAME_IDEAS=['Atlas','Harper','Sterling','Ada','Morgan','Reid'];
   // Each style shows a real hatched robot from our library, so the choice is a picture, not a word.
-  const LOOKS=[['/assets/agents/hatchy-lib-sales.webp','Professional','Smart attire suited to your firm',null],['/assets/agents/agent-reception.webp','Refined','Clean lines and a polished metallic finish','a refined modern humanoid robot with clean lines and a polished metallic finish'],['/assets/agents/hatchy-lib-support.webp','Approachable','Rounded and friendly, in blue and white','a friendly rounded robot in blue and white'],['/hatchy-pop.webp','Hatchy','The Agent Hatchers character','a cute chunky mascot robot with big round eyes, like a vinyl toy']];
+  const LOOKS=[['/assets/agents/agent-sales.webp','Professional','Smart attire suited to your firm',null],['/assets/agents/agent-reception.webp','Refined','Clean lines and a polished metallic finish','a refined modern humanoid robot with clean lines and a polished metallic finish'],['/assets/agents/agent-research.webp','Approachable','Rounded and friendly, in blue and white','a friendly rounded robot in blue and white'],['/hatchy-pop.webp','Hatchy','The Agent Hatchers character','a cute chunky mascot robot with big round eyes, like a vinyl toy']];
   const lookFor=l=>l[3]||`a polished robot in smart professional attire, suited to a ${(state.biz||'professional services firm').toLowerCase()}`;
   const WQ=['size','pains','company','tools','name','look'];
   let wzDir='fwd';
@@ -1446,7 +1446,7 @@
     if(state.done)panel=`<div class="ob-nobox"><span class="ob-ok">${L('check')}Connected</span><h2>${name} is connected</h2><p>Thanks, ${escapeHtml(co())}. Get started and we’ll bring ${name} online.</p><button type="button" class="ob-pill" data-action="get-started" data-source="connected">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connected">Book a call</button><button type="button" class="ob-link" data-action="reset">Start over</button></div>`;
     else if(state.ownBox)panel=`<div class="ob-connect"><h2>Connect Your Agent</h2>${CONNECT_FIELDS.map(([id,icon,label,ph,secret])=>`<label class="ob-cf" for="${id}"><span class="ob-cf-l">${L(icon)}${label}</span><input id="${id}" type="${secret?'password':'text'}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" autocapitalize="none"></label>`).join('')}<button type="button" class="ob-save" data-action="connect-save">Save and test connection</button></div>`;
     else panel=`<div class="ob-nobox"><h2>${name}’s computer isn’t set up yet</h2><p>Get started and ${name} moves into its own computer, ready to work. Questions first? Book a call.</p><button type="button" class="ob-pill" data-action="get-started" data-source="connect">Get started</button><button type="button" class="ob-link" data-action="book" data-source="connect">Book a call</button><button type="button" class="ob-link" data-action="own-box">I have my own box</button></div>`;
-    return `<div class="ob ob-connect-page"><header class="ob-top"><div class="ob-brand"><img src="/hatchy-pop.webp" alt=""><span>Agent Hatchers</span></div><button type="button" class="ob-link" data-action="back">${L('back')}Back to the dashboard</button></header><main class="ob-cmain"><div class="ob-chead"><img src="${escapeHtml(state.selectedImage||'/hatchy-pop.webp')}" alt=""><h1>It’s time to hatch ${name}</h1></div><div class="ob-panel">${panel}</div></main></div>`;
+    return `<div class="ob ob-connect-page"><header class="ob-top"><div class="ob-brand"><img src="/agent-hatchers-mark.png" alt="" width="30" height="30"><span>Agent Hatchers</span></div><button type="button" class="ob-link" data-action="back">${L('back')}Back to the dashboard</button></header><main class="ob-cmain"><div class="ob-chead"><img src="${escapeHtml(state.selectedImage||'/hatchy-pop.webp')}" alt=""><h1>It’s time to hatch ${name}</h1></div><div class="ob-panel">${panel}</div></main></div>`;
   }
   // ---------- Book a call (Calendly) ----------
   // The one real next step once a prospect has met their agent. Every "Book a call" in the
