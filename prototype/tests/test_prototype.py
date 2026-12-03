@@ -62,7 +62,7 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertIn("'?session='+encodeURIComponent(s.sid)", self.sessions)
         self.assertIn('data-del>Delete session', self.sessions)
         self.assertIn("'&by='+encodeURIComponent(by)", self.sessions)
-        self.assertIn("'&log=1'", self.sessions)
+        self.assertIn("kfetch('log=1'", self.sessions)   # #76: the key travels in a header, the query is just log=1
         # the function refuses an anonymous delete and logs deletes + dashboard opens
         self.assertIn("if (!by) { res.status(400)", self.session_fn)
         self.assertIn("logAction('delete'", self.session_fn)
@@ -75,7 +75,7 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertIn("logAction('restore'", self.session_fn)
         self.assertIn("'GET,POST,PUT,PATCH,DELETE,OPTIONS'", self.session_fn)
         self.assertIn("{method:'PUT'}", self.sessions)
-        self.assertIn("'&trash=1'", self.sessions)
+        self.assertIn("kfetch('trash=1'", self.sessions)
         self.assertIn("'Undo'", self.sessions)
 
     def test_every_book_a_call_opens_calendly(self):
@@ -99,7 +99,10 @@ class PrototypeContractTests(unittest.TestCase):
         research = (ROOT.parent / "portrait-proxy" / "lib" / "team-research.js").read_text()
         self.assertIn('id="biz-site"', self.app)
         self.assertIn("website:state.website||'',tools:state.tools||[],connectors:extra.connectors||[],roster", self.app)
-        self.assertIn("researchTeam(biz,text&&ind&&ind.noun?`${text} (${ind.label.toLowerCase()})`:biz,{industry:ind&&ind.label!==OTHER?ind.label:'',connectors})", self.app)
+        self.assertIn("const research=text&&ind&&ind.noun?`${text} (${ind.label.toLowerCase()})`:biz;", self.app)
+        self.assertIn("researchTeam(f.biz,f.research,{industry:f.industry,connectors})", self.app)
+        # Dec 2026: research starts while step 1 is being filled in, and Next reuses that run
+        self.assertIn("if(f.key!==warmKey||(!state.teamBusy&&!state.team))startResearch(f);", self.app)
         self.assertIn("import { normaliseInput, researchTeam } from '../lib/team-research.js';", team_fn)
         self.assertIn("plugins: [{ id: 'web', max_results: 5 }]", research)
         self.assertIn("stockNames.has(name.toLowerCase()) || usedNames.has(name.toLowerCase())) return null;", research)   # a stock label is rejected
@@ -114,14 +117,14 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertNotIn("catalog.find(a=>a.id===id);if(!agent)return;", self.app)
         # the ~20s wait is a console-style card that thinks out loud, cleared on Start over
         self.assertIn("researchPopStart();", self.app)
-        self.assertIn("if(state.teamBusy)return;researchPopDone(state.team);", self.app)
+        self.assertIn("if(state.teamBusy)return;researchPopDone(state.team);teamLanded();", self.app)   # always resolves the card, even on step 1 after Back
         self.assertIn("if(a==='reset'){researchPopStop();", self.app)
         self.assertIn(".rs-pop{position:fixed;", self.css)
         # ten more researched roles for the marketplace ride the same call and the same overlay
         self.assertIn("(Array.isArray(body.more)?body.more:[]).forEach(", self.app)
         self.assertIn("const extraAgents=()=>(state.team&&state.team.extras||[])", self.app)
         self.assertIn("if(agent.extra)score+=5000-index;", self.app)
-        self.assertIn('"more": exactly ${MAX_MORE} further entries', research)
+        self.assertIn('"more": exactly ${MORE_ASK} entries', research)   # #65 asks for a couple spare
         # the researched team survives saving, review and share mode
         self.assertIn("agents:state.team.agents||{},extras:state.team.extras||[]}:null", self.app)
         self.assertIn("['name','company','biz','industry','website','tools','look','team',", self.app)
@@ -227,10 +230,11 @@ class PrototypeContractTests(unittest.TestCase):
         # the dashboard footer and the Connect screen, and comes back when a free limit is hit.
         # The page saves the session, asks the proxy for a one-time link and goes there; the
         # address carries only the token, never the email or business details.
-        self.assertIn('data-action="trial" data-source="dashboard"', self.app)
-        self.assertIn('data-action="trial" data-source="connect"', self.app)
-        self.assertIn("if(a==='trial'){startTrial(el,", self.app)
-        trial = self.app.split("async function startTrial(el,source){")[1].split("// Faithful port")[0]
+        # #74/#75 renamed the trial to "Get started"; the hand-off contract is unchanged.
+        self.assertIn('data-action="get-started" data-source="dashboard"', self.app)
+        self.assertIn('data-action="get-started" data-source="connect"', self.app)
+        self.assertIn("if(a==='get-started'){startGetStarted(el,", self.app)
+        trial = self.app.split("async function startGetStarted(el,source){")[1].split("\n  }\n")[0]
         self.assertIn("await pushSession();", trial)
         self.assertIn("body:JSON.stringify({sid:state.sid})", trial)
         self.assertIn("location.href=j.url;", trial)

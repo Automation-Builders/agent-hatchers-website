@@ -73,6 +73,8 @@ export const DEFAULT_LIMITS = {
   mail:     { ip: 10 },                   // prospect emails + mailing-list adds from session saves
   lead:     { ip: 5 },
   handoff:  { ip: 20 },
+  verifySend:  { ip: 15 },                // email-verification codes sent (each address also has its own limit)
+  verifyCheck: { ip: 80 },                // code guesses (each code also has its own limit)
 };
 const DEFAULT_CAP_CENTS = 5000;           // US$50 a day across all paid endpoints
 // One IP can spend at most this much a day, so a single address can't use up the shared cap for
@@ -210,6 +212,15 @@ async function incr(store, items, now) {
     if (!cell || cell.error !== undefined || !Number.isFinite(Number(cell.result))) throw new Error('store reply');
     return Number(cell.result);
   });
+}
+
+// Atomic counter for per-key limits an endpoint keeps itself (e.g. codes per email address):
+// adds 1 to `key` (created with `ttlSec`) and returns the new total. Same store as the guard,
+// with the same fall back to this instance's memory.
+export async function bump(key, ttlSec, { now = Date.now() } = {}) {
+  const item = [{ key: `ct:${key}`, by: 1, ttl: Math.max(1, Math.ceil(ttlSec)) }];
+  try { return (await incr(storeConfig(), item, now))[0]; }
+  catch { return (await incr({ memory: true }, item, now))[0]; }
 }
 
 // ---------- the check ----------

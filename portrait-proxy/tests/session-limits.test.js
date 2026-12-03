@@ -21,6 +21,7 @@ mock.module('../lib/agent-email.js', { namedExports: {
   emailKey: e => createHash('sha256').update(String(e).trim().toLowerCase()).digest('hex').slice(0, 32),
   sendAgentEmail: async to => { sent.push(to); return { sent: true }; },
   EMAIL_RE: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
+  SENDER: 'Agent Hatchers (test)',
 }});
 const listed = [];
 mock.module('../lib/resend-contacts.js', { namedExports: {

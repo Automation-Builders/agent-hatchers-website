@@ -21,11 +21,12 @@ const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAA
           ?route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({image:PNG})})
           :route.abort('failed');}   // what a CORS refusal looks like to the page
         if(/prototype-session/.test(u.pathname))return route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});
+        if(/prototype-verify/.test(u.pathname))return route.fulfill({status:503,contentType:'application/json',body:'{"ok":false,"error":"not-configured"}'});   // code service off: let through
         return route.fulfill({status:400,contentType:'application/json',body:'{}'});});
       await page.goto(origin+'/prototype/');await page.waitForSelector('#biz-intro');
-      await page.fill('#biz-intro','small travel agency');
-      await page.click('[data-action="team"]');await page.waitForSelector('#agent-co');
-      await page.fill('#agent-co','Fly Co');await page.fill('#agent-name','Traveley');await page.fill('#agent-look','like an airplane');
+      await page.fill('#biz-co','Fly Co');await page.fill('#biz-intro','small travel agency');
+      await page.click('[data-action="team"]');await page.waitForSelector('#agent-name');
+      await page.fill('#agent-name','Traveley');await page.fill('#agent-look','like an airplane');
       await page.click('[data-action="generate"]');
       await page.fill('#who-name','Test Person');await page.fill('#who-email','test@example.com');await page.click('.who-btn');
       await page.waitForFunction(()=>document.querySelectorAll('.egg-cell.is-failed').length===3,null,{timeout:30000});

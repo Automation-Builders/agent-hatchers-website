@@ -30,6 +30,7 @@
 import { put, list, get, del } from '@vercel/blob';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { sendAgentEmail, emailKey } from '../lib/agent-email.js';
+import { checkProof } from '../lib/email-verify.js';
 import { unsubUrl, unsubPath } from '../lib/unsubscribe.js';
 import { upsertContact, contactUnsubscribed } from '../lib/resend-contacts.js';
 import { applyCors, allow, guard, mintStaffPass } from '../lib/guard.js';
@@ -372,6 +373,8 @@ export default async function handler(req, res) {
     profileCount: profiles.length, marketCount: body.market && typeof body.market === 'object' ? Object.keys(body.market).length : 0,
     chatTurns, thumb: typeof body.selectedImage === 'string' && body.selectedImage.startsWith('data:') ? body.selectedImage.slice(0, 120000) : ''
   };
+  // "Verified" only when the page carries the proof prototype-verify signed for this address.
+  index.emailVerified = !!index.email && checkProof(index.email, body.emailProof);
   try {
     // Milestone pings fire once per session: what was already pinged lives in the index.
     let prev = null;

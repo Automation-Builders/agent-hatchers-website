@@ -10,12 +10,21 @@ Build 91 (24 Nov): dashboard cards use chroma-key cut-outs on dark surfaces, inc
 
 Every page runs the same hatching experience (shared code in `app.js` / `styles.css`):
 
-1. **What can our agents do for you?** — industry, what the business does, website and tools.
-   Written for people who have never used an AI agent. (The separate "Your team" screen was
-   removed in September; the researched team shows up in the dashboard.)
-2. **Create a profile** — company, agent name, type of company (prefilled) and the look.
+1. **What can our agents do for you?** — company name, industry, what the business does,
+   website and tools. Written for people who have never used an AI agent. The team research
+   starts **while this screen is being filled in** (`warmResearch` in `app.js`: on the industry
+   pick, ~1.4s after the description stops changing, on website change; at most 4 runs per
+   load), and Next reuses that run unless the answers changed. (The separate "Your team" screen
+   was removed in September; the researched team shows up in the dashboard.)
+2. **Design your agent** — agent name and the look (description, photo or website brand). It no
+   longer asks the type of company again (Dec 2026).
 3. **Hatch** — three eggs hatch into three different designs behind frosted glass until the
-   prospect gives a name and email; then they click one to pick it.
+   prospect **verifies their email** (Dec 2026): name + email → "Email me a code" → the 6-digit
+   code from `portrait-proxy/api/prototype-verify` → the veil lifts and they pick a design. The
+   eggs keep hatching while they check their inbox. If the code service is down (not deployed,
+   no Resend key, unreachable) the prospect is let through and the session records
+   `emailVerified:false`. Dashboard portraits wait for the researched team rather than drawing
+   the stock team first.
 4. **Dashboard** — a mimic of the live dashboard (`Hermes-Dashboard`, its v5 look in dark: cool
    neutrals, Hatch Blue, thin cards, a 72px labelled rail that opens to 280px), populated with
    the hatched character. The rail follows the dashboard's: New chat (the one filled control)
