@@ -204,11 +204,25 @@ or every unsubscribe link already sent stops working:
 2. Set `SESSIONS_KEY` to a new random value of 32+ characters, save it in 1Password, and redeploy.
 3. Tell the team: each browser asks for the new key once on the sessions page.
 
-### Slack ping on a finished hatch
+### Slack lead alerts (#leads)
 
-Set `SLACK_WEBHOOK_URL` to a Slack *incoming webhook* URL and the session function posts to that
-channel the first time a session reaches the dashboard, and again if they connect an instance
-(once each per session — tracked in `sessions-index/`). `SESSIONS_PAGE` overrides the link.
+With `SLACK_BOT_TOKEN` set, the session function posts to **#leads** (`SLACK_LEADS_CHANNEL`,
+default `C0B7G0GT0G3`) only when:
+
+- a visitor leaves their email on the hatch screen ("left their details"), or
+- a prospect we know by name/email opens the share link we sent them (at most once an hour).
+
+Anonymous hatches (no email) aren't alerted one by one: each is queued in `prototype-anon/` and
+the Vercel cron in `vercel.json` calls `GET ?digest=1` at 22:00 UTC (9am Melbourne summer time)
+to post one summary, e.g. "12 anonymous hatches … 5 hospitality, 4 travel, 3 other". Set
+`CRON_SECRET` in Vercel so only the cron can trigger it (the sessions key in the `x-sessions-key` header also works).
+
+Test traffic never alerts and never counts: the skip-list is `ALERT_SKIP_LIST` in
+`lib/lead-alerts.js` (our domain, mailinator, `test@`/`qa@`, companies with QA/Test/Probe/Demo
+Company). Add more without a code change via the `ALERT_SKIP_LIST` env var, same format, e.g.
+`ip:203.0.113.7, company:Sandbox, @example.org`. Skipped sessions get `testTraffic` on their index.
+The Resend contact add and the agent-link email still happen for every email, test or not.
+Team actions (delete/restore) still post to `SLACK_CHANNEL`. `SESSIONS_PAGE` overrides the link.
 
 ### Opening a dashboard, deleting, and who did it (build 48)
 
