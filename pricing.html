@@ -914,11 +914,23 @@ nav.is-scrolled{background:rgba(244,241,234,.98);border-bottom-color:var(--line)
   .tier-for{min-height:0;}
 }
 /* plan groups + the wide self-hosted card */
-.plan-label{
-  font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  margin:clamp(28px,3.4vw,48px) 0 clamp(18px,2vw,26px);
+.plan-head{
+  font-size:clamp(26px,2.6vw,40px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1;
+  margin:clamp(44px,5vw,72px) 0 clamp(22px,2.4vw,32px);
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
 }
-.plan-label span{font-weight:400;color:var(--ink-50);}
+.plan-head em{font-family:var(--font-s);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--ink-70);}
+.premium-pill{
+  font-family:var(--font-m);font-size:clamp(13px,1.1vw,16px);font-weight:700;letter-spacing:.14em;
+  background:var(--accent);color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;
+}
+.tier-premium{
+  border:2px solid var(--accent);
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink) 55%,#1d3a58 100%);
+  box-shadow:0 0 0 6px rgba(33,107,172,.18),0 26px 50px rgba(22,21,15,.24);
+}
+.tier-premium:hover{box-shadow:0 0 0 8px rgba(33,107,172,.22),0 30px 56px rgba(22,21,15,.28);}
+.tier-premium h3{font-size:clamp(30px,3vw,46px);}
 .tier-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;}
 .tier-btns .btn{flex:1 1 auto;justify-content:center;}
 .tier-hot .tier-btns .btn-primary{background:var(--paper);color:var(--ink);border-color:var(--paper);}
@@ -1264,10 +1276,10 @@ html.lenis,html.lenis body{height:auto;}
   <div class="wrap">
     <div class="sec-head reveal">
       <h1 class="sec-title"><em>Pricing.</em></h1>
-      <p class="sec-intro">Cloud from A$300 a month, hosted by us in Sydney. Or go self-hosted on your own machines, priced on request.</p>
+      <p class="sec-intro">Cloud from A$300 a month, hosted by us in Sydney. Or go Premium: self-hosted on your own machines, priced on request.</p>
     </div>
 
-    <p class="plan-label reveal">Cloud <span>— we host it for you</span></p>
+    <h2 class="plan-head reveal">Cloud <em>— we host it for you</em></h2>
     <div class="tiers">
       <div class="tier reveal">
         <h3>3 agents</h3>
@@ -1317,10 +1329,10 @@ html.lenis,html.lenis body{height:auto;}
       </div>
     </div>
 
-    <p class="plan-label reveal">Premium <span>— self-hosted</span></p>
-    <div class="tier tier-hot tier-wide reveal">
+    <h2 class="plan-head reveal"><span class="premium-pill">Premium</span> Self-hosted <em>— on your own machines</em></h2>
+    <div class="tier tier-hot tier-wide tier-premium reveal">
       <div class="tier-wide-head">
-        <h3>Self-hosted</h3>
+        <h3>Premium<br>Self-hosted</h3>
         <p class="tier-for">Your agents run on machines at your premises.</p>
         <div class="tier-amount">Custom <span>quoted for your business</span></div>
         <a href="#book" class="btn btn-primary" data-open-book data-source="pricing-self-hosted">Get a quote <span class="arrow">→</span></a>
