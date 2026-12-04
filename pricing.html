@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Agent Hatchers pricing. Small: cloud-hosted in Sydney, A$500 per month including the Linode box fee and GCP bucket costs, AI usage billed at cost through OpenRouter. Large: self-hosted on your own hardware, priced on request." />
+<meta name="description" content="Agent Hatchers pricing. Cloud, hosted in Sydney: 3 agents A$300, 5 agents A$500 or 10 agents A$1,000 per month, including the Linode box fee and GCP bucket costs; AI usage billed at cost through OpenRouter. Premium self-hosted on your own machines: custom quote." />
 <title>Pricing — Agent Hatchers</title>
 <link rel="canonical" href="https://agenthatchers.com/pricing.html" />
 <link rel="icon" type="image/png" href="agent-hatchers-mark.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://agenthatchers.com/pricing.html" />
 <meta property="og:title" content="Pricing — Agent Hatchers" />
-<meta property="og:description" content="Small: cloud-hosted in Sydney, A$500 per month including the Linode box fee and GCP bucket costs. Large: self-hosted on your own hardware, priced on request." />
+<meta property="og:description" content="Cloud: 3 agents A$300, 5 agents A$500 or 10 agents A$1,000 per month, hosted in Sydney. Premium self-hosted on your own machines: custom quote." />
 <meta property="og:image" content="https://agenthatchers.com/agent-hatchers-logo.png" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","url":"https://agenthatchers.com/pricing.html","name":"Pricing — Agent Hatchers","about":{"@type":"Organization","name":"Agent Hatchers","url":"https://agenthatchers.com/"}}
@@ -913,6 +913,27 @@ nav.is-scrolled{background:rgba(244,241,234,.98);border-bottom-color:var(--line)
   .tier-hot:hover{transform:translateY(-6px);}
   .tier-for{min-height:0;}
 }
+/* plan groups + the wide self-hosted card */
+.plan-label{
+  font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  margin:clamp(28px,3.4vw,48px) 0 clamp(18px,2vw,26px);
+}
+.plan-label span{font-weight:400;color:var(--ink-50);}
+.tier-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;}
+.tier-btns .btn{flex:1 1 auto;justify-content:center;}
+.tier-hot .tier-btns .btn-primary{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.tier-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,48px);transform:none;}
+.tier-wide:hover{transform:translateY(-4px);}
+.tier-wide-head{display:flex;flex-direction:column;gap:16px;}
+.tier-wide-head .btn{margin-top:auto;align-self:flex-start;}
+.tier-wide .btn-primary{background:var(--accent-2);border-color:var(--accent-2);color:var(--ink);}
+.tier-wide-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px);}
+.tier-list-label{font-family:var(--font-m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px;}
+.tier-list-label em{font-style:normal;color:rgba(244,241,234,.55);text-transform:none;letter-spacing:0;}
+.tier ul.tier-addons li::before{content:'+';}
+@media(max-width:900px){
+  .tier-wide,.tier-wide-lists{grid-template-columns:1fr;}
+}
 /* rent — the nest you don't have to buy */
 .rent{
   margin-top:clamp(28px,3.4vw,48px);
@@ -1243,43 +1264,88 @@ html.lenis,html.lenis body{height:auto;}
   <div class="wrap">
     <div class="sec-head reveal">
       <h1 class="sec-title"><em>Pricing.</em></h1>
-      <p class="sec-intro">Two ways to run it. Small: we host it for you in Sydney, A$500 per month. Large: self-hosted on your own hardware, priced on request.</p>
+      <p class="sec-intro">Cloud from A$300 a month, hosted by us in Sydney. Or go self-hosted on your own machines, priced on request.</p>
     </div>
-    <div class="tiers tiers-two">
+
+    <p class="plan-label reveal">Cloud <span>— we host it for you</span></p>
+    <div class="tiers">
       <div class="tier reveal">
-        <h3>Small</h3>
-        <p class="tier-for">Cloud-hosted. We run your agents for you.</p>
-        <div class="tier-amount">A$500 <span>per month</span></div>
-        <p>One-time payment fee available upon request. Contact us for a quote.</p>
+        <h3>3 agents</h3>
+        <p class="tier-for">A first hatch for one or two jobs.</p>
+        <div class="tier-amount">A$300 <span>per month</span></div>
         <ul>
-          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage, set up for your business alone</span></li>
-          <li><span><strong>Included with subscription:</strong> Linode box fee and GCP bucket costs</span></li>
+          <li><span><strong>3 agents</strong> hatched in Hermes</span></li>
+          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
+          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
           <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
-          <li><span><strong>AI usage:</strong> billed at cost through OpenRouter, no markup</span></li>
         </ul>
-        <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;">
-          <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-get-started">Get started <span class="arrow">→</span></a>
-          <a href="#book" class="btn btn-secondary" data-open-book data-source="pricing-monthly">Book a call <span class="arrow">→</span></a>
+        <div class="tier-btns">
+          <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-3">Get started <span class="arrow">→</span></a>
+          <a href="#book" class="btn btn-secondary" data-open-book data-source="pricing-cloud-3-call">Book a call <span class="arrow">→</span></a>
         </div>
       </div>
       <div class="tier tier-hot reveal">
-        <h3>Large</h3>
-        <p class="tier-for">Self-hosted. Your agents run on your own hardware.</p>
-        <div class="tier-amount">On request <span>quoted for your business</span></div>
-        <p>Same agents, dashboard and Slack or Teams setup, on infrastructure you own.</p>
+        <span class="tier-flag">Most popular</span>
+        <h3>5 agents</h3>
+        <p class="tier-for">A small team covering the busy jobs.</p>
+        <div class="tier-amount">A$500 <span>per month</span></div>
         <ul>
-          <li><span><strong>Your hardware:</strong> a Mac Studio or Linode box, bought at your cost</span></li>
-          <li><span><strong>Your accounts:</strong> your own storage bucket (GCP or Azure), Tailscale network and OpenRouter key</span></li>
-          <li><span><strong>You decide who connects:</strong> after setup, we connect only with your permission</span></li>
-          <li><span><strong>Licences up front:</strong> the Agent Hatchers dashboard and Hermes, for use in your business</span></li>
+          <li><span><strong>5 agents</strong> hatched in Hermes</span></li>
+          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
+          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
+          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
         </ul>
-        <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;">
-          <a href="#book" class="btn btn-primary" data-open-book data-source="pricing-large">Ask about Large <span class="arrow">→</span></a>
+        <div class="tier-btns">
+          <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-5">Get started <span class="arrow">→</span></a>
+          <a href="#book" class="btn btn-secondary" data-open-book data-source="pricing-cloud-5-call">Book a call <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="tier reveal">
+        <h3>10 agents</h3>
+        <p class="tier-for">A full nest across the business.</p>
+        <div class="tier-amount">A$1,000 <span>per month</span></div>
+        <ul>
+          <li><span><strong>10 agents</strong> hatched in Hermes</span></li>
+          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
+          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
+          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
+        </ul>
+        <div class="tier-btns">
+          <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-10">Get started <span class="arrow">→</span></a>
+          <a href="#book" class="btn btn-secondary" data-open-book data-source="pricing-cloud-10-call">Book a call <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
 
-    <p class="price-foot reveal">Small: the A$500/month subscription includes the Linode box fee and GCP bucket costs, and AI usage is billed separately at cost through OpenRouter. Every new Small subscription comes with a 30-day money-back guarantee. Large: you pay for your own hardware, storage and AI usage directly, and we quote the setup and licences. We do not charge GST. See our <a href="terms-of-service.html">Terms</a> for how each plan works.</p>
+    <p class="plan-label reveal">Premium <span>— self-hosted</span></p>
+    <div class="tier tier-hot tier-wide reveal">
+      <div class="tier-wide-head">
+        <h3>Self-hosted</h3>
+        <p class="tier-for">Your agents run on machines at your premises.</p>
+        <div class="tier-amount">Custom <span>quoted for your business</span></div>
+        <a href="#book" class="btn btn-primary" data-open-book data-source="pricing-self-hosted">Get a quote <span class="arrow">→</span></a>
+      </div>
+      <div class="tier-wide-lists">
+        <div>
+          <p class="tier-list-label">Included</p>
+          <ul>
+            <li><span><strong>On-premise machines</strong> set up for you, owned by you</span></li>
+            <li><span><strong>Hermes software</strong> and the Agent Hatchers dashboard, licensed up front</span></li>
+            <li><span><strong>Maintenance</strong> of your Platform, whenever you let us connect</span></li>
+            <li><span><strong>Training</strong> for your team</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="tier-list-label">Optional add-ons <em>(self-hosted only)</em></p>
+          <ul class="tier-addons">
+            <li><span><strong>MCP connectors</strong> to your tools</span></li>
+            <li><span><strong>Extra profiles</strong> created by our team</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="price-foot reveal">Cloud: each plan includes the Linode box fee and GCP bucket costs, AI usage is billed separately at cost through OpenRouter, and every new cloud subscription comes with a 30-day money-back guarantee. A one-time payment option is available on request. Self-hosted: your AI usage is billed to you directly by OpenRouter, and we quote the machines, licences, maintenance, training and any add-ons. We’re not registered for GST, so no GST is charged. See our <a href="terms-of-service.html">Terms</a> for how each plan works.</p>
   </div>
 </section>
 </main>
