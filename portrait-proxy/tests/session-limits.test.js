@@ -34,10 +34,10 @@ const slack = [];
 globalThis.fetch = async (url, init) => { if (String(url).includes('slack')) slack.push(JSON.parse(init.body).text || ''); return new Response('{"ok":true}'); };
 
 const { default: handler } = await import('../api/prototype-session.js');
-const save = (ip, sid, email) => new Promise(ok => {
+const save = (ip, sid, email, marketing = { given: true, at: new Date().toISOString(), text: 'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.' }) => new Promise(ok => {
   const res = { h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.c = c; return this; }, json(b) { ok({ c: this.c, b }); }, end() { ok({ c: this.c }); } };
   handler({ method: 'POST', query: {}, headers: { 'x-vercel-forwarded-for': ip, 'content-type': 'text/plain' },
-    body: JSON.stringify({ sid, email, you: 'Jane', company: 'Pipe Pros', step: 3, savedAt: Date.now() }) }, res);
+    body: JSON.stringify({ sid, email, marketing, you: 'Jane', company: 'Pipe Pros', step: 3, savedAt: Date.now() }) }, res);
 });
 const index = sid => JSON.parse(store.get(`sessions-index/${sid}.json`));
 
@@ -68,4 +68,28 @@ test('an email or ping held back by the per-IP limit is retried on a later save,
   const n = sent.length;
   await save('198.51.100.7', 'bbbbbbbb-2222', 'b@pipepros.com.au');
   assert.equal(sent.length, n);
+});
+
+// Marketing consent (build 108): the agent link goes either way; only a ticked box joins the list.
+test('no tick: agent link sent, not added to the mailing list, refusal recorded', async () => {
+  const ip = '192.0.2.50';
+  assert.equal((await save(ip, 'cccccccc-3333', 'nobox@pipepros.com.au', { given: false, at: '', text: 'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.' })).c, 200);
+  assert.ok(sent.includes('nobox@pipepros.com.au'), 'agent link still sent');
+  assert.ok(!listed.includes('nobox@pipepros.com.au'), 'not on the list');
+  const c = index('cccccccc-3333');
+  assert.equal(c.consent.given, false); assert.equal(c.listed.ok, false);
+  const rec = [...store.entries()].find(([k, v]) => k.startsWith('sessions-consent/') && v.includes('nobox@'));
+  assert.ok(rec, 'consent decision kept per address'); assert.equal(JSON.parse(rec[1]).given, false);
+});
+test('old pages that never asked (no marketing field) are treated as no consent', async () => {
+  assert.equal((await save('192.0.2.51', 'dddddddd-4444', 'old@pipepros.com.au', null)).c, 200);
+  assert.ok(!listed.includes('old@pipepros.com.au'));
+});
+test('tick: listed, with the wording and time kept as the consent record', async () => {
+  const at = new Date(Date.now() - 60000).toISOString();
+  const text = 'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.';
+  assert.equal((await save('192.0.2.52', 'eeeeeeee-5555', 'yes@pipepros.com.au', { given: true, at, text })).c, 200);
+  assert.ok(listed.includes('yes@pipepros.com.au'));
+  const c = index('eeeeeeee-5555').consent;
+  assert.equal(c.given, true); assert.equal(c.at, at); assert.equal(c.text, text); assert.ok(c.recordedAt);
 });

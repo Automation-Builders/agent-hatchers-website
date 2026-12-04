@@ -32,7 +32,8 @@ import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { sendAgentEmail, emailKey } from '../lib/agent-email.js';
 import { checkProof } from '../lib/email-verify.js';
 import { unsubUrl, unsubPath } from '../lib/unsubscribe.js';
-import { upsertContact, contactUnsubscribed } from '../lib/resend-contacts.js';
+import { upsertContact, contactUnsubscribed, SEGMENTS } from '../lib/resend-contacts.js';
+import { readConsent, consentPath, appendConsent } from '../lib/marketing-consent.js';
 import { applyCors, allow, guard, mintStaffPass } from '../lib/guard.js';
 
 const MAX_BYTES = 4_000_000;   // Vercel's request body ceiling is 4.5 MB; the client sends thumbnails
@@ -144,9 +145,16 @@ async function mailAgentLink(index, req) {
     index.mailed = { at: Date.now(), ok: false, reason: 'held back: too many new emails from one connection today; tries again on a later save' };
     return false;
   }
-  // onto the mailing list first, so the contact exists whatever happens to the email
-  const listed = await upsertContact({ email: index.email, you: index.you, company: index.company });
-  index.listed = { at: Date.now(), ok: listed.ok, reason: listed.reason };
+  // Onto the mailing list only with consent (the ticked box); the agent link goes either way.
+  if (index.consent && index.consent.given) {
+    const listed = await upsertContact({ email: index.email, you: index.you, company: index.company, segment: SEGMENTS.prototype });
+    index.listed = { at: Date.now(), ok: listed.ok, reason: listed.reason };
+  } else index.listed = { at: Date.now(), ok: false, reason: 'they didn’t tick the updates box' };
+  // the consent record, per address: what they saw, when, and from which session
+  if (index.consent) {
+    const key = consentPath(emailKey(index.email));
+    try { const prev = await readJson(key).catch(() => null); await putJson(key, appendConsent(prev, { ...index.consent, email: index.email, sid: index.sid, page: index.page, build: index.build })); } catch { /* still on the session index */ }
+  }
   if (await readJson(unsubPath(emailKey(index.email))).catch(() => null)) { index.mailed = { at: Date.now(), ok: false, reason: 'they unsubscribed earlier' }; return; }
   if (await contactUnsubscribed(index.email)) { index.mailed = { at: Date.now(), ok: false, reason: 'they unsubscribed in Resend' }; return; }
   if (last && Date.now() - last.at < MAIL_GAP) { index.mailed = { at: Date.now(), ok: false, reason: 'already emailed that address today' }; return; }
@@ -378,6 +386,8 @@ export default async function handler(req, res) {
   };
   // "Verified" only when the page carries the proof prototype-verify signed for this address.
   index.emailVerified = !!index.email && checkProof(index.email, body.emailProof);
+  // Marketing consent travels with the email; builds before 108 never asked, so null = not given.
+  if (index.email) index.consent = readConsent(body.marketing);
   try {
     // Milestone pings fire once per session: what was already pinged lives in the index.
     let prev = null;
@@ -393,6 +403,7 @@ export default async function handler(req, res) {
     if (prev && prev.mailed) index.mailed = prev.mailed;
     if (prev && prev.unsubscribed) index.unsubscribed = prev.unsubscribed;
     if (prev && prev.listed) index.listed = prev.listed;
+    if (prev && prev.consent && index.consent && prev.consent.text === index.consent.text && prev.consent.given === index.consent.given) index.consent = prev.consent;   // keep the first record
     // Pings and emails held back by a per-IP limit are not marked done, so a later save retries.
     const pingOk = pings.length ? (await allow(req, 'ping')).ok : true;
     if (!pingOk) for (const k of pings) if (k !== 'contact') index.pinged[k] = false;

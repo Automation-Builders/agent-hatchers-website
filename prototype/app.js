@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 107;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 108;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -17,7 +17,7 @@
     {id:'website',icon:'◇',name:'Website Agent',industries:['all'],keywords:['website','content','publish','webflow','wordpress','page','blog','copy','web','online'],summary:'Keeps website content accurate, on-brand and ready for approval before publishing.',portrait:'/assets/agents/agent-coding.webp',team:'Marketing',scene:'It is a website agent wearing a comfy hoodie and headphones around its neck, at a dual-monitor desk in a loft studio at night editing a colourful online storefront, with sticky notes on the window and a small cactus by the keyboard.',mcps:['GitHub','Webflow','WordPress','Google Drive','Slack'],outcomes:['Draft new website pages','Update approved copy and details','Check pages for stale information','Prepare search-friendly metadata','Publish only after human approval']},
     {id:'operations',icon:'✓',name:'Operations Agent',industries:['professional-services','construction','healthcare','all'],keywords:['operations','workflow','project','task','deadline','schedule','coordination','process','compliance','ops','clinic','manufacturing'],summary:'Coordinates repeatable workflows and keeps teams informed when work changes state.',portrait:'/assets/agents/agent-recruiting.webp',team:'Operations',scene:'It is an operations agent wearing a project-manager lanyard and holding a marker, standing at a wall-sized kanban board covered in swim-lanes and sticky notes in a bright planning room, with interlocking gears drawn on a whiteboard behind it.',mcps:['Monday.com','Asana','Notion','Slack','Microsoft Teams'],outcomes:['Turn requests into structured work','Monitor deadlines and blockers','Prepare daily operating summaries','Chase missing information','Escalate exceptions to the right person']}
   ];
-  const state = {step:0,q:0,bizType:'',size:'',pains:[],you:'',email:'',contactSaved:false,emailVerified:null,emailProof:'',codeSent:'',verifyTicket:'',lastCodeFor:'',name:'',biz:'',industry:'',website:'',tools:[],toolsOpen:false,look:'',team:null,teamBusy:false,refPhoto:'',brand:null,refBusy:false,refError:'',slots:[],variant:null,selectedImage:'',done:false,marketImages:{},marketRefKey:'',marketStarted:false,added:[],tab:'profiles',chatActive:0,chatExtra:{},chatTyping:{},company:'',editUses:0,profiles:[],sid:'',startedAt:0,merch:{robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false}};
+  const state = {step:0,q:0,bizType:'',size:'',pains:[],you:'',email:'',optIn:false,optInAt:'',contactSaved:false,emailVerified:null,emailProof:'',codeSent:'',verifyTicket:'',lastCodeFor:'',name:'',biz:'',industry:'',website:'',tools:[],toolsOpen:false,look:'',team:null,teamBusy:false,refPhoto:'',brand:null,refBusy:false,refError:'',slots:[],variant:null,selectedImage:'',done:false,marketImages:{},marketRefKey:'',marketStarted:false,added:[],tab:'profiles',chatActive:0,chatExtra:{},chatTyping:{},company:'',editUses:0,profiles:[],sid:'',startedAt:0,merch:{robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false}};
   const root = document.getElementById('prototype-app');
   const co = () => state.company || config.company || 'Your Company';
   // What makes the three designs differ. build and finish suit any character; face only applies
@@ -429,7 +429,7 @@
     const profiles=await Promise.all(state.profiles.filter(p=>p.status==='complete'||p.status==='deleted').map(async p=>({name:p.name,desc:p.desc,status:p.status,img:await thumb(p.img,cardMax,true),profile:p.profile||null})));
     let chatNames=[];try{chatNames=chatProfiles().all.map(x=>x.name);}catch(e){}
     return {sid:state.sid,v:1,build:BUILD,page:location.pathname,startedAt:state.startedAt,savedAt:Date.now(),ua:navigator.userAgent.slice(0,160),
-      company:co(),you:state.you||'',email:state.contactSaved?state.email:'',emailVerified:state.contactSaved?state.emailVerified===true:null,emailProof:state.contactSaved&&state.emailVerified===true?state.emailProof||'':'',name:state.name,biz:state.biz,size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,step:state.step,tab:state.tab,done:state.done,editUses:state.editUses,
+      company:co(),you:state.you||'',email:state.contactSaved?state.email:'',emailVerified:state.contactSaved?state.emailVerified===true:null,emailProof:state.contactSaved&&state.emailVerified===true?state.emailProof||'':'',marketing:state.contactSaved?{given:!!state.optIn,at:state.optIn?state.optInAt||'':'',text:OPTIN_TEXT}:null,name:state.name,biz:state.biz,size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,step:state.step,tab:state.tab,done:state.done,editUses:state.editUses,
       brand:state.brand?{name:state.brand.name,url:state.brand.url,colors:state.brand.colors}:null,hadPhoto:!!state.refPhoto,
       team:state.team?{ids:state.team.ids,intro:state.team.intro,source:state.team.source,researched:!!state.team.researched,lines:state.team.lines,agents:state.team.agents||{},extras:state.team.extras||[]}:null,
       variant:state.variant,selectedImage:await heroThumb(state.selectedImage),slots,market,profiles,chats:state.chatExtra||{},chatNames};
@@ -455,7 +455,7 @@
       if(state.step<1){return;}
       if(!state.sid){state.sid=uid();state.startedAt=Date.now();}
       markLive(state.sid);
-      const snap={v:1,build:BUILD,sid:state.sid,startedAt:state.startedAt,savedAt:Date.now(),step:state.step,q:state.q|0,you:state.you,email:state.email,contactSaved:!!state.contactSaved,emailVerified:state.emailVerified,emailProof:state.emailProof||'',codeSent:state.codeSent||'',verifyTicket:state.verifyTicket||'',lastCodeFor:state.lastCodeFor||'',name:state.name,company:state.company,biz:state.biz,bizType:state.bizType||'',size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,team:state.team,axes:state.axes||null,refPhoto:state.refPhoto,brand:state.brand,
+      const snap={v:1,build:BUILD,sid:state.sid,startedAt:state.startedAt,savedAt:Date.now(),step:state.step,q:state.q|0,you:state.you,email:state.email,optIn:!!state.optIn,optInAt:state.optInAt||'',contactSaved:!!state.contactSaved,emailVerified:state.emailVerified,emailProof:state.emailProof||'',codeSent:state.codeSent||'',verifyTicket:state.verifyTicket||'',lastCodeFor:state.lastCodeFor||'',name:state.name,company:state.company,biz:state.biz,bizType:state.bizType||'',size:state.size||'',pains:state.pains||[],industry:state.industry,website:state.website||'',tools:state.tools||[],look:state.look,team:state.team,axes:state.axes||null,refPhoto:state.refPhoto,brand:state.brand,
         slots:state.slots.map(s=>s&&s.status==='ready'?{status:'ready',image:s.image||''}:null),variant:state.variant,selectedImage:state.selectedImage,done:state.done,
         marketImages:state.marketImages,marketRefKey:state.marketRefKey,added:state.added||[],tab:state.tab,chatActive:state.chatActive,chatExtra:state.chatExtra,editUses:state.editUses,downloadOffered:!!state.downloadOffered,
         profiles:state.profiles.filter(p=>p.status==='complete'||p.status==='deleted').map(p=>({id:p.id,name:p.name,desc:p.desc,img:p.img,step:p.step,status:p.status,profile:p.profile||null,dismissed:!!p.dismissed}))};
@@ -468,7 +468,7 @@
     const snap=await loadSession();
     if(!snap||snap.v!==1||!(snap.step>=1))return false;
     if(liveSid()!==snap.sid)return false;   // not this tab's session: a fresh visit starts over (left in place for the tab that owns it)
-    const fields=['sid','startedAt','q','you','email','contactSaved','emailVerified','emailProof','codeSent','verifyTicket','lastCodeFor','name','company','biz','bizType','size','pains','industry','website','tools','look','team','axes','refPhoto','brand','variant','selectedImage','done','marketImages','marketRefKey','added','tab','chatActive','chatExtra','editUses','downloadOffered'];
+    const fields=['sid','startedAt','q','you','email','optIn','optInAt','contactSaved','emailVerified','emailProof','codeSent','verifyTicket','lastCodeFor','name','company','biz','bizType','size','pains','industry','website','tools','look','team','axes','refPhoto','brand','variant','selectedImage','done','marketImages','marketRefKey','added','tab','chatActive','chatExtra','editUses','downloadOffered'];
     fields.forEach(k=>{if(snap[k]!==undefined)state[k]=snap[k];});
     state.tools=cleanTools(state.tools);
     state.slots=(snap.slots||[]).map(s=>s&&s.status==='ready'?{status:'ready',image:s.image||''}:null);
@@ -916,6 +916,12 @@
   // links and the team's ?unlimited=1 browsers skip the gate. The notice under the fields is
   // the Privacy Act collection notice (APP 5) — keep it in step with privacy-policy.html §2.1.
   const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Marketing consent (Spam Act 2003, Noah, Dec 2026): an UNTICKED box under the email. The agent
+  // link is sent either way; only a tick puts them in Resend's "Prototype leads" segment. The
+  // session sends the exact wording and when it was ticked, and the proxy keeps that as the record.
+  // Changing the wording? It is stored with each consent, so old records keep what people saw.
+  const OPTIN_TEXT='Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.';
+  const optInBox=()=>`<label class="who-optin"><input type="checkbox" id="who-optin"${state.optIn?' checked':''}><span>${escapeHtml(OPTIN_TEXT)}</span></label>`;
   const firstName=()=>String(state.you||'').trim().split(/\s+/)[0]||'';
   const gated=()=>!VIEW_ONLY&&!state.contactSaved&&!unlimited();
   // Since Dec 2026 (Noah) the email is VERIFIED: "Email me a code" sends a 6-digit code through
@@ -934,19 +940,19 @@
     if(VIEW_ONLY)return '';
     const agent=escapeHtml(state.name||'your agent');
     if(state.contactSaved)return `<p class="who-done">${ci.check}<span>${state.emailVerified===true?'Email verified':'Thanks'}${firstName()?`, ${escapeHtml(firstName())}`:''} — we’ll send ${agent} to <b>${escapeHtml(state.email)}</b>.</span></p>`;
-    const note=`<p class="who-err" role="alert" hidden></p><p class="who-note">We use your details to send your agent and follow up about Agent Hatchers. Opt out any time. <a href="/privacy-policy.html#demo" target="_blank" rel="noopener">Privacy Policy</a></p>`;
+    const note=`<p class="who-err" role="alert" hidden></p><p class="who-note">We use your email to send you your agent. <a href="/privacy-policy.html#demo" target="_blank" rel="noopener">Privacy Policy</a></p>`;
     if(state.codeSent)return `<form class="who-card is-code" id="who-card" novalidate><p class="who-h">Enter your verification code</p><p class="who-sub">A 6-digit code has been sent to <b>${escapeHtml(state.codeSent)}</b>. Enter it below to view ${agent}.</p><div class="who-row"><input class="name-field who-code" id="who-code" maxlength="7" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" placeholder="123456" aria-label="6-digit code"><button type="submit" class="who-btn">Verify</button></div><p class="who-links"><button type="button" class="who-link" data-who="resend">Resend code</button><span aria-hidden="true">·</span><button type="button" class="who-link" data-who="change">Use a different email</button></p>${note}</form>`;
-    return `<form class="who-card" id="who-card" novalidate><p class="who-h">Verify your email address</p><p class="who-sub">We will send a verification code, and a link back to ${agent}.</p><div class="who-row"><input class="name-field" id="who-name" maxlength="60" autocomplete="name" placeholder="Your name" value="${escapeHtml(state.you)}" aria-label="Your name"><input class="name-field" id="who-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@yourfirm.com" value="${escapeHtml(state.email)}" aria-label="Your email"><button type="submit" class="who-btn">Send code</button></div>${note}</form>`;
+    return `<form class="who-card" id="who-card" novalidate><p class="who-h">Verify your email address</p><p class="who-sub">We will send a verification code, and a link back to ${agent}.</p><div class="who-row"><input class="name-field" id="who-name" maxlength="60" autocomplete="name" placeholder="Your name" value="${escapeHtml(state.you)}" aria-label="Your name"><input class="name-field" id="who-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@yourfirm.com" value="${escapeHtml(state.email)}" aria-label="Your email"><button type="submit" class="who-btn">Send code</button></div>${optInBox()}${note}</form>`;
   }
   // Since build 107 the email is its own question, straight after the style (Noah, Dec 2026):
   // the designs start drawing the moment the style is picked, and the agent is revealed once the
   // emailed code checks out. Same ids as the old card, so bindWho/sendCode work unchanged.
   function emailQuestion(){
     const agent=escapeHtml(state.name||'your agent');
-    const note=`<p class="who-err" role="alert" hidden></p><p class="who-note">We use your details to send your agent and follow up about Agent Hatchers. Opt out any time. <a href="/privacy-policy.html#demo" target="_blank" rel="noopener">Privacy Policy</a></p>`;
+    const note=`<p class="who-err" role="alert" hidden></p><p class="who-note">We use your email to send you your agent. <a href="/privacy-policy.html#demo" target="_blank" rel="noopener">Privacy Policy</a></p>`;
     if(state.contactSaved)return {ask:`${agent} is ready`,hint:'',body:`<div class="wz-form"><p class="who-done">${ci.check}<span>We’ll send ${agent} to <b>${escapeHtml(state.email)}</b>.</span></p><div class="wz-foot"><button type="button" class="wz-go" data-action="reveal">Meet ${agent}</button></div></div>`};
     if(state.codeSent)return {ask:'Enter the code we emailed you',hint:'',body:`<form class="wz-form who-q is-code" id="who-card" novalidate><input class="wz-input who-code" id="who-code" maxlength="7" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" placeholder="123456" aria-label="6-digit code"><p class="who-links">Sent to <b>${escapeHtml(state.codeSent)}</b><span aria-hidden="true">·</span><button type="button" class="who-link" data-who="resend">Resend</button><span aria-hidden="true">·</span><button type="button" class="who-link" data-who="change">Change email</button></p>${note}<div class="wz-foot"><button type="submit" class="wz-go who-btn">Verify</button></div></form>`};
-    return {ask:'What’s your email?',hint:'',body:`<form class="wz-form who-q" id="who-card" novalidate><input class="wz-input" id="who-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@yourfirm.com" value="${escapeHtml(state.email)}" aria-label="Your email">${note}<div class="wz-foot"><button type="submit" class="wz-go who-btn">Send code</button></div></form>`};
+    return {ask:'What’s your email?',hint:'',body:`<form class="wz-form who-q" id="who-card" novalidate><input class="wz-input" id="who-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@yourfirm.com" value="${escapeHtml(state.email)}" aria-label="Your email">${optInBox()}${note}<div class="wz-foot"><button type="submit" class="wz-go who-btn">Send code</button></div></form>`};
   }
   const onEmailQ=()=>state.step===2&&WQ[state.q|0]==='email';
   // Reveal: the hatch screen, with whatever has finished drawing already out of its egg.
@@ -1006,7 +1012,8 @@
       f.querySelector('[data-who="change"]').onclick=()=>{state.codeSent='';redrawWho('who-email');};
       return;
     }
-    const n=f.querySelector('#who-name'),e=f.querySelector('#who-email');
+    const n=f.querySelector('#who-name'),e=f.querySelector('#who-email'),o=f.querySelector('#who-optin');
+    if(o)o.onchange=()=>{state.optIn=o.checked;state.optInAt=o.checked?new Date().toISOString():'';saveSession();};
     if(n)n.oninput=()=>{state.you=n.value;};e.oninput=()=>{state.email=e.value;e.removeAttribute('aria-invalid');whoErr('');};
     if(n)n.addEventListener('input',()=>n.removeAttribute('aria-invalid'));
     f.onsubmit=ev=>{ev.preventDefault();const email=e.value.trim();
@@ -2310,7 +2317,7 @@
         const s=state.slots[state.variant];
         state.selectedImage=(s&&s.image)||state.selectedImage||((state.slots.find(x=>x&&x.image)||{}).image)||'';
         document.querySelectorAll('.confetti').forEach(c=>c.remove());if(window.ahTrack)ahTrack('DemoComplete');state.step=4;render();generateMarket()}
-      if(a==='reset'){researchPopStop();clearTimeout(warmTimer);warmKey='';warmRuns=0;state.q=0;state.bizType='';state.size='';state.pains=[];state.step=0;state.you='';state.email='';state.contactSaved=false;state.emailVerified=null;state.emailProof='';state.codeSent='';state.verifyTicket='';state.lastCodeFor='';state.name='';state.company='';state.biz='';state.industry='';state.website='';state.tools=[];state.toolsOpen=false;state.look='';state.team=null;state.teamBusy=false;state.refPhoto='';state.brand=null;state.refBusy=false;state.refError='';state.slots=[];state.variant=null;state.selectedImage='';state.done=false;state.ownBox=false;state.marketImages={};state.marketStarted=false;state.added=[];state.tab='profiles';state.chatActive=0;state.chatExtra={};state.chatTyping={};state.editUses=0;state.downloadOffered=false;state.profiles=[];state.sid='';state.startedAt=0;notifHidden=false;drawNotifs();clearSession();state.merch={robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false};document.querySelectorAll('.confetti').forEach(c=>c.remove());render()}
+      if(a==='reset'){researchPopStop();clearTimeout(warmTimer);warmKey='';warmRuns=0;state.q=0;state.bizType='';state.size='';state.pains=[];state.step=0;state.you='';state.email='';state.optIn=false;state.optInAt='';state.contactSaved=false;state.emailVerified=null;state.emailProof='';state.codeSent='';state.verifyTicket='';state.lastCodeFor='';state.name='';state.company='';state.biz='';state.industry='';state.website='';state.tools=[];state.toolsOpen=false;state.look='';state.team=null;state.teamBusy=false;state.refPhoto='';state.brand=null;state.refBusy=false;state.refError='';state.slots=[];state.variant=null;state.selectedImage='';state.done=false;state.ownBox=false;state.marketImages={};state.marketStarted=false;state.added=[];state.tab='profiles';state.chatActive=0;state.chatExtra={};state.chatTyping={};state.editUses=0;state.downloadOffered=false;state.profiles=[];state.sid='';state.startedAt=0;notifHidden=false;drawNotifs();clearSession();state.merch={robot:'__you',product:'tee',color:0,size:'S',qty:1,basket:[],note:false};document.querySelectorAll('.confetti').forEach(c=>c.remove());render()}
     });
     root.querySelectorAll('[data-egg-retry]').forEach(b=>b.onclick=e=>{e.stopPropagation();retryDesigns([+b.dataset.eggRetry]);});
     root.querySelectorAll('[data-egg]').forEach(el=>{
