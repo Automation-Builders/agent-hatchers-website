@@ -1,5 +1,5 @@
 (() => {
-  const BUILD = 105;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
+  const BUILD = 106;  // bump with ?v= in the pages — lets anyone confirm which build a browser is running
   const config = window.PROTOTYPE_CONFIG || {};
   // Each agent has a keyword set tuned to the kinds of businesses that genuinely need it
   // (typed "type of company" text drives the ranking) and a deliberately DISTINCT scene —
@@ -727,7 +727,8 @@
     const typed=state.bizType==='other'||(!!state.biz&&!state.bizType);
     const rows=BIZ_TYPES.map((t,k)=>`<button type="button" class="wz-row${state.bizType===t.id?' is-on':''}" style="--i:${k}" data-biz-type="${t.id}" aria-pressed="${state.bizType===t.id}">${wzEmo(t.emo||'💼')}<span class="wz-rt"><span>${escapeHtml(t.label)}</span></span><span class="wz-arrow" aria-hidden="true">${L('right')}</span></button>`).join('');
     const write=`<form class="wz-row is-write" id="wz-prompt" style="--i:${BIZ_TYPES.length}" novalidate>${wzEmo('✏️')}<input id="biz-intro" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Something else…" value="${typed?escapeHtml(state.biz):''}" aria-label="Or describe your business"><button type="button" class="wz-mic mic-btn" data-mic="biz-intro" aria-label="Dictate what your business does">${micSvg}</button><button type="submit" class="wz-send" data-action="team" aria-label="Next">${L('send')}</button></form>`;
-    return screen({cls:'is-intro wz-intro',title:'What kind of firm?',sub:'',body:`<div class="wz-list is-types" role="group" aria-label="Type of business">${rows}${write}</div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p>`});
+    // Same card as the questions that follow, so Hatchy asks the very first one too (build 106).
+    return `<section class="ob-screen wz wz-first"><div class="wz-card is-first"><div class="wz-slide is-fwd"><div class="wz-ask"><img class="wz-av" src="/hatchy-pop.webp" alt=""><div class="wz-bubble"><h1 class="wz-q">What kind of firm?</h1><p class="wz-hint">I’ll hatch an AI team that fits it.</p></div></div><div class="wz-body"><div class="wz-list is-types" role="group" aria-label="Type of business">${rows}${write}</div></div></div></div><p class="wz-trust"><span>Free</span><span>About a minute</span><span>No card needed</span></p></section>`;
   }
   function wizardBody(q){
     let k=0;
