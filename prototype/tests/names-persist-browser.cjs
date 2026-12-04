@@ -16,7 +16,7 @@ const {walkWizard}=require('./wizard-helper.cjs');
     await context.route('**/*',route=>new URL(route.request().url()).origin!==origin
       ?route.fulfill({status:400,contentType:'application/json',body:'{}'}):route.continue());
     await page.goto(origin+'/prototype/');
-    await walkWizard(page,{biz:'small Brisbane plumbing business',size:'6–15',pains:['Chasing unpaid invoices'],company:'Pipe Pros',tools:['Xero'],stopAt:'name'});
+    await walkWizard(page,{biz:'small Brisbane plumbing business',size:'11–50',pains:['Chasing unpaid invoices'],company:'Pipe Pros',tools:['Xero'],stopAt:'name'});
     // Typed but not yet Continued: kept across Back → Continue and across a reload.
     await page.fill('#agent-name','Pip');
     const backTo=async q=>{await page.click('[data-action="back"]');await page.waitForSelector(`.wz[data-q="${q}"]`);};
@@ -33,12 +33,12 @@ const {walkWizard}=require('./wizard-helper.cjs');
     await backTo('tools');await backTo('company');
     assert.equal(await page.inputValue('#biz-co'),'Pipe Pros','company after reload');
     await backTo('pains');assert.equal(await page.getAttribute('[data-pain="Chasing unpaid invoices"]','aria-pressed'),'true','pain after reload');
-    await backTo('size');assert.equal(await page.getAttribute('[data-size="6–15"]','aria-pressed'),'true','size after reload');
+    await backTo('size');assert.equal(await page.getAttribute('[data-size="11–50"]','aria-pressed'),'true','size after reload');
     await page.click('[data-action="back"]');await page.waitForSelector('#biz-intro');
     assert.equal(await page.inputValue('#biz-intro'),'small Brisbane plumbing business','business after Back to the start');
     // A business-type tile needs no typing: one tap and the size question is up.
     await page.click('[data-biz-type="law"]');await page.waitForSelector('.wz[data-q="size"]');
-    assert.equal(await page.textContent('.wz-echo'),'Law firm');
+    assert.equal(await page.evaluate(()=>document.querySelector('.wz-row[data-biz-type]')),null,'on to the size question');   // build 107: no business chip above the card
     assert.deepEqual(errors,[]);
     console.log('names persist across Back and reload');
   }finally{await browser.close();}
