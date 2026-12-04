@@ -28,20 +28,15 @@ const {walkWizard}=require('./wizard-helper.cjs');
       // the gate needs the portrait call to succeed.
       if(/prototype-portrait/.test(u.pathname))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='})});
       return route.fulfill({status:400,contentType:'application/json',body:'{}'});});
+    let portraits=0;page.on('request',r=>{if(/prototype-portrait/.test(r.url()))portraits++;});
     await page.goto(origin+'/prototype/');
+    // Build 107: the email is its own question straight after the style; the designs draw meanwhile.
     await walkWizard(page,{biz:'small Brisbane plumbing business',company:'Pipe Pros',name:'Pip',look:'a robot plumber with a wrench',generate:true});
-    await page.waitForSelector('#who-card');
-    assert.ok(await page.$('.hatch-row.is-veiled'),'designs start veiled');
-    await page.waitForSelector('.egg-cell.is-ready',{timeout:20000});await page.waitForTimeout(1500);
-    assert.equal(await page.$('[data-action="market"]'),null,'no Use this avatar while gated');
-    await page.click('.egg-cell.is-ready');
-    assert.equal(await page.$('.egg-cell.selected'),null,'gated design cannot be picked');
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'who-name','pick nudges to the name field');
-    await page.click('.who-btn');
-    assert.equal(await page.getAttribute('#who-name','aria-invalid'),'true','name required');
+    await page.waitForSelector('.wz[data-q="email"] #who-card');
+    assert.equal(await page.$('.egg-cell'),null,'agent not revealed before the email');
+    await page.waitForTimeout(400);assert.ok(portraits>0,'designs start drawing while the email is asked');
     assert.ok(await page.$('.who-note a[href="/privacy-policy.html#demo"]'),'collection notice links the policy');
-    await page.fill('#who-name','Jane Doe');await page.fill('#who-email','jane@pipepros');
-    await page.click('.who-btn');
+    await page.fill('#who-email','jane@pipepros');await page.click('.who-btn');
     assert.equal(await page.getAttribute('#who-email','aria-invalid'),'true','bad email rejected');
     if(shot)await page.screenshot({path:shot.replace('.png','-card.png')});
     if(verifyDown){await page.fill('#who-email','Jane@PipePros.com.au');await page.click('.who-btn');}
@@ -50,32 +45,31 @@ const {walkWizard}=require('./wizard-helper.cjs');
       await page.fill('#who-email','x@refused.example');await page.click('.who-btn');
       await page.waitForSelector('.who-err:not([hidden])');
       assert.match(await page.textContent('.who-err'),/can’t send to that address/);
-      assert.ok(await page.$('.hatch-row.is-veiled'),'refused address keeps the veil');
-      assert.equal(await page.$('.who-done'),null);
+      assert.equal(await page.$('.egg-cell'),null,'refused address does not reveal');
       await page.fill('#who-email','Jane@PipePros.com.au');await page.click('.who-btn');
       await page.waitForSelector('#who-code');
-      // a reload with a code pending comes back to the code box (designs re-hatch first)
+      // a reload with a code pending comes back to the code box
       await page.waitForTimeout(700);await page.reload();
-      await page.waitForSelector('[data-action="generate"],#who-code');
-      if(await page.$('[data-action="generate"]'))await page.click('[data-action="generate"]');
       await page.waitForSelector('#who-code');
       assert.equal(verifies.filter(v=>v.op==='send').length,2,'no second code sent after reload');
       assert.equal(verifies.at(-1).op,'send');assert.equal(verifies.at(-1).email,'Jane@PipePros.com.au');
-      assert.ok(await page.$('.hatch-row.is-veiled'),'still veiled until the code is in');
       await page.fill('#who-code','111111');await page.waitForSelector('.who-err:not([hidden])');
       assert.match(await page.textContent('.who-err'),/doesn’t match/);
-      assert.ok(await page.$('.hatch-row.is-veiled'),'wrong code keeps the veil');
+      assert.equal(await page.$('.egg-cell'),null,'wrong code does not reveal');
       await page.fill('#who-code','424242');
     }
+    // revealed: the hatch screen, ungated
+    await page.waitForSelector('.hatch-zone .egg-cell');
     await page.waitForSelector('.who-done');
-    assert.match(await page.textContent('.who-done'),verifyDown?/Thanks, Jane.*Jane@PipePros\.com\.au/:/Email verified, Jane.*Jane@PipePros\.com\.au/);
+    assert.match(await page.textContent('.who-done'),verifyDown?/Thanks.*Jane@PipePros\.com\.au/:/Email verified.*Jane@PipePros\.com\.au/);
     if(shot)await page.screenshot({path:shot});
-    assert.equal(await page.$('.hatch-row.is-veiled'),null,'veil lifts on save');
+    assert.equal(await page.$('.hatch-row.is-veiled'),null,'no veil after the email');
+    await page.waitForSelector('.egg-cell.is-ready',{timeout:20000});
     await page.waitForSelector('[data-action="market"]');
-    await page.click('.egg-cell.is-ready');assert.ok(await page.$('.egg-cell.selected'),'pickable after save');
+    await page.click('.egg-cell.is-ready');assert.ok(await page.$('.egg-cell.selected'),'pickable after the email');
     await page.waitForTimeout(1500);
     const last=saves[saves.length-1];
-    assert.ok(last,'session pushed');assert.equal(last.you,'Jane Doe');assert.equal(last.email,'Jane@PipePros.com.au');
+    assert.ok(last,'session pushed');assert.equal(last.email,'Jane@PipePros.com.au');
     await page.waitForTimeout(800);
     const snap=await page.evaluate(()=>new Promise(ok=>{const r=indexedDB.open('ah-prototype',1);r.onsuccess=()=>{const q=r.result.transaction('session','readonly').objectStore('session').get('/prototype/');q.onsuccess=()=>ok(q.result);};}));
     assert.equal(snap.email,'Jane@PipePros.com.au');assert.equal(snap.contactSaved,true);assert.equal(snap.emailVerified,!verifyDown);

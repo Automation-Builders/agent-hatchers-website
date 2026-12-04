@@ -26,7 +26,7 @@ const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAA
         return route.fulfill({status:400,contentType:'application/json',body:'{}'});});
       await page.goto(origin+'/prototype/');
       await walkWizard(page,{biz:'small travel agency',company:'Fly Co',name:'Traveley',look:'like an airplane',generate:true});
-      await page.fill('#who-name','Test Person');await page.fill('#who-email','test@example.com');await page.click('.who-btn');
+      await page.waitForSelector('#who-email');await page.fill('#who-email','test@example.com');await page.click('.who-btn');   // build 107: the email question, then the reveal
       await page.waitForFunction(()=>document.querySelectorAll('.egg-cell.is-failed').length===3,null,{timeout:30000});
       assert.equal(await page.locator('.egg-cell.is-failed').count(),3,'all three designs show as not drawn');
       assert.equal(await page.locator('.egg-cell.is-ready').count(),0,'no failed draw is offered as a design');

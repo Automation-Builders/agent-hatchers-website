@@ -2056,52 +2056,85 @@ body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(-
 /* Emoji beside each onboarding answer (build 104) — plain emoji, no tile behind it */
 .wz-emo{flex:0 0 26px;width:26px;display:grid;place-items:center;font-size:20px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 
-/* ===== Question cards, designed pass (build 106) =====
-   One look for every onboarding question, the first one included: Hatchy in a ringed
-   avatar, a speech bubble with a tail, soft rows with an emoji tile, a clear selected state. */
-body .ob .wz{--q-line:rgba(255,255,255,.07);--q-line-2:rgba(255,255,255,.12);--q-row:rgba(255,255,255,.035);--q-row-h:rgba(255,255,255,.06);--q-tint:rgba(90,180,238,.12)}
-body .ob .wz .wz-card{max-width:600px;padding:28px 28px 30px;border-radius:28px;border:1px solid var(--q-line);background:radial-gradient(120% 60% at 0% 0%,rgba(90,180,238,.07),transparent 60%),linear-gradient(180deg,#15191f,#101318);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px -20px rgba(0,0,0,.6)}
-body .ob .wz .wz-card.is-first{margin-top:clamp(8px,6vh,56px)}
-body .ob .wz .wz-ask{display:flex;align-items:center;gap:16px;margin:22px 0 22px}
-body .ob .wz .wz-card.is-first .wz-ask{margin-top:4px}
-body .ob .wz .wz-av{flex:0 0 64px;width:64px;height:64px;padding:6px;border-radius:50%;object-fit:contain;background:radial-gradient(circle at 50% 35%,#24415a,#152331 70%);box-shadow:0 0 0 1px rgba(90,180,238,.35),0 0 0 6px rgba(90,180,238,.08),0 10px 24px -8px rgba(90,180,238,.45)}
-body .ob .wz .wz-bubble{position:relative;flex:1;padding:16px 20px;border-radius:20px;border:1px solid var(--q-line-2);background:rgba(255,255,255,.04)}
-body .ob .wz .wz-bubble::before{content:'';position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:#1a1e24;border-left:1px solid var(--q-line-2);border-bottom:1px solid var(--q-line-2);transform:rotate(45deg);border-bottom-left-radius:3px}
-body .ob .wz .wz-q{font:700 24px/1.2 'Inter',system-ui,sans-serif;letter-spacing:-.022em;color:#f5f7fa}
-body .ob .wz .wz-hint{margin:6px 0 0;font:400 14px/20px 'Inter',system-ui,sans-serif;color:#8b95a3}
+/* ===== Question frame, open pass (build 107) =====
+   One fixed frame for every onboarding question: the card, back button, Hatchy, the bubble and
+   the footer line never move. Only the bar's fill, the question text and the answers change, so
+   only those animate. Calm and open: hairline borders, plain emoji, no glows, no lifting rows. */
+body .ob .wz{--q-line:rgba(255,255,255,.08);--q-line-2:rgba(255,255,255,.14);--q-fg:#f3f5f8;--q-mute:#8a93a0;padding-top:clamp(24px,7vh,72px);animation:none}
+body .ob .wz .wz-card{max-width:560px;padding:32px 36px 0;border-radius:24px;border:1px solid var(--q-line);background:#121519;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);overflow:hidden}
+body .ob .wz .wz-top{gap:16px}
+body .ob .wz .wz-back{width:32px;height:32px;flex-basis:32px;border:1px solid var(--q-line);background:transparent;color:var(--q-fg)}
+body .ob .wz .wz-back:disabled{opacity:.3;cursor:default}
+body .ob .wz .wz-bar{height:4px;background:rgba(255,255,255,.07)}
+body .ob .wz .wz-bar i{background:var(--sky);transition:width .45s cubic-bezier(.22,1,.36,1)}
+body .ob .wz .wz-count{color:var(--q-mute);font-weight:500}
+body .ob .wz .wz-ask{display:flex;align-items:center;gap:16px;margin:36px 0 28px}
+body .ob .wz .wz-av{flex:0 0 52px;width:52px;height:52px;padding:0;border-radius:0;background:none;box-shadow:none;animation:none;object-fit:contain}
+body .ob .wz .wz-bubble{position:relative;flex:1;min-height:60px;display:flex;align-items:center;padding:14px 20px;border-radius:18px;border:1px solid var(--q-line-2);background:transparent}
+body .ob .wz .wz-bubble::before{content:'';position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:#121519;border-left:1px solid var(--q-line-2);border-bottom:1px solid var(--q-line-2);transform:rotate(45deg)}
+body .ob .wz .wz-q{margin:0;font:600 22px/1.25 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--q-fg)}
+body .ob .wz .wz-hint{display:none}
+body .ob .wz .wz-body{min-height:466px;padding-bottom:28px}
+body .ob .wz .wz-q.is-fwd,body .ob .wz .wz-body.is-fwd{animation:wzQIn .32s cubic-bezier(.22,1,.36,1) both}
+body .ob .wz .wz-q.is-back,body .ob .wz .wz-body.is-back{animation:wzQBack .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes wzQIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wzQBack{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 body .ob .wz .wz-list{gap:10px}
-body .ob .wz .wz-row{min-height:58px;padding:9px 16px 9px 10px;gap:14px;border-radius:16px;border:1px solid var(--q-line);background:var(--q-row);font:600 15px/20px 'Inter',system-ui,sans-serif;color:#eef1f5;box-shadow:none;transition:border-color .18s,background-color .18s,transform .18s,box-shadow .18s}
-body .ob .wz .wz-row:hover{border-color:rgba(90,180,238,.45);background:var(--q-row-h);transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(0,0,0,.7)}
-body .ob .wz .wz-row:active{transform:translateY(0) scale(.995)}
-body .ob .wz .wz-row.is-on{border-color:var(--sky);background:var(--q-tint);box-shadow:0 0 0 3px rgba(90,180,238,.14)}
-body .ob .wz .wz-emo{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);font-size:21px;transition:background-color .18s,transform .18s}
-body .ob .wz .wz-row:hover .wz-emo{background:rgba(255,255,255,.09);transform:scale(1.06) rotate(-4deg)}
-body .ob .wz .wz-row.is-on .wz-emo{background:rgba(90,180,238,.2)}
-body .ob .wz .wz-rt>span:first-child{font-weight:600}
-body .ob .wz .wz-rt small{font:400 13px/17px 'Inter',system-ui;color:#8b95a3}
-body .ob .wz .wz-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:12px}
-body .ob .wz .wz-list.is-tools .wz-row{min-height:52px}
-body .ob .wz .wz-list.is-tools .mcp-lg{margin:0 8px 0 6px}
-body .ob .wz .wz-row.is-write{border:1px dashed var(--q-line-2);background:transparent;padding:6px 6px 6px 10px}
-body .ob .wz .wz-row.is-write:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.02)}
-body .ob .wz .wz-row.is-write:focus-within{border-style:solid;border-color:rgba(90,180,238,.6);background:rgba(255,255,255,.03);box-shadow:0 0 0 4px rgba(90,180,238,.12)}
-body .ob .wz .wz-row.is-write .wz-emo{background:transparent;box-shadow:none}
-body .ob .wz .wz-row.is-write input{font:500 15px/20px 'Inter',system-ui;color:#eef1f5}
-body .ob .wz .wz-row.is-write input::placeholder{color:#7d8794}
-body .ob .wz .wz-send{border-radius:12px;background:var(--sky);color:#06121c}
-body .ob .wz .wz-box{border-radius:7px}
-body .ob .wz .wz-input{height:54px;border-radius:14px;border:1px solid var(--q-line-2);background:rgba(255,255,255,.035)}
-body .ob .wz .wz-go{border-radius:999px;font-weight:700}
-body .ob .wz .wz-bar{height:6px;background:rgba(255,255,255,.06)}
-body .ob .wz .wz-bar i{background:linear-gradient(90deg,#3b9bdc,#7cc8f5)}
-body .ob .wz .wz-back{border:1px solid var(--q-line-2);background:rgba(255,255,255,.03)}
-body .ob .wz-first{align-items:center}
-body .ob .wz-first .wz-trust{margin:18px 0 0}
+body .ob .wz .wz-row{min-height:56px;padding:8px 16px;gap:14px;border-radius:14px;border:1px solid var(--q-line);background:transparent;color:var(--q-fg);font:500 15px/20px 'Inter',system-ui,sans-serif;box-shadow:none;transform:none;animation:none;transition:border-color .15s,background-color .15s}
+body .ob .wz .wz-row:hover{border-color:var(--q-line-2);background:rgba(255,255,255,.03);transform:none;box-shadow:none}
+body .ob .wz .wz-row.is-on{border-color:var(--sky);background:rgba(90,180,238,.08);box-shadow:none}
+body .ob .wz .wz-rt>span:first-child{font-weight:500}
+body .ob .wz .wz-rt small{font:400 13px/17px 'Inter',system-ui;color:var(--q-mute)}
+body .ob .wz .wz-emo{flex:0 0 24px;width:24px;height:auto;background:none;box-shadow:none;border-radius:0;font-size:20px;transform:none}
+body .ob .wz .wz-row:hover .wz-emo,body .ob .wz .wz-row.is-on .wz-emo{background:none;transform:none}
+body .ob .wz .wz-num,body .ob .wz .wz-ic{display:none}
+body .ob .wz .wz-arrow{display:none}
+body .ob .wz .wz-box{border-radius:6px;border-color:var(--q-line-2)}
+body .ob .wz .wz-radio{border-color:var(--q-line-2)}
+body .ob .wz .wz-thumb{flex:0 0 40px;width:40px;height:40px;border-radius:10px}
+body .ob .wz .wz-list.is-looks .wz-row{min-height:56px;padding-left:8px}
+body .ob .wz .wz-list.is-tools .wz-row{min-height:56px}
+body .ob .wz .wz-list.is-tools .mcp-lg{width:22px;height:22px;flex:0 0 22px;margin:0 1px}
+body .ob .wz .wz-row.is-write{border:1px dashed var(--q-line-2);background:transparent;padding:6px 6px 6px 16px;flex-wrap:wrap;row-gap:6px}
+body .ob .wz .wz-row.is-write:hover{background:transparent}
+body .ob .wz .wz-row.is-write:focus-within{border-style:solid;border-color:var(--sky);box-shadow:none;background:transparent}
+body .ob .wz .wz-row.is-write input{flex:1 1 140px;height:42px;font:400 15px/20px 'Inter',system-ui;color:var(--q-fg)}
+body .ob .wz .wz-row.is-write input::placeholder{color:var(--q-mute)}
+body .ob .wz .wz-send{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:var(--sky);color:#06121c}
+body .ob .wz .wz-chips{display:contents}
+body .ob .wz .wz-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--sky);background:rgba(90,180,238,.1);color:var(--q-fg);font:500 13px/1 'Inter',system-ui;cursor:pointer}
+body .ob .wz .wz-chip i{font-style:normal;color:var(--q-mute)}
+body .ob .wz .wz-input{height:56px;border-radius:14px;border:1px solid var(--q-line-2);background:transparent;color:var(--q-fg)}
+body .ob .wz .wz-input:focus{border-color:var(--sky);box-shadow:none}
+body .ob .wz .wz-label{color:var(--q-mute);font-weight:500}
+body .ob .wz .wz-ideas{gap:8px}
+body .ob .wz .wz-idea{border-radius:999px;border:1px solid var(--q-line);background:transparent;animation:none}
+body .ob .wz .wz-foot{margin-top:20px}
+body .ob .wz .wz-go{height:48px;padding:0 28px;border-radius:999px;font-weight:600;background:var(--q-fg);color:#0e1114}
+body .ob .wz .wz-go.is-hatch{width:auto;height:48px;background:var(--sky);color:#06121c}
+body .ob .wz .wz-more-ref{background:transparent;border:0;border-radius:0;margin-top:14px;padding:0}
+body .ob .wz .wz-more-ref>summary{padding:4px 0;color:var(--q-mute);font-size:14px}
+body .ob .wz .who-note{margin:12px 0 0;font-size:12px;line-height:18px;color:var(--q-mute)}
+body .ob .wz .who-note a{color:var(--q-fg)}
+body .ob .wz .who-err{margin:10px 0 0;font-size:13px;color:#f87171}
+body .ob .wz .who-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--q-mute)}
+body .ob .wz .who-link{border:0;background:none;padding:0;color:var(--sky);font:inherit;cursor:pointer}
+body .ob .wz .who-done{display:flex;align-items:center;gap:10px;margin:0;color:var(--q-fg)}
+body .ob .wz .wz-team{margin:0 -36px;padding:14px 36px;border-top:1px solid var(--q-line);background:transparent;color:var(--q-mute);font-size:13px;min-height:48px}
+body .ob .wz .wz-trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:13px}
+body .ob .wz .wz-team{flex-wrap:nowrap;white-space:nowrap}
+body .ob .wz .wz-team>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+body .ob .wz .wz-names{flex-wrap:nowrap;flex-basis:auto}
 @media(max-width:480px){
-  body .ob .wz .wz-card{padding:20px 16px 22px;border-radius:22px}
-  body .ob .wz .wz-av{flex-basis:52px;width:52px;height:52px;padding:5px}
-  body .ob .wz .wz-q{font-size:20px}
-  body .ob .wz .wz-bubble{padding:12px 14px}
-  body .ob .wz .wz-emo{flex-basis:36px;width:36px;height:36px;font-size:19px}
+  body .ob .wz{padding-top:12px}
+  body .ob .wz .wz-card{padding:22px 18px 0;border-radius:20px}
+  body .ob .wz .wz-ask{margin:26px 0 20px;gap:12px;align-items:flex-start}
+  body .ob .wz .wz-av{flex-basis:44px;width:44px;height:44px}
+  body .ob .wz .wz-q{font-size:19px}
+  body .ob .wz .wz-bubble{padding:12px 14px;min-height:76px}   /* room for a two-line question, so nothing below moves */
+  body .ob .wz .wz-body{min-height:514px}
+  body .ob .wz .wz-trust{gap:4px 12px;font-size:12px;flex-wrap:nowrap;white-space:nowrap}
+  body .ob .wz .wz-team{margin:0 -18px;padding:12px 18px}
+  body .ob .wz .wz-names{display:none}
 }
-@media(prefers-reduced-motion:reduce){body .ob .wz .wz-row,body .ob .wz .wz-emo{transition:none}body .ob .wz .wz-row:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body .ob .wz .wz-q,body .ob .wz .wz-body{animation:none!important}}

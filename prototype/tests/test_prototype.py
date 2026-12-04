@@ -175,7 +175,7 @@ class PrototypeContractTests(unittest.TestCase):
         # The intro asks for the company's tools; both agent modals split connections into
         # "Your tools" then "Other connections available"; the answer is saved and captured.
         self.assertIn("ask:'What do you use?'", self.app)
-        self.assertIn("const WQ=['size','pains','company','tools','name','look'];", self.app)
+        self.assertIn("const WQ=['size','pains','company','tools','name','look','email'];", self.app)
         self.assertIn("Other connections available", self.app)
         self.assertEqual(self.app.count("mcpSection("), 3)   # definition + both modals
         self.assertEqual(self.app.count("tools:state.tools||[]"), 4)   # snapshot, capture, profile request, team research
@@ -208,7 +208,7 @@ class PrototypeContractTests(unittest.TestCase):
     def test_rehatch_or_new_design_drops_the_old_characters_portraits(self):
         # Profile portraits are re-dressings of one hatched character. Hatching again, or going
         # back and picking a different design, must not keep cards wearing the previous robot.
-        self.assertIn("state.selectedImage='';state.marketImages={};state.marketStarted=false;state.marketRefKey='';state.step=3", self.app)
+        self.assertIn("state.selectedImage='';state.marketImages={};state.marketStarted=false;state.marketRefKey='';state.downloadOffered=false;", self.app)
         self.assertIn("if(state.marketRefKey&&state.marketRefKey!==refKey){state.marketImages={};}", self.app)
         self.assertIn("'marketImages','marketRefKey'", self.app)   # survives a saved session
         # Vendored tool icons are cache-busted by build so a redeploy never shows an old logo.
@@ -223,7 +223,7 @@ class PrototypeContractTests(unittest.TestCase):
         self.assertIn("c.toBlob(b=>b?ok(b):bad(new Error('no png')),'image/png')", self.app)
         self.assertIn("name:`${base}.png`", self.app)
         self.assertIn("downloadOffered:!!state.downloadOffered", self.app)
-        self.assertIn("state.marketRefKey='';state.step=3;state.downloadOffered=false;", self.app)
+        self.assertIn("state.marketRefKey='';state.downloadOffered=false;", self.app)
         self.assertIn('data-action="download"', self.app)
         self.assertIn(".dl-modal", self.css)
 

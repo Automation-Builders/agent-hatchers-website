@@ -38,7 +38,7 @@ const team=()=>({intro:'You juggle fares and changes all week.',researched:true,
       assert.equal(asks.length,0,'no research before the tap answers');
       await page.click('[data-pain="Answering calls & enquiries"]');await page.click('[data-action="wz-next"]');await page.waitForSelector('#biz-co');
       await page.waitForTimeout(300);assert.equal(asks.length,1,'research started after the tap answers');
-      assert.match(asks[0].business,/2–5 staff\. most of their time goes on answering calls & enquiries/,'the tap answers reach the researcher');
+      assert.match(asks[0].business,/2–10 staff\. most of their time goes on answering calls & enquiries/,'the tap answers reach the researcher');
       if(mode==='fail-then-ok')await page.waitForFunction(()=>window.testApp.state.team&&window.testApp.state.team.source==='fallback',null,{timeout:15000});
       await page.fill('#biz-co','Y Travels');await page.click('[data-action="wz-next"]');
       await page.waitForSelector('.wz[data-q="tools"]');await page.click('[data-action="wz-next"]');
