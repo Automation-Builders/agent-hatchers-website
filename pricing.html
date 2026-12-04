@@ -1185,6 +1185,8 @@ input:focus{border-color:var(--accent);box-shadow:3px 3px 0 0 var(--accent);}
   background:var(--paper);
 }
 @media(max-width:640px){.calendly-iframe{height:560px;}}
+.modal-optin{display:flex;gap:10px;align-items:flex-start;margin:2px 0 14px;font-size:14px;line-height:1.45;color:var(--ink-70,#4a4a44);cursor:pointer;}
+.modal-optin input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#216bac;cursor:pointer;}
 .modal-note{font-size:12px;color:var(--ink-50);margin-top:6px;line-height:1.55;}
 .modal-note a{color:var(--ink-50);}
 select.modal-select{
@@ -1393,10 +1395,11 @@ html.lenis,html.lenis body{height:auto;}
           <option value="Just exploring">Just exploring</option>
         </select>
       </div>
+      <label class="modal-optin"><input type="checkbox" id="bOptIn" name="marketing" /><span>Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.</span></label>
       <div class="modal-actions">
         <button type="submit" class="btn btn-primary">Continue <span class="arrow">→</span></button>
       </div>
-      <p class="modal-note">We use this to prep for the call and to keep you posted about Agent Hatchers. Opt out any time. <a href="privacy-policy.html#booking">Privacy Policy</a></p>
+      <p class="modal-note">We use this to book and prep for the call. <a href="privacy-policy.html#booking">Privacy Policy</a></p>
     </form>
 
     <!-- Step 2: Calendly iframe (revealed after submit) -->
@@ -1433,9 +1436,10 @@ function startBookingFlow(s){bookingSource=s||'nav';resetBookingModal();openModa
 document.querySelectorAll('[data-open-book]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();closeAllModals();if(window.ahTrack)ahTrack('BookCallClick',{source:el.dataset.source||'nav'});startBookingFlow(el.dataset.source||'nav');});});
 $('bookingClose').addEventListener('click',function(){closeModal(bookingModal);});
 bookingForm.addEventListener('submit',async function(e){e.preventDefault();
- var data={name:$('bName').value.trim(),email:$('bEmail').value.trim(),urgency:$('bUrgency').value,source:bookingSource};
+ var data={name:$('bName').value.trim(),email:$('bEmail').value.trim(),urgency:$('bUrgency').value,source:bookingSource,marketingOptIn:$('bOptIn').checked};
+ var marketing={given:data.marketingOptIn,at:data.marketingOptIn?new Date().toISOString():'',text:'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.'}; /* Spam Act consent: only a tick joins the list */
  postLead('booking',data);
- fetch('https://agent-hatchers-portrait-proxy.vercel.app/api/lead',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:data.name,email:data.email,urgency:data.urgency,source:data.source}),keepalive:true}).catch(function(){}); /* mailing list (Resend "Booked a call") + #leads alert */
+ fetch('https://agent-hatchers-portrait-proxy.vercel.app/api/lead',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:data.name,email:data.email,urgency:data.urgency,source:data.source,marketing:marketing}),keepalive:true}).catch(function(){}); /* mailing list (Resend "Booked a call") + #leads alert */
  if(window.ahTrack)ahTrack('Lead',{source:bookingSource}); /* meta pixel: name/email step done — name and email are never sent */
  var p=new URLSearchParams();if(data.name)p.set('name',data.name);if(data.email)p.set('email',data.email);
  p.set('hide_event_type_details','1');p.set('hide_gdpr_banner','1');p.set('background_color','f4f1ea');p.set('text_color','16150f');p.set('primary_color','216bac');p.set('embed_domain',location.hostname);p.set('embed_type','Inline'); /* so Calendly posts calendly.* events to this page */

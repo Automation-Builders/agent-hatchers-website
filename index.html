@@ -1465,6 +1465,8 @@ input:focus{border-color:var(--accent);box-shadow:3px 3px 0 0 var(--accent);}
   background:var(--paper);
 }
 @media(max-width:640px){.calendly-iframe{height:560px;}}
+.modal-optin{display:flex;gap:10px;align-items:flex-start;margin:2px 0 14px;font-size:14px;line-height:1.45;color:var(--ink-70,#4a4a44);cursor:pointer;}
+.modal-optin input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#216bac;cursor:pointer;}
 .modal-note{font-size:12px;color:var(--ink-50);margin-top:6px;line-height:1.55;}
 .modal-note a{color:var(--ink-50);}
 select.modal-select{
@@ -2517,10 +2519,11 @@ html.lenis,html.lenis body{height:auto;}
           <option value="Just exploring">Just exploring</option>
         </select>
       </div>
+      <label class="modal-optin"><input type="checkbox" id="bOptIn" name="marketing" /><span>Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.</span></label>
       <div class="modal-actions">
         <button type="submit" class="btn btn-primary">Continue <span class="arrow">→</span></button>
       </div>
-      <p class="modal-note">We use this to prep for the call and to keep you posted about Agent Hatchers. Opt out any time. <a href="privacy-policy.html#booking">Privacy Policy</a></p>
+      <p class="modal-note">We use this to book and prep for the call. <a href="privacy-policy.html#booking">Privacy Policy</a></p>
     </form>
 
     <!-- Step 2: Calendly iframe (revealed after submit) -->
@@ -2546,6 +2549,7 @@ const CALENDLY_URL = 'https://calendly.com/noah-agenthatchers/30min';
 const LEAD_WEBHOOK = 'https://n8n.automationbuilders.ai/webhook/5e644b5e-d54e-4a7e-83ea-ea1666b199f6';
 // Mailing list: booking leads also become Resend contacts (segment "Booked a call").
 const LIST_ENDPOINT = 'https://agent-hatchers-portrait-proxy.vercel.app/api/lead';
+const OPTIN_TEXT = 'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.';  // must match the booking form's checkbox label
 
 /* ── HELPERS ── */
 function $(id){return document.getElementById(id);}
@@ -3343,11 +3347,14 @@ bookingForm.addEventListener('submit', async e => {
     name:    $('bName').value.trim(),
     email:   $('bEmail').value.trim(),
     urgency: $('bUrgency').value,
-    source:  bookingSource
+    source:  bookingSource,
+    marketingOptIn: $('bOptIn').checked
   };
+  // Marketing consent (Spam Act): only a tick joins the "Booked a call" list; the wording and time go with it.
+  const marketing = { given: data.marketingOptIn, at: data.marketingOptIn ? new Date().toISOString() : '', text: OPTIN_TEXT };
   postLead('booking', data); // fire-and-forget — never block the calendar on the webhook
   // …and onto the mailing list (Resend contacts, "Booked a call") — see portrait-proxy/api/lead.js
-  fetch(LIST_ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({ name: data.name, email: data.email, urgency: data.urgency, source: data.source }), keepalive: true }).catch(()=>{});
+  fetch(LIST_ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({ name: data.name, email: data.email, urgency: data.urgency, source: data.source, marketing }), keepalive: true }).catch(()=>{});
   if (window.ahTrack) ahTrack('Lead', { source: bookingSource }); // Meta: name/email step done — the name and email are never sent
 
   // Build Calendly URL with prefill + theme params so the iframe matches the site.
