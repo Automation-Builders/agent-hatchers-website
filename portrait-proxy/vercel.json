@@ -19,5 +19,8 @@
     "api/playground-handoff.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "crons": [
+    { "path": "/api/prototype-session?digest=1", "schedule": "0 22 * * *" }
+  ]
 }

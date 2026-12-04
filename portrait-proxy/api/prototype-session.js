@@ -24,9 +24,13 @@
 // Needs a Blob store connected to the project (BLOB_READ_WRITE_TOKEN) and SESSIONS_KEY set.
 // Prospect email: set RESEND_API_KEY (and verify agenthatchers.com in Resend) so a prospect who
 // leaves their email on the hatch screen is sent their share link — see lib/agent-email.js.
-// Slack notifications: set SLACK_BOT_TOKEN (recommended — posts to #prototype-sessions)
-// or SLACK_WEBHOOK_URL (legacy incoming webhook) to get pings on new sessions, hatches and connections.
-// SLACK_CHANNEL defaults to C0CCA9T995K when using the bot token.
+// Slack notifications: set SLACK_BOT_TOKEN (recommended) or SLACK_WEBHOOK_URL (legacy incoming webhook).
+// Lead alerts go to #leads (SLACK_LEADS_CHANNEL, default C0B7G0GT0G3) and only for: a visitor leaving
+// their email, or a named prospect opening their shared link. Anonymous hatches (no email) are not
+// alerted one by one: they're kept in prototype-anon/ and summed up once a day by the Vercel cron
+// (GET ?digest=1, see vercel.json). Test traffic (lib/lead-alerts.js ALERT_SKIP_LIST, plus the
+// ALERT_SKIP_LIST env var) never alerts and never counts. Team actions (delete/restore) still post
+// to SLACK_CHANNEL (default C0CCA9T995K).
 import { put, list, get, del } from '@vercel/blob';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { sendAgentEmail, emailKey } from '../lib/agent-email.js';
@@ -34,6 +38,7 @@ import { checkProof } from '../lib/email-verify.js';
 import { unsubUrl, unsubPath } from '../lib/unsubscribe.js';
 import { upsertContact, contactUnsubscribed } from '../lib/resend-contacts.js';
 import { applyCors, allow, guard, mintStaffPass } from '../lib/guard.js';
+import { LEADS_CHANNEL, testTrafficReason, anonSummaryText } from '../lib/lead-alerts.js';
 
 const MAX_BYTES = 4_000_000;   // Vercel's request body ceiling is 4.5 MB; the client sends thumbnails
 
@@ -42,6 +47,7 @@ const AGENT_NAMES = { logistics: 'Logistics', sales: 'Sales', documents: 'Docume
 const SESSIONS_PAGE = process.env.SESSIONS_PAGE || 'https://agenthatchers.com/prototype/sessions.html';
 const SITE = process.env.SITE_ORIGIN || 'https://agenthatchers.com';
 const SLACK_CHANNEL = process.env.SLACK_CHANNEL || 'C0CCA9T995K';
+const SLACK_LEADS_CHANNEL = process.env.SLACK_LEADS_CHANNEL || LEADS_CHANNEL;
 async function slackPing(kind, index) {
   const botToken = process.env.SLACK_BOT_TOKEN;
   const webhookUrl = process.env.SLACK_WEBHOOK_URL;
@@ -80,7 +86,7 @@ async function slackPing(kind, index) {
       await fetch('https://slack.com/api/chat.postMessage', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${botToken}` },
-        body: JSON.stringify({ ...message, channel: SLACK_CHANNEL })
+        body: JSON.stringify({ ...message, channel: SLACK_LEADS_CHANNEL })
       });
     } catch { /* a missed ping is not worth failing the save */ }
   } else {
@@ -92,7 +98,7 @@ const SHARE_RE = /^[A-Za-z0-9_-]{16,64}$/;
 const newToken = () => randomBytes(18).toString('base64url');   // 24 url-safe chars, 144 bits
 const VIEW_PING_GAP = 60 * 60 * 1000;                            // one Slack ping per shared link per hour
 const putJson = (pathname, obj) => put(pathname, JSON.stringify(obj), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' });
-async function slackNote(text) {
+async function slackNote(text, channel = SLACK_CHANNEL) {
   const botToken = process.env.SLACK_BOT_TOKEN;
   const webhookUrl = process.env.SLACK_WEBHOOK_URL;
   if (!botToken && !webhookUrl) return;
@@ -101,7 +107,7 @@ async function slackNote(text) {
       await fetch('https://slack.com/api/chat.postMessage', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${botToken}` },
-        body: JSON.stringify({ channel: SLACK_CHANNEL, text })
+        body: JSON.stringify({ channel, text })
       });
     } catch { /* not worth failing the call */ }
   } else {
@@ -210,11 +216,30 @@ export default async function handler(req, res) {
         }
         req.query.by = 'visitor';
         await logAction('view', sid, req, index || { company: clean(full.company, 80), name: clean(full.name, 40), step: Number(full.step) || 0 });
-        if (ping) await slackNote(`:eyes: Someone opened the shared prototype for *${(index && index.company) || clean(full.company, 80) || 'an unnamed company'}*${index && index.name ? ` (${index.name})` : ''}${ip ? ` · from ${ip}` : ''}`);
+        // Only a prospect we know by name is worth a ping; never our own test sessions or IPs.
+        const named = !!(index && (index.you || index.email));
+        const test = testTrafficReason({ email: index && index.email, company: (index && index.company) || clean(full.company, 80), ip });
+        if (ping && named && !test) await slackNote(`:eyes: ${index.you || index.email} opened the shared prototype for *${index.company || clean(full.company, 80) || 'an unnamed company'}*${index.name ? ` (${index.name})` : ''}${ip ? ` · from ${ip}` : ''}`, SLACK_LEADS_CHANNEL);
         // The link gets forwarded: the prospect's name, email and browser stay with the team.
         const { you, email, ua, ...shown } = full;
         res.setHeader('Cache-Control', 'no-store'); res.status(200).json(shown);
       } catch (e) { res.status(502).json({ error: 'Could not read this preview: ' + (e && e.message) }); }
+      return;
+    }
+    if (req.query && req.query.digest) {
+      // Daily summary of anonymous hatches (Vercel cron sends Authorization: Bearer <CRON_SECRET>).
+      const auth = String(req.headers.authorization || '');
+      const okCron = process.env.CRON_SECRET && auth === `Bearer ${process.env.CRON_SECRET}`;
+      const okKey = !keyRefusal(req);   // or the sessions key, in the x-sessions-key header
+      if (!okCron && !okKey) { res.status(401).json({ error: 'Not allowed' }); return; }
+      try {
+        const blobs = await listAll('prototype-anon/');
+        const records = (await Promise.all(blobs.map(async b => { try { return await readJson(b.pathname); } catch { return null; } }))).filter(Boolean);
+        const text = anonSummaryText(records);
+        if (text) await slackNote(`${text}\n<${SESSIONS_PAGE}|Open the sessions page>`, SLACK_LEADS_CHANNEL);
+        if (blobs.length) await del(blobs.map(b => b.pathname));
+        res.setHeader('Cache-Control', 'no-store'); res.status(200).json({ ok: true, count: records.length, posted: !!text });
+      } catch (e) { res.status(502).json({ error: 'Could not build the digest: ' + (e && e.message) }); }
       return;
     }
     { const refused = keyRefusal(req); if (refused) { res.status(refused[0]).json({ error: refused[1] }); return; } }
@@ -397,9 +422,17 @@ export default async function handler(req, res) {
     const pingOk = pings.length ? (await allow(req, 'ping')).ok : true;
     if (!pingOk) for (const k of pings) if (k !== 'contact') index.pinged[k] = false;
     if (pings.includes('contact') && (await mailAgentLink(index, req)) === false) index.pinged.contact = false;
+    // #leads hears only about visitors who left an email; anonymous hatches wait for the daily digest.
+    const test = testTrafficReason({ email: index.email, company: index.company, ip: actor(req).ip });
+    if (test) index.testTraffic = test;
     await put(`sessions-index/${sid}.json`, JSON.stringify(index), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' });
     // New session ids are free to make, so the pings one IP can trigger are capped too.
-    if (pingOk) for (const kind of pings) if (kind !== 'contact' || index.pinged.contact) await slackPing(kind, index);
+    const contacted = pings.includes('contact') && index.pinged.contact;
+    if (pingOk && !test && contacted) await slackPing('contact', index);
+    if (contacted) { try { await del(`prototype-anon/${sid}.json`); } catch { /* nothing was queued */ } }
+    if (pingOk && !index.email && !test && pings.includes('hatched')) {
+      try { await putJson(`prototype-anon/${sid}.json`, { sid, at: Date.now(), industry: index.industry, company: index.company }); } catch { /* one hatch missing from the digest */ }
+    }
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ ok: true, sid, bytes: raw.length });
   } catch (e) {
