@@ -41,7 +41,7 @@ test('endpoint: GET changes nothing, POST adds to the list, sends then skip', as
   const call = (h, req) => new Promise(ok => { const res = { setHeader() {}, status(c) { this.c = c; return this; }, json(b) { ok({ c: this.c, b }); }, send(b) { ok({ c: this.c, b }); }, end() { ok({ c: this.c }); } }; h({ headers: {}, query: {}, socket: {}, ...req }, res); });
   const save = b => call(session, { method: 'POST', body: JSON.stringify({ step: 3, page: '/prototype/', company: 'Pipe Pros', name: 'Pip', you: 'Jane', ...b }) });
 
-  await save({ sid: 'aaaaaaaa-0001', email: 'jane@pipepros.com.au' });
+  await save({ sid: 'aaaaaaaa-0001', email: 'jane@pipepros.com.au', marketing: { given: true, at: new Date().toISOString(), text: 'Send me occasional tips and updates from Agent Hatchers. Unsubscribe anytime.' } });
   assert.equal(sent.length, 1);
   const link = new URL(sent[0].headers['List-Unsubscribe'].slice(1, -1));
   const query = Object.fromEntries(link.searchParams);

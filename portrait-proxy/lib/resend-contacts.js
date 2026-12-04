@@ -38,7 +38,8 @@ export async function contactUnsubscribed(email, { fetchImpl = fetch, env = proc
 }
 
 // Add or update the contact. Never throws; { ok, reason }.
-export async function upsertContact({ email, you, company, segment = SEGMENTS.prototype }, { fetchImpl = fetch, env = process.env } = {}) {
+// No segment unless the caller names one: a segment is a marketing list, and joining one needs consent.
+export async function upsertContact({ email, you, company, segment = '' }, { fetchImpl = fetch, env = process.env } = {}) {
   if (!env.RESEND_API_KEY) return { ok: false, reason: 'no RESEND_API_KEY' };
   const names = split(you);
   try {
