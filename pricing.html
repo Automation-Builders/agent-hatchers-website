@@ -976,6 +976,11 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
   .premium-art img{max-width:200px;}
   .premium-list{grid-template-columns:1fr;}
 }
+.pfaq{margin-top:clamp(40px,4.6vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,36px) clamp(24px,4vw,64px);border-top:1px solid var(--line);padding-top:clamp(28px,3vw,44px);}
+.pfaq h3{font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.01em;}
+.pfaq p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--ink-70);max-width:52ch;}
+.pfaq a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:700px){.pfaq{grid-template-columns:1fr;}}
 /* setup fees — you do it vs we do it */
 .setup{border:1.5px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;}
 .setup-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:center;}
@@ -1336,20 +1341,20 @@ select.modal-select:focus{border-color:var(--accent);}
   <div class="wrap">
     <div class="sec-head reveal">
       <h1 class="sec-title"><em>Pricing.</em></h1>
-      <p class="sec-intro">Cloud from A$300 a month, hosted by us in Sydney. Or go Premium: self-hosted on your own machines, priced on request.</p>
+      <p class="sec-intro">An agent is an AI helper that does one job for your business, like chasing unpaid invoices or answering customer emails. We can run them for you from A$300 a month, or set them up on your own computers.</p>
     </div>
 
-    <h2 class="plan-head reveal">Cloud <em>— we host it for you</em></h2>
+    <h2 class="plan-head reveal">Cloud <em>— we run it for you</em></h2>
     <div class="tiers">
       <div class="tier reveal">
         <h3>3 agents</h3>
-        <p class="tier-for">A first hatch for one or two jobs.</p>
+        <p class="tier-for">Good for trying it out on a few jobs.</p>
         <div class="tier-amount">A$300 <span>per month</span></div>
         <ul>
           <li><span><strong>Room for 3 agents</strong>, you pick the jobs</span></li>
-          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
-          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
-          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
+          <li><span><strong>Your own private server</strong>, in Sydney, just for your business</span></li>
+          <li><span><strong>Hosting costs included</strong>, nothing extra to pay</span></li>
+          <li><span><strong>We keep it running</strong>: updates and fixes are on us</span></li>
         </ul>
         <div class="tier-btns">
           <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-3">Get started <span class="arrow">→</span></a>
@@ -1359,13 +1364,13 @@ select.modal-select:focus{border-color:var(--accent);}
       <div class="tier tier-hot reveal">
         <span class="tier-flag">Most popular</span>
         <h3>5 agents</h3>
-        <p class="tier-for">A small team covering the busy jobs.</p>
+        <p class="tier-for">Covers the busiest parts of your business.</p>
         <div class="tier-amount">A$500 <span>per month</span></div>
         <ul>
           <li><span><strong>Room for 5 agents</strong>, you pick the jobs</span></li>
-          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
-          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
-          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
+          <li><span><strong>Your own private server</strong>, in Sydney, just for your business</span></li>
+          <li><span><strong>Hosting costs included</strong>, nothing extra to pay</span></li>
+          <li><span><strong>We keep it running</strong>: updates and fixes are on us</span></li>
         </ul>
         <div class="tier-btns">
           <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-5">Get started <span class="arrow">→</span></a>
@@ -1374,13 +1379,13 @@ select.modal-select:focus{border-color:var(--accent);}
       </div>
       <div class="tier reveal">
         <h3>10 agents</h3>
-        <p class="tier-for">A full nest across the business.</p>
+        <p class="tier-for">A helper for every team.</p>
         <div class="tier-amount">A$1,000 <span>per month</span></div>
         <ul>
           <li><span><strong>Room for 10 agents</strong>, you pick the jobs</span></li>
-          <li><span><strong>Hosted in Sydney:</strong> your own Linode server and private storage</span></li>
-          <li><span><strong>Included:</strong> Linode box fee and GCP bucket costs</span></li>
-          <li><span><strong>Looked after for you:</strong> we build, update and repair your server</span></li>
+          <li><span><strong>Your own private server</strong>, in Sydney, just for your business</span></li>
+          <li><span><strong>Hosting costs included</strong>, nothing extra to pay</span></li>
+          <li><span><strong>We keep it running</strong>: updates and fixes are on us</span></li>
         </ul>
         <div class="tier-btns">
           <a href="https://agenthatchers.ai/register?v=4" class="btn btn-primary" data-source="pricing-cloud-10">Get started <span class="arrow">→</span></a>
@@ -1389,17 +1394,17 @@ select.modal-select:focus{border-color:var(--accent);}
       </div>
     </div>
 
-    <h2 class="plan-head reveal">Self-hosted <em>— the premium option</em></h2>
+    <h2 class="plan-head reveal">Self-hosted <em>— the premium option, on your own computers</em></h2>
     <div class="premium reveal">
       <div class="premium-copy">
         <p class="premium-word">Premium<span>.</span></p>
-        <h3>Your agents, on your own machines.</h3>
-        <p class="premium-blurb">Everything runs at your premises, and you own it. We set it all up, look after it and train your team.</p>
+        <h3>Your agents, on your own computers.</h3>
+        <p class="premium-blurb">Everything runs on computers in your office, and you own them. We set it all up, keep it running and show your team how to use it.</p>
         <ul class="premium-list">
-          <li><strong>On-premise machines</strong> set up for you</li>
-          <li><strong>Hermes and the dashboard</strong>, licensed to you</li>
-          <li><strong>Maintenance</strong> whenever you let us in</li>
-          <li><strong>Training</strong> for your team</li>
+          <li><strong>The computers</strong>, set up in your office</li>
+          <li><strong>The software</strong>, yours to use</li>
+          <li><strong>Upkeep and fixes</strong>, whenever you let us in</li>
+          <li><strong>Training</strong>, so your team knows how to use it</li>
         </ul>
         <div class="premium-cta">
           <div class="premium-price">Custom quote<span>priced for your business</span></div>
@@ -1411,27 +1416,32 @@ select.modal-select:focus{border-color:var(--accent);}
       </div>
     </div>
 
-    <h2 class="plan-head reveal">Setup <em>— free if you do it, or we’ll do it for you</em></h2>
+    <h2 class="plan-head reveal">Getting set up <em>— free if you do it yourself</em></h2>
     <div class="setup reveal" role="table" aria-label="Setup fees">
       <div class="setup-row setup-top" role="row">
         <span role="columnheader"></span>
-        <span role="columnheader">You do it</span>
+        <span role="columnheader">Do it yourself</span>
         <span role="columnheader" class="setup-us">We do it for you</span>
       </div>
       <div class="setup-row" role="row">
-        <span role="rowheader"><strong>Set up an agent</strong><em>build it in your dashboard</em></span>
+        <span role="rowheader"><strong>Set up an agent</strong><em>give it its job in your dashboard</em></span>
         <span role="cell" class="setup-free">Free</span>
         <span role="cell" class="setup-us">A$2,000 <small>per agent</small></span>
       </div>
       <div class="setup-row" role="row">
-        <span role="rowheader"><strong>Connect a tool</strong><em>an MCP connector, e.g. your CRM</em></span>
+        <span role="rowheader"><strong>Connect an app you use</strong><em>like your email, CRM or accounts</em></span>
         <span role="cell" class="setup-free">Free</span>
-        <span role="cell" class="setup-us">A$1,000 <small>per connector</small></span>
+        <span role="cell" class="setup-us">A$1,000 <small>per app</small></span>
       </div>
     </div>
-    <p class="setup-note reveal">One-off fees, paid once, not monthly. Same on every plan.</p>
+    <p class="setup-note reveal">You only pay these once, not every month. Same price on every plan.</p>
 
-    <p class="price-foot reveal">Cloud plans include the Linode box fee and GCP bucket costs, and every new cloud subscription comes with a 30-day money-back guarantee. AI usage is billed separately at cost through OpenRouter (on self-hosted, straight to you by OpenRouter). A one-time payment option is available on request. We’re not registered for GST, so no GST is charged. See our <a href="terms-of-service.html">Terms</a> for how each plan works.</p>
+    <div class="pfaq reveal">
+      <div><h3>What else will I pay?</h3><p>The AI itself costs a bit to run each month, depending on how much your agents do. We pass that on at cost, with no markup. On self-hosted, you pay the AI provider directly.</p></div>
+      <div><h3>Is there GST?</h3><p>No. We’re not registered for GST, so the prices you see are what you pay. All prices are in Australian dollars.</p></div>
+      <div><h3>What if it’s not for me?</h3><p>Every new cloud plan comes with a full refund if you’re not happy within 30 days.</p></div>
+      <div><h3>Can I pay once instead of monthly?</h3><p>Yes, just ask and we’ll quote it. The fine print for every plan is in our <a href="terms-of-service.html">Terms</a>.</p></div>
+    </div>
   </div>
 </section>
 </main>
