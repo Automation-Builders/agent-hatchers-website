@@ -470,7 +470,8 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 }
 /* speech bubble once Hatchy has settled — clean, soft */
 .egg-bubble{
-  position:absolute;right:max(-24px,-3vw);top:4%;
+  position:absolute;right:2%;top:12%;        /* tail tucks in at the top-right of Hatchy's head */
+  font-family:var(--font-d);                  /* inside a <button>, so it doesn't inherit the site font */
   background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 3px;
   box-shadow:0 8px 20px rgba(22,21,15,.12);
   padding:11px 16px;font-weight:600;font-size:clamp(13px,1.2vw,17px);letter-spacing:-.01em;
@@ -485,12 +486,14 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
   .hatch-pop{opacity:1;transform:none;}
   .egg-bubble{animation:none;opacity:1;transform:none;}
 }
+@media(max-width:1200px) and (min-width:861px){.egg-bubble{right:-2%;top:11%;}}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;}
   .egg-scene{min-height:clamp(300px,72vw,420px);order:-1;}
   .egg-stage{width:clamp(250px,62vw,340px);}
-  .egg-bubble{right:4%;}
+  .egg-bubble{right:4%;top:4%;}
 }
+@media(max-width:560px){.egg-bubble{right:-6%;top:0;}}
 
 @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 
@@ -1040,10 +1043,21 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 .lib-cta .btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper);}
 .lib-note{margin-top:28px;font-size:15px;color:var(--ink-70);}
 .lib-note strong{color:var(--ink);font-weight:600;}
-@media(max-width:1150px){.lib{grid-template-columns:repeat(3,minmax(0,1fr));}}
-@media(max-width:900px){.lib{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* five cards don't split evenly into rows of 3 or 2: use a doubled grid (each card spans 2)
+   so the short last row sits centred instead of leaving an empty slot */
+@media(max-width:1150px){
+  .lib{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .lib>.lib-flip{grid-column:span 2;}
+  .lib>.lib-flip:nth-child(4){grid-column:2 / span 2;}
+}
+@media(max-width:900px){
+  .lib{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .lib>.lib-flip:nth-child(4){grid-column:span 2;}
+  .lib>.lib-flip:nth-child(5){grid-column:2 / span 2;}
+}
 @media(max-width:560px){
   .lib{grid-template-columns:1fr;}
+  .lib>.lib-flip,.lib>.lib-flip:nth-child(4),.lib>.lib-flip:nth-child(5){grid-column:auto;}
   .lib-banner{height:clamp(190px,50vw,260px);}
   .lib-illo{height:clamp(150px,40vw,205px);}
 }
