@@ -1173,53 +1173,88 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 .compare-foot strong{color:var(--ink);font-weight:600;}
 
 /* ── PRICING STRIP (homepage) ── */
-.pstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:clamp(12px,1.4vw,20px);align-items:stretch;}
+.pstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:clamp(12px,1.4vw,20px);align-items:stretch;}
 .pcard{
-  position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);
-  background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:clamp(20px,2vw,28px);
-  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
+  position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,2vw,30px);
+  box-shadow:0 1px 2px rgba(22,21,15,.04),0 8px 24px rgba(22,21,15,.05);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s;
 }
-.pcard:hover{transform:translateY(-6px);box-shadow:8px 10px 0 rgba(22,21,15,.14);}
-.pcard-kind{font-family:var(--font-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);}
-.pcard-name{font-size:clamp(18px,1.6vw,24px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1;}
-.pcard-price{margin-top:auto;padding-top:14px;font-family:var(--font-s);font-style:italic;font-size:clamp(32px,2.8vw,46px);line-height:1;letter-spacing:-.02em;}
-.pcard-price small{font-family:var(--font-m);font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-50);margin-left:6px;}
-.pcard-hot{background:var(--ink);color:var(--paper);}
-.pcard-hot .pcard-kind,.pcard-hot .pcard-price small{color:rgba(244,241,234,.6);}
+.pcard:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 2px 4px rgba(22,21,15,.05),0 18px 40px rgba(22,21,15,.10);}
+.pcard-kind{font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-50);}
+.pcard-name{margin-top:10px;font-size:clamp(20px,1.7vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.1;}
+.pcard-tag{margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink-70);}
+.pcard-price{
+  margin-top:auto;padding-top:clamp(22px,2.4vw,34px);
+  font-family:var(--font-s);font-style:italic;font-size:clamp(36px,3vw,50px);line-height:1;letter-spacing:-.02em;
+}
+.pcard-price small{display:block;margin-top:8px;font-family:var(--font-m);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);}
+.pcard-go{
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);
+  font-size:14px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;
+}
+.pcard-go span{transition:transform .22s;}
+.pcard:hover .pcard-go span{transform:translateX(4px);}
+.pcard-hot{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.pcard-hot .pcard-kind,.pcard-hot .pcard-price small{color:rgba(244,241,234,.55);}
+.pcard-hot .pcard-tag{color:rgba(244,241,234,.72);}
+.pcard-hot .pcard-go{color:var(--paper);border-top-color:rgba(244,241,234,.16);}
 .pcard-flag{
-  position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;
-  font-family:var(--font-m);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  background:var(--accent);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:5px 14px;
+  position:absolute;top:-12px;left:clamp(22px,2vw,30px);white-space:nowrap;
+  font-family:var(--font-m);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--accent);color:#fff;border-radius:999px;padding:5px 12px;
 }
 .pcard-premium{
   border:none;color:var(--paper);overflow:hidden;
   background:
-    radial-gradient(circle at 88% 20%,rgba(193,220,232,.45) 0%,rgba(33,107,172,.5) 25%,rgba(33,107,172,0) 60%),
-    linear-gradient(145deg,#0d1b2b 0%,#123150 55%,#216BAC 120%);
-  box-shadow:0 20px 44px rgba(13,27,43,.3),inset 0 0 0 1px rgba(193,220,232,.28);
+    radial-gradient(circle at 90% 12%,rgba(193,220,232,.38) 0%,rgba(33,107,172,.45) 24%,rgba(33,107,172,0) 58%),
+    linear-gradient(150deg,#0d1b2b 0%,#123150 58%,#216BAC 125%);
+  box-shadow:0 18px 40px rgba(13,27,43,.28),inset 0 0 0 1px rgba(193,220,232,.24);
 }
-.pcard-premium:hover{box-shadow:0 26px 54px rgba(13,27,43,.38),inset 0 0 0 1px rgba(193,220,232,.4);}
+.pcard-premium:hover{box-shadow:0 24px 52px rgba(13,27,43,.36),inset 0 0 0 1px rgba(193,220,232,.4);}
+.pcard-premium .pcard-kind{color:var(--accent-2);}
 .pcard-word{
-  font-family:var(--font-s);font-style:italic;font-size:clamp(44px,4.4vw,72px);line-height:.95;letter-spacing:-.02em;
+  margin-top:6px;font-family:var(--font-s);font-style:italic;font-size:clamp(46px,4.2vw,70px);line-height:.95;letter-spacing:-.02em;
   background:linear-gradient(90deg,#fff 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .pcard-word span{-webkit-text-fill-color:var(--accent-2);}
-.pcard-premium .pcard-name{text-transform:none;font-size:clamp(16px,1.3vw,19px);font-weight:600;color:rgba(244,241,234,.85);}
-.psetup{
-  margin-top:clamp(18px,2vw,28px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;
-  border:1.5px dashed var(--ink);border-radius:20px;background:var(--paper-2);padding:clamp(16px,1.8vw,24px) clamp(18px,2.2vw,32px);
+.pcard-premium .pcard-tag{color:rgba(244,241,234,.78);max-width:34ch;}
+.pcard-premium .pcard-go{color:#fff;border-top-color:rgba(193,220,232,.22);}
+/* details panel: what's included + setup fees */
+.pdetail{
+  margin-top:clamp(16px,1.8vw,24px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
 }
-.psetup p{font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:var(--ink-70);max-width:62ch;}
-.psetup strong{color:var(--ink);}
-.psetup-free{font-family:var(--font-s);font-style:italic;font-size:1.35em;color:var(--accent);}
-@media(max-width:1000px){.pstrip{grid-template-columns:repeat(3,minmax(0,1fr));}.pcard-premium{grid-column:1/-1;}}
-@media(max-width:600px){
-  .pstrip{grid-template-columns:1fr;gap:18px;}
-  .pcard{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px;}
-  .pcard-kind{width:100%;}
-  .pcard-price{margin-left:auto;padding-top:0;font-size:30px;}
-  .pcard-premium{flex-direction:column;align-items:flex-start;}
-  .pcard-premium .pcard-price{margin-left:0;padding-top:8px;}
+.pdetail-col{padding:clamp(22px,2.4vw,34px);}
+.pdetail-col+.pdetail-col{border-left:1px solid var(--line-soft);background:var(--paper-2);}
+.pdetail-label{font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-50);margin-bottom:14px;}
+.pdetail-list{list-style:none;display:grid;grid-template-columns:1fr;gap:16px;}
+.pdetail-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.45;color:var(--ink);}
+.pdetail-list li::before{
+  content:'✓';position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;
+}
+.pdetail-fees{display:flex;flex-direction:column;}
+.pdetail-fees div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;}
+.pdetail-fees div+div{border-top:1px solid var(--line-soft);}
+.pdetail-fees dt{font-size:15px;color:var(--ink);}
+.pdetail-fees dt span{display:block;font-size:13px;color:var(--ink-50);margin-top:2px;}
+.pdetail-fees dd{font-family:var(--font-s);font-style:italic;font-size:clamp(22px,1.9vw,28px);line-height:1;white-space:nowrap;}
+.pdetail-fees dd small{font-family:var(--font-m);font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);margin-left:6px;}
+.pdetail-fees dd.is-free{color:var(--accent);}
+.pfoot{margin-top:clamp(18px,2vw,26px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;}
+.pfoot p{font-size:14px;color:var(--ink-70);max-width:60ch;}
+@media(max-width:1000px){
+  .pstrip{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .pcard-premium{grid-column:1/-1;}
+  .pdetail{grid-template-columns:1fr;}
+  .pdetail-col+.pdetail-col{border-left:none;border-top:1px solid var(--line-soft);}
+}
+@media(max-width:640px){
+  .pstrip{grid-template-columns:1fr;gap:16px;}
+  .pcard-price{padding-top:18px;}
+  .pdetail-list{grid-template-columns:1fr;}
+  .pfoot .btn{width:100%;justify-content:center;}
 }
 /* ── PRICING — three tiers in a row, rent below ── */
 .tiers{
@@ -2128,34 +2163,62 @@ select.modal-select:focus{border-color:var(--accent);}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="sec-title">Pricing, <em>kept simple.</em></h2>
-      <p class="sec-intro">Pay monthly for the agents you need. Set them up yourself for free, or let us do it.</p>
+      <p class="sec-intro">An agent is an AI helper that does one job for your business, like chasing unpaid invoices or answering customer emails. Pick how many you need.</p>
     </div>
     <div class="pstrip">
       <a class="pcard reveal" href="pricing.html" data-source="home-pricing-3">
-        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-kind">Cloud · we run it</span>
         <span class="pcard-name">3 agents</span>
-        <span class="pcard-price">A$300<small>/month</small></span>
+        <span class="pcard-tag">Good for trying it out on a few jobs</span>
+        <span class="pcard-price">A$300<small>per month</small></span>
+        <span class="pcard-go">View plan <span aria-hidden="true">→</span></span>
       </a>
       <a class="pcard pcard-hot reveal" href="pricing.html" data-source="home-pricing-5">
         <span class="pcard-flag">Most popular</span>
-        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-kind">Cloud · we run it</span>
         <span class="pcard-name">5 agents</span>
-        <span class="pcard-price">A$500<small>/month</small></span>
+        <span class="pcard-tag">Covers the busiest parts of your business</span>
+        <span class="pcard-price">A$500<small>per month</small></span>
+        <span class="pcard-go">View plan <span aria-hidden="true">→</span></span>
       </a>
       <a class="pcard reveal" href="pricing.html" data-source="home-pricing-10">
-        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-kind">Cloud · we run it</span>
         <span class="pcard-name">10 agents</span>
-        <span class="pcard-price">A$1,000<small>/month</small></span>
+        <span class="pcard-tag">A helper for every team</span>
+        <span class="pcard-price">A$1,000<small>per month</small></span>
+        <span class="pcard-go">View plan <span aria-hidden="true">→</span></span>
       </a>
-      <a class="pcard pcard-premium reveal" href="pricing.html#pricing" data-source="home-pricing-premium">
+      <a class="pcard pcard-premium reveal" href="pricing.html" data-source="home-pricing-premium">
+        <span class="pcard-kind">On your own computers</span>
         <span class="pcard-word">Premium<span>.</span></span>
-        <span class="pcard-name">Self-hosted on your own machines</span>
+        <span class="pcard-tag">Everything runs on computers you own, in your office. We set it up, look after it and train your team.</span>
         <span class="pcard-price">Custom quote</span>
+        <span class="pcard-go">Talk to us <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <div class="psetup reveal">
-      <p><strong>Setup:</strong> <span class="psetup-free">free</span> if you do it yourself. Or we do it for you: <strong>A$2,000</strong> per agent, <strong>A$1,000</strong> per tool connector, paid once.</p>
-      <a href="pricing.html" class="btn btn-primary" data-source="home-pricing-full">Full pricing <span class="arrow">→</span></a>
+
+    <div class="pdetail reveal">
+      <div class="pdetail-col">
+        <p class="pdetail-label">Every cloud plan includes</p>
+        <ul class="pdetail-list">
+          <li>Your own private server, in Sydney</li>
+          <li>Hosting costs, nothing extra</li>
+          <li>We keep it running and up to date</li>
+          <li>Not happy? Full refund within 30 days</li>
+        </ul>
+      </div>
+      <div class="pdetail-col">
+        <p class="pdetail-label">Getting set up (pay once, any plan)</p>
+        <dl class="pdetail-fees">
+          <div><dt>Set it up yourself</dt><dd class="is-free">Free</dd></div>
+          <div><dt>We set up an agent for you</dt><dd>A$2,000 <small>each</small></dd></div>
+          <div><dt>We connect an app you use<br><span>like your email, CRM or accounts</span></dt><dd>A$1,000 <small>each</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="pfoot reveal">
+      <p>All prices in Australian dollars, no GST. The AI itself costs a bit to run each month: we pass that on at cost, with no markup.</p>
+      <a href="pricing.html" class="btn btn-primary" data-source="home-pricing-full">See full pricing <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
