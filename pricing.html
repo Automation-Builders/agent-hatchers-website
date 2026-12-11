@@ -983,7 +983,8 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 @media(max-width:700px){.pfaq{grid-template-columns:1fr;}}
 /* setup fees — you do it vs we do it */
 .setup{border:1.5px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;}
-.setup-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:center;}
+.setup-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;}
+.setup-row>span{display:flex;flex-direction:column;justify-content:center;}   /* cells fill the row, so the shaded column runs edge to edge */
 .setup-row>span{padding:clamp(14px,1.8vw,24px) clamp(14px,2vw,28px);}
 .setup-row+.setup-row{border-top:1px solid var(--line-soft);}
 .setup-top>span{font-family:var(--font-m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-50);padding-block:14px;}
@@ -999,6 +1000,7 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
   .setup-row{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);}
   .setup-row>span{padding:14px 12px;}
   .setup-free,.setup-row .setup-us:not([role=columnheader]){font-size:24px;}
+  .setup-top>span{font-size:10px;letter-spacing:.05em;padding-inline:8px;}
 }
 .tier-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;}
 .tier-btns .btn{flex:1 1 auto;justify-content:center;}
