@@ -2042,6 +2042,7 @@ body.ah-brand .ob .ob-pill.is-back{background:transparent;border:1px solid var(-
 /* ===== Hatch screen in the question card (build 101) =====
    Same card, top bar and Hatchy bubble as the wizard; eggs, the email form and the buttons sit inside it. */
 .ob .hatch-zone .wz-card.hatch-card{max-width:640px}
+body .ob .wz .wz-card.hatch-card{padding-bottom:28px}   /* no footer strip on the hatch card, so give its last button room above the edge */
 .ob .hatch-card .wz-count{white-space:nowrap}
 .ob .hatch-card .wz-hint.ob-sub{margin:4px 0 0;max-width:none;font-size:14px;line-height:20px;color:var(--v4-muted);text-align:left}
 .ob .hatch-card .ob-body{margin:0;width:100%}
@@ -2137,6 +2138,7 @@ body .ob .wz .wz-names{flex-wrap:nowrap;flex-basis:auto}
 @media(max-width:480px){
   body .ob .wz{padding-top:12px}
   body .ob .wz .wz-card{padding:22px 18px 0;border-radius:20px}
+  body .ob .wz .wz-card.hatch-card{padding-bottom:18px}
   body .ob .wz .wz-ask{margin:26px 0 20px;gap:12px;align-items:flex-start}
   body .ob .wz .wz-av{flex-basis:44px;width:44px;height:44px}
   body .ob .wz .wz-q{font-size:19px}
