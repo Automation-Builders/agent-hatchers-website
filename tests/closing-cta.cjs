@@ -38,7 +38,7 @@ const assert = require('node:assert/strict');
       await page.locator('#bName').fill('CTA verification');
       await page.locator('#bEmail').fill('cta-test@example.com');
       await page.locator('#bookingForm').evaluate(form => form.requestSubmit());
-      await page.waitForFunction(() => document.querySelector('#calendlyFrame').src.includes('calendly.com/noah-automationbuilders/30min?'));
+      await page.waitForFunction(() => document.querySelector('#calendlyFrame').src.includes('calendly.com/noah-agenthatchers/30min?'));
       assert.ok(await page.locator('#bookingCalendly').isVisible());
       const calendar = new URL(await page.locator('#calendlyFrame').getAttribute('src'));
       assert.equal(calendar.searchParams.get('email'), 'cta-test@example.com');

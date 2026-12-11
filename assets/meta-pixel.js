@@ -1,8 +1,8 @@
 /* Meta Pixel — dataset "Agent Hatchers Website" (pixel ID 1806418700537742).
  *
  * One shared file so the pixel ID and the privacy guards live in one place. Load it
- * synchronously in <head> (no defer) so window.fbq exists before any page script fires an
- * event. Pages then report actions through window.ahTrack(name, params), never fbq directly.
+ * synchronously (no defer) before the page's own scripts, so window.fbq exists before any
+ * page script fires an event; it sits after the page content so it never delays first paint. Pages then report actions through window.ahTrack(name, params), never fbq directly.
  *
  * Guards, in order:
  *  1. Private URLs — the pixel sends the full page URL to Meta. /prototype/?share=<token>,
@@ -30,6 +30,26 @@
  * descriptions, chat text or form contents — ever.
  */
 (function (window, document) {
+  /* ahAfterIdle(fn): run fn once, at the visitor's first interaction or ~2.5s after load,
+   * whichever comes first — and only once the page is really being viewed (a page Chrome
+   * pre-renders on link hover stays silent until it is opened). Shared by the analytics files. */
+  if (!window.ahAfterIdle) window.ahAfterIdle = function (fn) {
+    var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    function go() {
+      if (done) return; done = true;
+      evs.forEach(function (e) { removeEventListener(e, go, true); });
+      fn();
+    }
+    function arm() {
+      evs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true, once: true }); });
+      function later() { setTimeout(function () { (window.requestIdleCallback || setTimeout)(go); }, 2500); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+    }
+    if (document.prerendering) document.addEventListener('prerenderingchange', arm, { once: true }); else arm();
+  };
+})(window, document);
+
+(function (window, document) {
   var PIXEL_ID = '1806418700537742';
   var PRIVATE_URL = /[?&](share|session|sid|key|unlimited)=/i;
   var STANDARD = ['PageView', 'Lead', 'Schedule', 'Contact', 'ViewContent', 'CompleteRegistration'];
@@ -53,7 +73,10 @@
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
   n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  // Speed: Meta's ~100 KB library waits until the visitor interacts or the page has been idle
+  // for a moment (and never runs for a page Chrome is only pre-rendering). Every call made
+  // before then sits in fbq.queue and is sent the moment the library arrives.
+  window.ahAfterIdle(function(){s.parentNode.insertBefore(t,s)})}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('set', 'autoConfig', false, PIXEL_ID);
   fbq('init', PIXEL_ID);
