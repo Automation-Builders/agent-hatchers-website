@@ -1507,6 +1507,12 @@ h1{font-weight:800}h2{font-weight:700}
   .dx-seg .is-kanban{display:none}
   .dx-foot-txt{display:none}
   .dx-foot .dx-pill span{white-space:nowrap}
+  /* phones: Back and Start over go icon-only (names kept for screen readers) so "Connect your agent"
+     fits beside Get started; the row fades at the edge to show there's more to swipe */
+  .dx-foot [data-action="back"],.dx-foot [data-action="reset"]{padding:0 10px}
+  .dx-foot [data-action="back"] span,.dx-foot [data-action="reset"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(max-width:360px){.dx-foot .dx-long{display:none}}   /* smallest phones: just "Connect" */
+  .dx-foot-btns{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
 }
 /* Dialogs over the dashboard wear the same dark surfaces (body.dx-on while it is shown) */
 .dx-on .modal-backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -2136,7 +2142,7 @@ body .ob .wz .wz-names{flex-wrap:nowrap;flex-basis:auto}
   body .ob .wz .wz-q{font-size:19px}
   body .ob .wz .wz-bubble{padding:12px 14px;min-height:76px}   /* room for a two-line question, so nothing below moves */
   body .ob .wz .wz-body{min-height:514px}
-  body .ob .wz .wz-trust{gap:4px 12px;font-size:12px;flex-wrap:nowrap;white-space:nowrap}
+  body .ob .wz .wz-trust{gap:4px 12px;font-size:12px;flex-wrap:wrap;white-space:nowrap}   /* each item stays whole; the line wraps on the narrowest phones instead of being cut off */
   body .ob .wz .wz-team{margin:0 -18px;padding:12px 18px}
   body .ob .wz .wz-names{display:none}
 }
