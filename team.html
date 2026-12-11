@@ -1013,6 +1013,12 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
   transition:color .15s,border-color .15s;
 }
 .founder-link:hover{color:var(--accent);border-color:var(--accent);}
+/* phones: photo above the text, so the bio gets the card's full width */
+@media(max-width:560px){
+  .founder{flex-direction:column;gap:14px;}
+  .founder-photo{width:76px;height:76px;}
+  .founder-link{padding:10px 0 4px;margin-top:2px;}
+}
 
 /* ── FAQ ── */
 .faq-list{border-top:1px solid var(--line);}
