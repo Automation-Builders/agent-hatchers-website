@@ -1172,6 +1172,55 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 .compare-foot{margin-top:22px;font-size:15px;color:var(--ink-70);max-width:64ch;}
 .compare-foot strong{color:var(--ink);font-weight:600;}
 
+/* ── PRICING STRIP (homepage) ── */
+.pstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:clamp(12px,1.4vw,20px);align-items:stretch;}
+.pcard{
+  position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);
+  background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:clamp(20px,2vw,28px);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
+}
+.pcard:hover{transform:translateY(-6px);box-shadow:8px 10px 0 rgba(22,21,15,.14);}
+.pcard-kind{font-family:var(--font-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);}
+.pcard-name{font-size:clamp(18px,1.6vw,24px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1;}
+.pcard-price{margin-top:auto;padding-top:14px;font-family:var(--font-s);font-style:italic;font-size:clamp(32px,2.8vw,46px);line-height:1;letter-spacing:-.02em;}
+.pcard-price small{font-family:var(--font-m);font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-50);margin-left:6px;}
+.pcard-hot{background:var(--ink);color:var(--paper);}
+.pcard-hot .pcard-kind,.pcard-hot .pcard-price small{color:rgba(244,241,234,.6);}
+.pcard-flag{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--font-m);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--accent);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:5px 14px;
+}
+.pcard-premium{
+  border:none;color:var(--paper);overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 20%,rgba(193,220,232,.45) 0%,rgba(33,107,172,.5) 25%,rgba(33,107,172,0) 60%),
+    linear-gradient(145deg,#0d1b2b 0%,#123150 55%,#216BAC 120%);
+  box-shadow:0 20px 44px rgba(13,27,43,.3),inset 0 0 0 1px rgba(193,220,232,.28);
+}
+.pcard-premium:hover{box-shadow:0 26px 54px rgba(13,27,43,.38),inset 0 0 0 1px rgba(193,220,232,.4);}
+.pcard-word{
+  font-family:var(--font-s);font-style:italic;font-size:clamp(44px,4.4vw,72px);line-height:.95;letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.pcard-word span{-webkit-text-fill-color:var(--accent-2);}
+.pcard-premium .pcard-name{text-transform:none;font-size:clamp(16px,1.3vw,19px);font-weight:600;color:rgba(244,241,234,.85);}
+.psetup{
+  margin-top:clamp(18px,2vw,28px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;
+  border:1.5px dashed var(--ink);border-radius:20px;background:var(--paper-2);padding:clamp(16px,1.8vw,24px) clamp(18px,2.2vw,32px);
+}
+.psetup p{font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:var(--ink-70);max-width:62ch;}
+.psetup strong{color:var(--ink);}
+.psetup-free{font-family:var(--font-s);font-style:italic;font-size:1.35em;color:var(--accent);}
+@media(max-width:1000px){.pstrip{grid-template-columns:repeat(3,minmax(0,1fr));}.pcard-premium{grid-column:1/-1;}}
+@media(max-width:600px){
+  .pstrip{grid-template-columns:1fr;gap:18px;}
+  .pcard{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px;}
+  .pcard-kind{width:100%;}
+  .pcard-price{margin-left:auto;padding-top:0;font-size:30px;}
+  .pcard-premium{flex-direction:column;align-items:flex-start;}
+  .pcard-premium .pcard-price{margin-left:0;padding-top:8px;}
+}
 /* ── PRICING — three tiers in a row, rent below ── */
 .tiers{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -2071,6 +2120,43 @@ select.modal-select:focus{border-color:var(--accent);}
     </div>
 
     <p class="safe-note reveal">Full detail in our <a href="privacy-policy.html" class="tlink">Privacy Policy</a> and <a href="terms-of-service.html" class="tlink">Terms</a>. Harder questions? <a href="#book" class="tlink" data-open-book data-source="security">Ask us directly.</a></p>
+  </div>
+</section>
+
+<!-- PRICING STRIP -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Pricing, <em>kept simple.</em></h2>
+      <p class="sec-intro">Pay monthly for the agents you need. Set them up yourself for free, or let us do it.</p>
+    </div>
+    <div class="pstrip">
+      <a class="pcard reveal" href="pricing.html" data-source="home-pricing-3">
+        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-name">3 agents</span>
+        <span class="pcard-price">A$300<small>/month</small></span>
+      </a>
+      <a class="pcard pcard-hot reveal" href="pricing.html" data-source="home-pricing-5">
+        <span class="pcard-flag">Most popular</span>
+        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-name">5 agents</span>
+        <span class="pcard-price">A$500<small>/month</small></span>
+      </a>
+      <a class="pcard reveal" href="pricing.html" data-source="home-pricing-10">
+        <span class="pcard-kind">Cloud</span>
+        <span class="pcard-name">10 agents</span>
+        <span class="pcard-price">A$1,000<small>/month</small></span>
+      </a>
+      <a class="pcard pcard-premium reveal" href="pricing.html#pricing" data-source="home-pricing-premium">
+        <span class="pcard-word">Premium<span>.</span></span>
+        <span class="pcard-name">Self-hosted on your own machines</span>
+        <span class="pcard-price">Custom quote</span>
+      </a>
+    </div>
+    <div class="psetup reveal">
+      <p><strong>Setup:</strong> <span class="psetup-free">free</span> if you do it yourself. Or we do it for you: <strong>A$2,000</strong> per agent, <strong>A$1,000</strong> per tool connector, paid once.</p>
+      <a href="pricing.html" class="btn btn-primary" data-source="home-pricing-full">Full pricing <span class="arrow">→</span></a>
+    </div>
   </div>
 </section>
 
