@@ -1155,14 +1155,12 @@ a,button,summary,label,[role="button"],input,select{touch-action:manipulation;-w
 
 /* ── FOOTER ── */
 footer{border-top:1px solid var(--ink);padding:0;position:relative;}
+/* Same size as the homepage footer wordmark, so every page signs off alike (Noah, 2026-12-12). */
 .footer-mark{
-  font-size:clamp(38px,8.6vw,138px);font-weight:600;letter-spacing:-.03em;
+  font-size:clamp(24px,3.6vw,56px);font-weight:600;letter-spacing:-.03em;
   text-transform:uppercase;line-height:.95;text-align:center;
-  padding:clamp(32px,5vw,72px) var(--gutter) clamp(24px,3vw,48px);
+  padding:clamp(24px,3vw,44px) var(--gutter) clamp(18px,2.2vw,32px);
   white-space:nowrap;
-}
-@media(max-width:640px){
-  .footer-mark{white-space:normal;font-size:clamp(38px,11.5vw,64px);}
 }
 .footer-inner{
   max-width:1440px;margin:0 auto;padding:20px var(--gutter) 28px;
