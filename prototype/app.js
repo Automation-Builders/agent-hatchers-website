@@ -1248,7 +1248,7 @@
     const pick=(scored.find(x=>x.s>0)||{}).a;
     return `Happy to help with that. Once I'm connected to ${co()}'s inbox and apps I'd pull up the details, sort it out and check the result with you before anything goes out${pick?` — and I'd bring in ${pick.name}, since that's right in their lane`:''}. Tell me a bit more about what you need and I'll walk you through how I'd handle it.`;
   }
-  // The ideas under an empty chat (Configuration → Chat ideas in the dashboard).
+  // The ideas under an empty chat (the dashboard's chat-ideas cards; Settings → Chat ideas is gone).
   const CHAT_IDEAS=['Summarise my inbox','Draft replies to customer emails','Chase unpaid invoices','Send me a morning briefing','Plan my day'];
   function chatsView(){
     const {your,other,all}=chatProfiles();
@@ -1377,9 +1377,10 @@
       </div></div>`;
   }
   // ---- Settings (/settings, ConfigurationPage.tsx → Communications): Config's sections live here now ----
-  // The rail is the dashboard's TABS as our team sees it (every section), in its order. Usage sits
-  // under Apps (Hermes-Dashboard #574, 2026-12-15); Models, Users and Chat ideas left Settings for
-  // the Admin site on 2026-11-24, so they are not here.
+  // The rail is the dashboard's TABS as our team sees it (every section), in its order, without the
+  // Admin/Owner tags. Usage sits under Apps (Hermes-Dashboard #574, 2026-12-15). Models and Users left
+  // Settings for the Admin site on 2026-11-24; Chat ideas left it the same day and was removed on
+  // 2026-11-27. None of the three is here.
   const CFG_GROUPS=[['Personal',[['Account','user'],['Notifications','bell']]],['Workspace',[['Apps','plug'],['Usage','chart'],['Communications','chats'],['Permissions','shield'],['Media','image'],['Branding','palette'],['Connection','link']]]];
   Object.assign(LU,{user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>'});
   function configView(){
