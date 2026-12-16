@@ -19,6 +19,14 @@ The custom domain is pinned by the [`CNAME`](CNAME) file. DNS lives at GoDaddy:
 Because the workflow publishes the repo root, anything committed here is
 publicly served. Keep internal material out.
 
+## Learn (`/learn/`)
+
+`learn/` is the public edition of Learn, the education pages in the product.
+It is generated: do not edit these files by hand. It is refreshed from the
+product's Learn pages, which also rewrites the Learn block of `sitemap.xml`;
+each refresh arrives as a pull request here. Each page has its own folder, so
+a page's address works on a plain reload.
+
 ## Related
 
 `automationbuilders.ai` is the sibling site, deployed the same way from
