@@ -19,6 +19,22 @@ The custom domain is pinned by the [`CNAME`](CNAME) file. DNS lives at GoDaddy:
 Because the workflow publishes the repo root, anything committed here is
 publicly served. Keep internal material out.
 
+## Learn (`/learn/`)
+
+`learn/` is the public edition of Learn, the education pages. It is written in
+the Dashboard repo and built there (`npm run learn:site`); do not edit the files
+here by hand. To refresh it, with the Dashboard's client dependencies installed:
+
+```bash
+python3 scripts/update-learn.py <path to a Dashboard checkout>
+```
+
+The script builds Learn, replaces `learn/`, refuses to finish if anything
+private came with it (staff pages, internal hosts, server routes, source maps,
+text of customer-only pages), and rewrites the Learn lines of `sitemap.xml`.
+Review `git diff`, then open a pull request. Each page has its own folder, so a
+page's address works on a plain reload.
+
 ## Related
 
 `automationbuilders.ai` is the sibling site, deployed the same way from
