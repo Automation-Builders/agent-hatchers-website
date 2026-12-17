@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Strategic Wealth Management · What changed (simulated) · Agent Hatchers</title>
+<meta name="description" content="Internal review concept for Strategic Wealth Management: a one-page meeting brief grouped by entity, showing new documents, unresolved questions and decisions needed. Status only, no advice. All clients, entities, documents and dates are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#01a1b2; --teal-deep:#017d8a; --teal-bg:#e4f6f8;
+    --navy:#112337; --navy-soft:#1c3550; --ink:#13212e; --muted:#5c6b78;
+    --line:#e2e9ee; --bg:#f4f7f9; --card:#ffffff;
+    --green:#1f7a4d; --green-bg:#e7f3ec; --amber:#8a5a12; --amber-bg:#fbf0dc;
+    --clay:#a2412f; --clay-bg:#fbe9e4; --blue:#2b5f9e; --blue-bg:#e8eef6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .shell{max-width:1180px;margin:0 auto;padding:22px 34px 30px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:18px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+  .lock{display:flex;align-items:center;gap:12px}
+  .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#0bb6c6,#017d8a);display:grid;place-items:center;flex:none}
+  .mark svg{width:20px;height:20px}
+  .word{font-family:Poppins,sans-serif;font-weight:600;font-size:19.5px;letter-spacing:-.1px;line-height:1.1}
+  .word em{font-style:normal;color:var(--teal-deep)}
+  .sub{font-size:11.5px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:3px}
+  .top .spacer{flex:1}
+  .simflag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.03em}
+  .simflag i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+  /* heading */
+  .head{display:flex;align-items:flex-end;gap:24px;margin:22px 0 14px;flex-wrap:wrap}
+  h1{font-family:Poppins,sans-serif;font-weight:600;font-size:30px;line-height:1.12;margin:0;letter-spacing:-.3px;color:var(--navy)}
+  .head p{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:660px;line-height:1.5}
+  .head .right{margin-left:auto;display:flex;gap:10px}
+  .btn{font:600 13px Inter,sans-serif;border-radius:10px;padding:10px 15px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:default}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 17px}
+  .stat b{display:block;font-family:Poppins,sans-serif;font-size:26px;font-weight:600;line-height:1.1;color:var(--navy)}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.4}
+  .stat.q b{color:var(--amber)} .stat.d b{color:var(--clay)}
+
+  /* entity blocks */
+  .entity{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+  .ehead{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfdfe,#f5f9fb);flex-wrap:wrap}
+  .ehead .nm{font-family:Poppins,sans-serif;font-weight:600;font-size:17.5px;color:var(--navy)}
+  .ehead .ty{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .ehead .spacer{flex:1}
+  .tag{display:inline-flex;align-items:center;gap:7px;font:600 12px Inter,sans-serif;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .tag.svc{background:var(--teal-bg);color:var(--teal-deep)}
+  .tag.count{background:#eef2f5;color:#42596e}
+
+  .cols{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:0}
+  .col{padding:16px 20px 18px;border-right:1px solid #eef3f6}
+  .col:last-child{border-right:0}
+  .col h4{font:700 11px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase;margin:0 0 11px;display:flex;align-items:center;gap:7px}
+  .col h4 i{width:8px;height:8px;border-radius:2px;flex:none}
+  .col.docs h4{color:var(--teal-deep)} .col.docs h4 i{background:var(--teal)}
+  .col.qs h4{color:var(--amber)}   .col.qs h4 i{background:#c98a2a}
+  .col.dec h4{color:var(--navy)}   .col.dec h4 i{background:var(--navy-soft)}
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{font-size:13.5px;line-height:1.45;padding:0 0 10px 15px;position:relative;color:#283742}
+  .col li:last-child{padding-bottom:0}
+  .col li:before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#cfdae1}
+  .col li small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .col.qs li:before{background:#e2b877}
+  .col.dec li:before{background:#5b7791}
+  .pill{display:inline-block;font:600 10.5px Inter,sans-serif;letter-spacing:.02em;border-radius:999px;padding:2px 7px;margin-left:2px;vertical-align:1px}
+  .pill.new{background:var(--green-bg);color:var(--green)}
+  .pill.open{background:var(--amber-bg);color:var(--amber)}
+
+  .note{margin:2px 0 20px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;padding:13px 18px;font-size:13.5px;color:#33424d;line-height:1.55}
+  .note b{color:var(--navy)}
+
+  .foot{margin:18px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+  .foot b{color:#3c4a55;font-weight:600}
+
+  @media(max-width:820px){
+    .shell{padding:16px 16px 24px}
+    .stats{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .col{border-right:0;border-bottom:1px solid #eef3f6}
+    .col:last-child{border-bottom:0}
+    h1{font-size:24px}
+    .head .right{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="top">
+    <div class="lock">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19h16"/><path d="M6.5 16V9.5"/><path d="M11 16V5"/><path d="M15.5 16v-4.5"/><path d="M20 16V7.5"/>
+        </svg>
+      </span>
+      <div>
+        <div class="word">Strategic <em>Wealth</em> Management</div>
+        <div class="sub">Business advisory · Tax · Wealth management</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="simflag"><i></i>Simulated data · internal review</span>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>What changed since the last meeting</h1>
+      <p>One page, grouped by entity. For each entity: the documents received since the last meeting, the questions that are still open, and the decisions needed from the client. Status only — this brief restates what the team already holds.</p>
+    </div>
+    <div class="right">
+      <span class="btn">Review meeting · Thu 18 Dec 2026</span>
+      <span class="btn primary">Print brief</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Entities in the group</span></div>
+    <div class="stat"><b>12</b><span>New documents since the last meeting</span></div>
+    <div class="stat q"><b>8</b><span>Unresolved questions</span></div>
+    <div class="stat d"><b>8</b><span>Decisions needed</span></div>
+  </div>
+
+  <div class="note">
+    <b>Not advice.</b> This brief lists what has changed and what is still open. It recommends no action, product or strategy — the engagement team prepares any advice separately and signs it off before it leaves the firm.
+  </div>
+
+  <!-- Entity 1 -->
+  <div class="entity">
+    <div class="ehead">
+      <div>
+        <div class="nm">Hartley Family Trust</div>
+        <div class="ty">Discretionary trust · income year 2026</div>
+      </div>
+      <div class="spacer"></div>
+      <span class="tag svc">Trust &amp; tax</span>
+      <span class="tag count">3 new · 2 open · 2 decisions</span>
+    </div>
+    <div class="cols">
+      <div class="col docs">
+        <h4><i></i>New documents</h4>
+        <ul>
+          <li>Trustee resolution minutes <span class="pill new">new</span><small>Received 5 Dec · signed 3 Dec</small></li>
+          <li>Bank statements for November, all three accounts<small>Received 9 Dec</small></li>
+          <li>Draft distribution schedule from the client's bookkeeper<small>Received 11 Dec · marked draft</small></li>
+        </ul>
+      </div>
+      <div class="col qs">
+        <h4><i></i>Unresolved questions</h4>
+        <ul>
+          <li>Is the 2026 distribution resolution final, or will it be varied before year end? <span class="pill open">open</span></li>
+          <li>Which beneficiary is intended to receive the rental-property income for the year?<small>Asked at the last meeting · not yet confirmed</small></li>
+        </ul>
+      </div>
+      <div class="col dec">
+        <h4><i></i>Decisions needed</h4>
+        <ul>
+          <li>Confirm the beneficiary distribution percentages for the year.<small>Needed before the accounts are finalised</small></li>
+          <li>Confirm whether to proceed with the trust-deed amendment raised in October.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entity 2 -->
+  <div class="entity">
+    <div class="ehead">
+      <div>
+        <div class="nm">Hartley Trading Pty Ltd</div>
+        <div class="ty">Operating company · trading and logistics</div>
+      </div>
+      <div class="spacer"></div>
+      <span class="tag svc">Company &amp; compliance</span>
+      <span class="tag count">3 new · 2 open · 2 decisions</span>
+    </div>
+    <div class="cols">
+      <div class="col docs">
+        <h4><i></i>New documents</h4>
+        <ul>
+          <li>Signed 2025 financial statements <span class="pill new">new</span><small>Received 2 Dec</small></li>
+          <li>New supplier contract — Brightline Freight<small>Received 8 Dec · countersigned by client</small></li>
+          <li>ASIC annual review invoice<small>Received 10 Dec</small></li>
+        </ul>
+      </div>
+      <div class="col qs">
+        <h4><i></i>Unresolved questions</h4>
+        <ul>
+          <li>Does the new freight contract replace the existing arrangement, or run alongside it? <span class="pill open">open</span></li>
+          <li>Has the company's registered address changed since the last meeting?<small>Not confirmed</small></li>
+        </ul>
+      </div>
+      <div class="col dec">
+        <h4><i></i>Decisions needed</h4>
+        <ul>
+          <li>Approve the 2025 company tax return for lodgment.<small>Draft complete · awaiting sign-off</small></li>
+          <li>Decide whether to move the freight supplier onto the new contract now or at renewal.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entity 3 -->
+  <div class="entity">
+    <div class="ehead">
+      <div>
+        <div class="nm">Hartley Super Fund</div>
+        <div class="ty">Two-member self-managed super fund</div>
+      </div>
+      <div class="spacer"></div>
+      <span class="tag svc">SMSF administration</span>
+      <span class="tag count">3 new · 2 open · 2 decisions</span>
+    </div>
+    <div class="cols">
+      <div class="col docs">
+        <h4><i></i>New documents</h4>
+        <ul>
+          <li>Member contribution statements, both members <span class="pill new">new</span><small>Received 4 Dec</small></li>
+          <li>Auditor's management letter<small>Received 7 Dec · one item flagged</small></li>
+          <li>Notice of intent to claim a deduction — Peter<small>Received 12 Dec</small></li>
+        </ul>
+      </div>
+      <div class="col qs">
+        <h4><i></i>Unresolved questions</h4>
+        <ul>
+          <li>The auditor has again raised the 2024 in-specie transfer — has the original valuation been located? <span class="pill open">open</span></li>
+          <li>Are further member contributions planned before 30 June?<small>Asked at the last meeting · no answer yet</small></li>
+        </ul>
+      </div>
+      <div class="col dec">
+        <h4><i></i>Decisions needed</h4>
+        <ul>
+          <li>Confirm how the auditor's query is to be resolved before the annual return is lodged.</li>
+          <li>Decide the fund's cash reserve target for the coming year.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entity 4 -->
+  <div class="entity">
+    <div class="ehead">
+      <div>
+        <div class="nm">Peter &amp; Anne Hartley</div>
+        <div class="ty">Individual returns · household</div>
+      </div>
+      <div class="spacer"></div>
+      <span class="tag svc">Individual tax</span>
+      <span class="tag count">3 new · 2 open · 2 decisions</span>
+    </div>
+    <div class="cols">
+      <div class="col docs">
+        <h4><i></i>New documents</h4>
+        <ul>
+          <li>PAYG summaries — both individuals <span class="pill new">new</span><small>Received 3 Dec</small></li>
+          <li>Private health insurance statement<small>Received 6 Dec</small></li>
+          <li>Notice of assessment for Peter — prior year<small>Received 6 Dec</small></li>
+        </ul>
+      </div>
+      <div class="col qs">
+        <h4><i></i>Unresolved questions</h4>
+        <ul>
+          <li>Is the prior-year notice of assessment the final position, or is an amendment being considered? <span class="pill open">open</span></li>
+          <li>Do the personal bank accounts hold any income not yet provided?<small>Not confirmed</small></li>
+        </ul>
+      </div>
+      <div class="col dec">
+        <h4><i></i>Decisions needed</h4>
+        <ul>
+          <li>Confirm the personal return details for lodgment.<small>Draft prepared · awaiting sign-off</small></li>
+          <li>Decide whether to bring the household insurances into this year's review.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Simulated data.</b> Every client, entity, document, owner and date on this brief is fictional. No advice is provided or generated here.</span>
+    <span>Internal review build for an accounting and wealth-advisory firm — no ATO, Xero, Class Super, registry or mailbox is connected, and nothing is sent from this page.</span>
+  </div>
+
+</div>
+</body>
+</html>
