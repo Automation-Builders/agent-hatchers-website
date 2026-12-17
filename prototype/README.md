@@ -7,6 +7,10 @@ Nicol & Nicol, Whittle & Associates, Gauld Tulloch Bove, Candour Capital and Act
 are configuration-only pages with an internal-review banner and `saveSessions: false`, so
 walking one never stores a session, emails anyone or raises a lead alert.
 
+Completed internal-review screens (worked examples, simulated data, no live systems):
+ActOn Wealth's advice desk — SOA Assembly, Fact-Find &amp; Document Chaser, FDS &amp; Fee Consent —
+at `/prototype/acton-wealth/advice-desk.html`.
+
 Build 101 (3 Dec): the hatch screen sits in the same card as the questions — back button, full progress bar with "Last step", Hatchy speech bubble with the title — with the eggs, email verification and buttons inside it.
 
 Build 100 (3 Dec): onboarding back on the build-98 look — the dashboard's own cool dark, Inter type, Hatchy speech-bubble questions — keeping 99's vertical systems/style lists and formal copy. The build-99 brand block in styles.css stays but is unused (body.ah-brand is no longer set).
