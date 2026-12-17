@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Nicol &amp; Nicol · Open requests (simulated) · Agent Hatchers</title>
+<meta name="description" content="Internal review concept for Nicol &amp; Nicol: one screen of open accounting, tax and advice requests showing what each one is waiting on and who owns the next step. All clients, files, dates and team members are simulated; no systems are connected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2536; --navy:#26324e; --navy-deep:#1b2437;
+    --paper:#ecece4; --paper-2:#f6f6f0; --card:#fffefb;
+    --line:#dcdcd1; --line-soft:#e8e8de;
+    --muted:#6d7280; --olive:#6f9717; --olive-soft:#eef3e0;
+    --amber:#8a5a12; --amber-bg:#fbf1de;
+    --clay:#9c3c2b; --clay-bg:#fbeae5;
+    --teal:#2f5f63; --teal-bg:#e6efef;
+    --blue:#33547a; --blue-bg:#e9eef5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:Almarai,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .shell{max-width:1560px;margin:0 auto;padding:24px 40px 30px}
+
+  /* ── masthead ───────────────────────────────────────────── */
+  .top{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:13px}
+  .mono{width:38px;height:38px;flex:0 0 38px}
+  .word{font-size:19px;font-weight:800;letter-spacing:.26em;line-height:1;color:var(--navy)}
+  .tagline{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .top .spacer{flex:1}
+  .simflag{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    color:#4d5462;border-radius:999px;padding:8px 15px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .simflag i{width:7px;height:7px;border-radius:50%;background:var(--olive)}
+
+  /* ── heading ────────────────────────────────────────────── */
+  .head{display:flex;align-items:flex-end;gap:26px;margin:26px 0 20px;flex-wrap:wrap}
+  h1{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:33px;line-height:1.22;
+     margin:0;letter-spacing:-.3px;max-width:720px;color:var(--navy-deep)}
+  .head p{margin:9px 0 0;color:#5c6270;font-size:14.5px;max-width:660px}
+  .head .right{margin-left:auto;display:flex;align-items:center;gap:10px;padding-bottom:4px}
+  .btn{font:700 12.5px Almarai,sans-serif;border-radius:999px;padding:11px 18px;border:1px solid var(--line);
+    background:var(--card);color:var(--navy);white-space:nowrap}
+  .btn.ghost{color:var(--muted);font-weight:400;border-color:transparent;background:transparent;padding-left:0}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ── stats ──────────────────────────────────────────────── */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .stat b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;color:var(--navy-deep)}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+  .stat.att b{color:var(--clay)} .stat.wait b{color:var(--amber)} .stat.rev b{color:var(--blue)}
+
+  /* ── one-record band ────────────────────────────────────── */
+  .band{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:0;background:var(--navy);color:#e9ecf2;
+    border-radius:16px;overflow:hidden;margin-bottom:18px}
+  .band .lead{padding:18px 22px;border-right:1px solid rgba(255,255,255,.13)}
+  .band .lead h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:17.5px;margin:0 0 7px;color:#fff;letter-spacing:-.1px}
+  .band .lead p{margin:0;font-size:12.5px;line-height:1.55;color:#c3cbdb}
+  .band .step{padding:18px 20px;border-right:1px solid rgba(255,255,255,.13);display:flex;gap:12px}
+  .band .step:last-child{border-right:0}
+  .band .n{font-family:"Libre Baskerville",Georgia,serif;font-size:13px;color:#9fb08a;flex:0 0 auto;padding-top:1px}
+  .band .step b{display:block;font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+  .band .step span{font-size:12px;line-height:1.5;color:#bcc5d6}
+
+  /* ── toolbar ────────────────────────────────────────────── */
+  .tabs{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{font:700 12.5px Almarai,sans-serif;color:#4a5160;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 15px;white-space:nowrap}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tabs .count{color:var(--muted);font-size:12.5px;margin-left:auto}
+
+  /* ── panel / table ──────────────────────────────────────── */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .approve{display:flex;align-items:center;gap:12px;padding:12px 20px;background:linear-gradient(90deg,#f4f4ec,#fbfbf6);
+    border-bottom:1px solid var(--line-soft);font-size:13.5px;flex-wrap:wrap}
+  .approve .dot{width:26px;height:26px;border-radius:8px;background:var(--olive);display:grid;place-items:center;
+    color:#fff;font-size:13px;font-weight:700;flex:0 0 auto}
+  .approve b{font-weight:800}
+  .approve .go{margin-left:auto;font:700 12px Almarai,sans-serif;color:var(--navy);border:1px solid var(--line);
+    background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap}
+  table{width:100%;border-collapse:collapse}
+  thead th{font:800 10.5px Almarai,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:11px 18px;border-bottom:1px solid var(--line-soft);background:#f7f7f1;white-space:nowrap}
+  tbody td{padding:14px 18px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  .client{font-weight:700;font-size:14.5px;color:var(--navy-deep)}
+  .entity{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .kind{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:7px;
+    padding:5px 9px;white-space:nowrap;letter-spacing:.03em}
+  .kind.acc{background:var(--blue-bg);color:var(--blue)}
+  .kind.tax{background:#f1ece1;color:#6b5637}
+  .kind.adv{background:var(--teal-bg);color:var(--teal)}
+  .waiting{font-size:13.5px;line-height:1.45;max-width:440px;color:#333a49}
+  .waiting small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  .next{font-size:13.5px;line-height:1.45;max-width:330px;color:#333a49}
+  .owner{display:flex;align-items:center;gap:10px;margin-top:9px}
+  .av{width:27px;height:27px;border-radius:50%;background:var(--paper);border:1px solid var(--line);
+    display:grid;place-items:center;font:800 10.5px Almarai,sans-serif;color:#5b6270;flex:0 0 auto}
+  .owner .who{line-height:1.25}
+  .owner .who b{display:block;font-size:12.5px;font-weight:700}
+  .owner .who span{font-size:11.5px;color:var(--muted)}
+  .flag{display:inline-flex;align-items:center;gap:7px;font:700 12px Almarai,sans-serif;border-radius:999px;
+    padding:6px 12px;white-space:nowrap;margin-top:9px}
+  .flag i{width:7px;height:7px;border-radius:50%}
+  .flag.att{background:var(--clay-bg);color:var(--clay)} .flag.att i{background:var(--clay)}
+  .flag.wait{background:var(--amber-bg);color:var(--amber)} .flag.wait i{background:#c98a2a}
+  .flag.rev{background:var(--blue-bg);color:var(--blue)} .flag.rev i{background:#4a6b93}
+  .flag.ok{background:var(--olive-soft);color:#4e6b10} .flag.ok i{background:var(--olive)}
+  .where{font-size:12.5px;color:#5c6270;line-height:1.45}
+  .where b{display:block;font-weight:700;color:#3c4352}
+  .where span{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+
+  /* ── footer ─────────────────────────────────────────────── */
+  .foot{margin:18px 0 0;color:var(--muted);font-size:12.5px;line-height:1.65;display:flex;gap:26px;flex-wrap:wrap;
+    max-width:1200px}
+  .foot b{color:#4a5060;font-weight:700}
+
+  /* ── responsive ─────────────────────────────────────────── */
+  @media (max-width:1180px){
+    .band{grid-template-columns:1fr 1fr}
+    .band .lead{border-right:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+    .band .step{border-bottom:1px solid rgba(255,255,255,.13)}
+  }
+  @media (max-width:560px){
+    .word{font-size:14px;letter-spacing:.15em;white-space:nowrap}
+    .tagline{font-size:9px;letter-spacing:.16em;white-space:nowrap}
+    .simflag{padding:6px 10px;font-size:9.5px;letter-spacing:.06em;gap:6px}
+    .top{gap:8px}
+    .brand{gap:9px}
+    .mono{width:30px;height:30px;flex-basis:30px}
+  }
+  @media (max-width:900px){
+    .shell{padding:16px 16px 24px}
+    h1{font-size:26px}
+    .stats{grid-template-columns:1fr 1fr}
+    .head .right{margin-left:0;width:100%;padding-bottom:0}
+    .band{grid-template-columns:1fr}
+    .band .lead,.band .step{border-right:0}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{padding:14px 16px;border-bottom:1px solid var(--line-soft)}
+    tbody td{padding:4px 0;border:0}
+    tbody tr:last-child{border-bottom:0}
+    .waiting,.next{max-width:none}
+    .tabs .count{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="top">
+    <div class="brand">
+      <svg class="mono" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M3 32V8l11 14V8" fill="none" stroke="#26324e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M22 32V8l11 14V8" fill="none" stroke="#6f9717" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="word">NICOL &amp; NICOL</div>
+        <div class="tagline">Accounting · Tax · Advice</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="simflag"><i></i>Simulated data · internal review</span>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>Open requests — what each one is waiting on, and who owns the next step</h1>
+      <p>Every open accounting, tax and advice request for the week in one view. Each line names the one thing blocking it, the person who moves it next, and the file where the work already lives.</p>
+    </div>
+    <div class="right">
+      <span class="btn ghost">As at Tue 8:40am</span>
+      <span class="btn primary">Draft 11 client chases</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>31</b><span>Open requests across the firm</span></div>
+    <div class="stat wait"><b>11</b><span>Waiting on information from a client</span></div>
+    <div class="stat rev"><b>5</b><span>Ready for a partner check</span></div>
+    <div class="stat att"><b>3</b><span>Past the date we promised</span></div>
+  </div>
+
+  <div class="band">
+    <div class="lead">
+      <h2>One record, one owner</h2>
+      <p>Nothing is typed in twice. A request is entered once, where the work actually happens, and this screen reads it back — it is a view of the work, not another inbox to keep tidy.</p>
+    </div>
+    <div class="step"><span class="n">01</span><div><b>Captured once</b><span>At the counter, on the phone or in the client portal — straight into the client file.</span></div></div>
+    <div class="step"><span class="n">02</span><div><b>Owner named</b><span>Every request carries the person who moves it next, not a queue.</span></div></div>
+    <div class="step"><span class="n">03</span><div><b>Read here, changed there</b><span>Opening a line takes you to the file. Updates happen in the one system that holds it.</span></div></div>
+  </div>
+
+  <div class="tabs">
+    <span class="tab on">All requests · 31</span>
+    <span class="tab">Accounting &amp; tax · 19</span>
+    <span class="tab">Business advisory · 6</span>
+    <span class="tab">Advice &amp; lending · 6</span>
+    <span class="tab">Needs a partner · 5</span>
+    <span class="count">Fictional clients and team · no Xero, ATO, Class, DocuSign or mailbox connected</span>
+  </div>
+
+  <div class="panel">
+    <div class="approve">
+      <span class="dot">✓</span>
+      <span><b>11 chases drafted</b> for the requests waiting longest on clients — Brightwater Pty Ltd, Marlow Family Trust, Lindqvist family and 8 more.</span>
+      <span class="go">Review the drafts</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Client / request</th>
+          <th style="width:11%">Type</th>
+          <th style="width:26%">What it’s waiting on</th>
+          <th style="width:22%">Next step &amp; owner</th>
+          <th style="width:22%">Lives in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="client">Brightwater Pty Ltd</div><div class="entity">Director + company · June year end</div></td>
+          <td><span class="kind acc">Accounting</span></td>
+          <td class="waiting">Q2 BAS is prepared and reconciled against the bank feeds.<small>Nothing missing — it just needs a partner’s eyes before it goes out.</small></td>
+          <td><div class="next">Partner review, then send for the director’s signature.<div class="owner"><span class="av">SP</span><span class="who"><b>Simone Pearce</b><span>Partner, accounting</span></span></div><span class="flag rev"><i></i>Ready to review</span></div></td>
+          <td class="where"><b>Client file · Xero</b><span>BAS working papers</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Marlow Family Trust</div><div class="entity">Trust · two beneficiaries</div></td>
+          <td><span class="kind tax">Tax</span></td>
+          <td class="waiting">Trust return is held waiting on the 2025 distribution minutes, requested twice through the portal.<small>Chase drafted · send Friday if nothing arrives</small></td>
+          <td><div class="next">Release the return once the signed minutes land.<div class="owner"><span class="av">PN</span><span class="who"><b>Priya Nair</b><span>Senior accountant</span></span></div><span class="flag wait"><i></i>Waiting 9 days</span></div></td>
+          <td class="where"><b>Client file · portal</b><span>Document request open</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Delaney Engineering</div><div class="entity">Company · FBT year</div></td>
+          <td><span class="kind tax">Tax</span></td>
+          <td class="waiting">FBT return needs the February and March logbook pages for two utes.<small>Client says the logbooks are in the glovebox</small></td>
+          <td><div class="next">Book the return once logbooks are in; hold the vehicle exemption claim.<div class="owner"><span class="av">DS</span><span class="who"><b>Daniel Shi</b><span>Accountant</span></span></div><span class="flag wait"><i></i>Waiting 4 days</span></div></td>
+          <td class="where"><b>Client file · Xero</b><span>FBT schedule</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Hartley &amp; Co Trust</div><div class="entity">Partnership distribution · sale of shares</div></td>
+          <td><span class="kind tax">Tax</span></td>
+          <td class="waiting">CGT position needs a decision: apply the small business concessions or structure the rollover.<small>Partner call booked for Thursday 10:00</small></td>
+          <td><div class="next">Decide the treatment, then the calculation goes to the client.<div class="owner"><span class="av">AN</span><span class="who"><b>Adam Nicol</b><span>Partner, tax</span></span></div><span class="flag att"><i></i>Needs a decision</span></div></td>
+          <td class="where"><b>Advice file · tax</b><span>CGT memo v2</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Okafor Holdings</div><div class="entity">Company · financial statements</div></td>
+          <td><span class="kind acc">Accounting</span></td>
+          <td class="waiting">Signed depreciation schedule from the director before the statements can be finalised.<small>Sent Tuesday with an e-sign link</small></td>
+          <td><div class="next">Finalise the statements the day the signature returns.<div class="owner"><span class="av">SW</span><span class="who"><b>Sarah Whitcombe</b><span>Manager, accounting</span></span></div><span class="flag wait"><i></i>Waiting 3 days</span></div></td>
+          <td class="where"><b>Client file · DocuSign</b><span>Signature request</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Petrova Family SMSF</div><div class="entity">Self-managed fund · auditor query</div></td>
+          <td><span class="kind acc">Accounting</span></td>
+          <td class="waiting">Auditor has queried an in-specie share transfer; the response is drafted but needs the fund’s acquisition records.<small>Records requested from the trustee</small></td>
+          <td><div class="next">Send the response once the acquisition statement arrives.<div class="owner"><span class="av">JM</span><span class="who"><b>Jake Moreland</b><span>SMSF accountant</span></span></div><span class="flag att"><i></i>Needs attention</span></div></td>
+          <td class="where"><b>Fund file · Class</b><span>Auditor query 2026-04</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Nguyen Super Fund</div><div class="entity">Two-member fund · pension phase</div></td>
+          <td><span class="kind acc">Accounting</span></td>
+          <td class="waiting">Pension commencement paperwork is complete and out for trustee signature.</td>
+          <td><div class="next">Process the pension once both trustees sign.<div class="owner"><span class="av">OD</span><span class="who"><b>Operations desk</b><span>Administration</span></span></div><span class="flag ok"><i></i>On track</span></div></td>
+          <td class="where"><b>Fund file · Class</b><span>Pension commencement</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Whitlock Family Group</div><div class="entity">Four related entities · payroll</div></td>
+          <td><span class="kind acc">Accounting</span></td>
+          <td class="waiting">Super clearing house file for the quarter hasn’t been reconciled against payroll.</td>
+          <td><div class="next">Reconcile, then confirm the super guarantee lodgement date.<div class="owner"><span class="av">PN</span><span class="who"><b>Priya Nair</b><span>Senior accountant</span></span></div><span class="flag wait"><i></i>Due in 6 days</span></div></td>
+          <td class="where"><b>Payroll file · Xero</b><span>Q2 super reconciliation</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Brightwater Pty Ltd</div><div class="entity">Group structure · advisory engagement</div></td>
+          <td><span class="kind adv">Advisory</span></td>
+          <td class="waiting">Restructure paper is written; two of the three options need a partner’s view before the client meeting.<small>Meeting booked Thursday 2:00</small></td>
+          <td><div class="next">Choose the recommended option and give the client one clear path.<div class="owner"><span class="av">AN</span><span class="who"><b>Adam Nicol</b><span>Partner, advisory</span></span></div><span class="flag rev"><i></i>Ready to review</span></div></td>
+          <td class="where"><b>Advice file · advisory</b><span>Structure options v3</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Calder &amp; Sons</div><div class="entity">Trading trust · cash-flow forecast</div></td>
+          <td><span class="kind adv">Advisory</span></td>
+          <td class="waiting">Forecast is modelled; three months of bank feed access still isn’t granted on the client’s accounts.</td>
+          <td><div class="next">Grant feed access, then re-run the 13-week forecast.<div class="owner"><span class="av">DS</span><span class="who"><b>Daniel Shi</b><span>Accountant</span></span></div><span class="flag wait"><i></i>Waiting 7 days</span></div></td>
+          <td class="where"><b>Client file · Xero</b><span>13-week cash model</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Lindqvist family</div><div class="entity">Personal · retirement planning</div></td>
+          <td><span class="kind adv">Advice</span></td>
+          <td class="waiting">Statement of advice is with paraplanning; it needs an adviser check before the family is booked in.<small>Paraplanning due back Wednesday</small></td>
+          <td><div class="next">Adviser review, then book the presentation meeting.<div class="owner"><span class="av">EW</span><span class="who"><b>Elise Warren</b><span>Financial adviser</span></span></div><span class="flag ok"><i></i>On track</span></div></td>
+          <td class="where"><b>Advice file · planning</b><span>SOA draft</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Ferraro Family Trust</div><div class="entity">Investment property · refinance</div></td>
+          <td><span class="kind adv">Lending</span></td>
+          <td class="waiting">Two lenders have priced the refinance; the client hasn’t chosen between the fixed and variable split.</td>
+          <td><div class="next">Client decision, then lodge the application.<div class="owner"><span class="av">SW</span><span class="who"><b>Sarah Whitcombe</b><span>Manager, lending support</span></span></div><span class="flag wait"><i></i>Waiting 5 days</span></div></td>
+          <td class="where"><b>Lending file · broker CRM</b><span>Refinance comparison</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <span><b>Simulated data.</b> Every client, entity, request, date and team member on this screen is fictional. Nothing here reflects a real Nicol &amp; Nicol client or staff member.</span>
+    <span>Internal review build for an accounting, tax and advice firm — design reference nicol.com.au. No Xero, ATO, Class, DocuSign, broker CRM or mailbox is connected, and nothing is sent from this screen.</span>
+    <span>View of the work, not a second system: requests are entered once in the file that holds them.</span>
+  </div>
+
+</div>
+</body>
+</html>
