@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Whittle &amp; Associates · Family group file (simulated) · Agent Hatchers</title>
+<meta name="description" content="Internal review concept for Whittle & Associates: one screen of a fictional family group showing each entity, the document each one is waiting on, and the person to ask next — with an engagement-team approval step before any follow-up. All families, entities, documents and people are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#23422f; --green-mid:#548766; --green-deep:#1c2d22; --green-soft:#e7efe9;
+    --cream:#fffcf7; --cream-2:#f5f1e9; --card:#fffdfa;
+    --ink:#23261f; --muted:#6f7168; --line:#e5e0d4;
+    --amber:#8a5a12; --amber-bg:#fbf1dc;
+    --clay:#9a3d2c; --clay-bg:#fbe9e3;
+    --blue:#33566e; --blue-bg:#e9eff3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .shell{max-width:1500px;margin:0 auto;padding:22px 40px 30px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .lock{display:flex;align-items:center;gap:13px}
+  .mark{width:40px;height:40px;border-radius:9px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:none;border:1px solid var(--green-deep)}
+  .mark i{display:block}
+  .mark .a{background:var(--green)} .mark .b{background:var(--cream)} .mark .c{background:var(--cream)} .mark .d{background:var(--green)}
+  .word{font-family:'Instrument Serif',Georgia,serif;font-size:23px;letter-spacing:.3px;line-height:1}
+  .word em{font-style:normal;color:var(--green-mid)}
+  .sub{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+  .top .spacer{flex:1}
+  .simflag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.03em}
+  .simflag i{width:8px;height:8px;border-radius:50%;background:var(--green-mid)}
+
+  /* heading */
+  .head{display:flex;align-items:flex-end;gap:26px;margin:22px 0 15px;flex-wrap:wrap}
+  h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;margin:0;letter-spacing:-.2px;color:var(--green-deep)}
+  h1 em{font-style:italic;color:var(--green-mid)}
+  .head p{margin:9px 0 0;color:var(--muted);font-size:14.5px;max-width:660px;line-height:1.5}
+  .head .right{margin-left:auto;display:flex;gap:10px}
+  .btn{font:600 13px Inter,sans-serif;border-radius:10px;padding:10px 15px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:default}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 17px}
+  .stat b{display:block;font-family:'Instrument Serif',Georgia,serif;font-size:28px;font-weight:400;line-height:1.05;color:var(--green-deep)}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.4}
+  .stat.att b{color:var(--clay)} .stat.wait b{color:var(--amber)}
+
+  /* approval banner */
+  .approve{display:flex;align-items:center;gap:15px;background:var(--green-soft);border:1px solid #cfe0d4;border-left:4px solid var(--green-mid);border-radius:13px;padding:14px 20px;margin-bottom:16px;flex-wrap:wrap}
+  .approve .seal{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center;flex:none}
+  .approve .seal svg{width:18px;height:18px}
+  .approve .txt{font-size:13.5px;line-height:1.5;color:#2f4636;max-width:900px}
+  .approve .txt b{color:var(--green-deep)}
+  .approve .stage{margin-left:auto;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green-mid);background:#fff;border:1px solid #cfe0d4;border-radius:999px;padding:7px 13px;white-space:nowrap}
+
+  /* toolbar */
+  .tabs{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{font:600 13px Inter,sans-serif;color:#4d4f47;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .tab.on{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+  .tabs .count{color:var(--muted);font-size:12.5px;margin-left:auto}
+
+  /* table */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{font:600 11.5px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);background:#f7f3ea;white-space:nowrap}
+  tbody td{padding:13px 16px;border-bottom:1px solid #efeadd;vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  .ent{font-weight:600;font-size:14.5px}
+  .entity{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .svc{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;border-radius:8px;padding:6px 10px;white-space:nowrap}
+  .svc.tax{background:var(--green-soft);color:var(--green-deep)}
+  .svc.smsf{background:var(--blue-bg);color:var(--blue)}
+  .svc.est{background:#f1ece3;color:#6b5637}
+  .missing{font-size:13.5px;line-height:1.45;max-width:390px}
+  .missing small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  .owner{display:flex;align-items:center;gap:9px;font-size:13.5px;white-space:nowrap}
+  .owner .who{display:flex;flex-direction:column}
+  .owner .role{color:var(--muted);font-size:11.5px;margin-top:1px}
+  .av{width:28px;height:28px;border-radius:50%;background:var(--cream-2);border:1px solid var(--line);display:grid;place-items:center;font:600 11px Inter,sans-serif;color:#5c5a4c;flex:none}
+  .flag{display:inline-flex;align-items:center;gap:7px;font:600 12.5px Inter,sans-serif;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .flag i{width:7px;height:7px;border-radius:50%}
+  .flag.att{background:var(--clay-bg);color:var(--clay)} .flag.att i{background:var(--clay)}
+  .flag.wait{background:var(--amber-bg);color:var(--amber)} .flag.wait i{background:#c98a2a}
+  .flag.ok{background:var(--green-soft);color:var(--green-deep)} .flag.ok i{background:var(--green-mid)}
+  .flag.rev{background:#eef1f3;color:#41525c} .flag.rev i{background:#5c7684}
+
+  .foot{margin:18px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;display:flex;gap:22px;flex-wrap:wrap}
+  .foot b{color:#4b4c42;font-weight:600}
+
+  @media(max-width:900px){
+    .shell{padding:16px 16px 24px}
+    .stats{grid-template-columns:1fr 1fr}
+    h1{font-size:26px}
+    .head .right{margin-left:0}
+    .approve .stage{margin-left:0}
+    .panel{overflow-x:auto}
+    table{min-width:820px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="top">
+    <div class="lock">
+      <span class="mark" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
+      <div>
+        <div class="word">Whittle <em>&amp;</em> Associates</div>
+        <div class="sub">Accounting · Tax · Estate planning</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="simflag"><i></i>Simulated data · internal review</span>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>The family group — what’s outstanding, <em>who to ask next</em></h1>
+      <p>One view of a family group’s entities: what each one is still waiting on, and the person to ask next. Every follow-up is drafted for the engagement team to approve before anything is sent. A concept, shown with a fictional family — not a live workflow.</p>
+    </div>
+    <div class="right">
+      <span class="btn">Last updated 8:42am</span>
+      <span class="btn primary">Draft the follow-ups</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Entities in the Whitmore family group</span></div>
+    <div class="stat wait"><b>5</b><span>Documents still outstanding</span></div>
+    <div class="stat att"><b>2</b><span>Needing a decision this week</span></div>
+    <div class="stat"><b>3</b><span>Follow-ups ready for team approval</span></div>
+  </div>
+
+  <div class="approve">
+    <span class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3Z"/></svg>
+    </span>
+    <span class="txt"><b>Nothing leaves the firm on its own.</b> Three follow-ups are drafted and waiting for the engagement team to review and approve. No reminder, request or email goes to the family until a person signs it off.</span>
+    <span class="stage">Team approval required</span>
+  </div>
+
+  <div class="tabs">
+    <span class="tab on">All entities · 4</span>
+    <span class="tab">Trust &amp; tax · 2</span>
+    <span class="tab">SMSF · 1</span>
+    <span class="tab">Individual · 1</span>
+    <span class="count">Fictional family · no ATO, registry, accounting ledger or mailbox connected</span>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Family / entity</th>
+          <th style="width:13%">Service</th>
+          <th style="width:32%">Outstanding document</th>
+          <th style="width:22%">Person to ask next</th>
+          <th style="width:14%">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="ent">Whitmore Family Trust</div><div class="entity">Discretionary trust · income year 2026</div></td>
+          <td><span class="svc tax">Trust &amp; tax</span></td>
+          <td class="missing">Trustee distribution resolution for the year has not been signed.<small>Draft prepared and sent to the trustee · awaiting signature</small></td>
+          <td><div class="owner"><span class="av">HM</span><span class="who">Helen Whitmore<span class="role">Trustee · family contact</span></span></div></td>
+          <td><span class="flag wait"><i></i>Waiting 9 days</span></td>
+        </tr>
+        <tr>
+          <td><div class="ent">Whitmore Holdings Pty Ltd</div><div class="entity">Investment company · dividend income</div></td>
+          <td><span class="svc tax">Company &amp; tax</span></td>
+          <td class="missing">Dividend statements for two holdings are still missing from the year’s records.<small>Requested from the broker · reminder ready for approval</small></td>
+          <td><div class="owner"><span class="av">JR</span><span class="who">Jordan Reece<span class="role">Senior accountant</span></span></div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+        <tr>
+          <td><div class="ent">Whitmore Super Fund</div><div class="entity">Two-member self-managed super fund</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Member contribution statements for both members have not come through.<small>Auditor waiting on the same two months of bank statements</small></td>
+          <td><div class="owner"><span class="av">PN</span><span class="who">Priya Nair<span class="role">SMSF client manager</span></span></div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+        <tr>
+          <td><div class="ent">David &amp; Helen Whitmore</div><div class="entity">Individual returns · household</div></td>
+          <td><span class="svc est">Individual tax</span></td>
+          <td class="missing">Rental-property income and expenses for the year are outstanding.<small>Agent statement requested · not yet provided</small></td>
+          <td><div class="owner"><span class="av">DS</span><span class="who">Daniel Shi<span class="role">Tax manager</span></span></div></td>
+          <td><span class="flag wait"><i></i>Waiting 5 days</span></td>
+        </tr>
+        <tr>
+          <td><div class="ent">Whitmore Family Trust</div><div class="entity">Deed amendment raised in October</div></td>
+          <td><span class="svc est">Estate planning</span></td>
+          <td class="missing">Decision on whether to proceed with the trust-deed amendment; the draft is complete.<small>Position prepared · needs a partner decision</small></td>
+          <td><div class="owner"><span class="av">RW</span><span class="who">Engagement partner<span class="role">Decision owner</span></span></div></td>
+          <td><span class="flag rev"><i></i>Ready to review</span></td>
+        </tr>
+        <tr>
+          <td><div class="ent">Whitmore Super Fund</div><div class="entity">Prior-year auditor query</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Original valuation for the 2024 in-specie share transfer still can’t be located.<small>Response drafted · blocked on the fund’s records</small></td>
+          <td><div class="owner"><span class="av">JR</span><span class="who">Jordan Reece<span class="role">Senior accountant</span></span></div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <span><b>Simulated data.</b> Every family, entity, document, person and date on this screen is fictional — including the family name and the engagement-team names.</span>
+    <span>Concept only. This is not Whittle &amp; Associates’ current workflow; it shows how a family group’s outstanding documents and next steps could sit in one view, with an engagement-team approval step before any follow-up. No ATO, registry, ledger or mailbox is connected, and nothing is sent from here.</span>
+  </div>
+
+</div>
+</body>
+</html>

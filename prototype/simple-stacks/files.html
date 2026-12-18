@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Simple Stacks · Client files (simulated) · Agent Hatchers</title>
+<meta name="description" content="Internal review concept for Simple Stacks: one screen of SMSF administration and ATO correspondence files showing what is missing, who is handling it and what needs attention. All clients, files and activity are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --taupe:#947d62; --taupe-deep:#7a654e; --cream:#f6f3ee; --cream-2:#efe9e0;
+    --ink:#1b1b1b; --muted:#6d6a6a; --line:#e2dbd0; --card:#fffdfa;
+    --green:#2f6b4f; --green-bg:#e7f0ea; --amber:#8a5a12; --amber-bg:#fbf0dc;
+    --clay:#a2412f; --clay-bg:#fbe9e4; --blue:#365a74; --blue-bg:#e8eef3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* page shell */
+  .shell{max-width:1520px;margin:0 auto;padding:22px 38px 26px}
+  .top{display:flex;align-items:center;gap:18px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+  .lock{display:flex;align-items:center;gap:12px}
+  .mark{width:34px;height:34px;border-radius:50%;background:radial-gradient(120% 120% at 30% 20%,#b39b7f 0%,#947d62 55%,#7a654e 100%);display:grid;place-items:center}
+  .mark svg{width:17px;height:17px}
+  .word{font-family:Jost,sans-serif;font-weight:700;font-size:20px;letter-spacing:.2px}
+  .word em{font-style:normal;color:var(--taupe)}
+  .sub{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:1px}
+  .top .spacer{flex:1}
+  .simflag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.04em}
+  .simflag i{width:8px;height:8px;border-radius:50%;background:var(--taupe)}
+
+  /* heading */
+  .head{display:flex;align-items:flex-end;gap:24px;margin:20px 0 16px;flex-wrap:wrap}
+  h1{font-family:Jost,sans-serif;font-weight:600;font-size:31px;line-height:1.1;margin:0;letter-spacing:-.2px}
+  .head p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:640px}
+  .head .right{margin-left:auto;display:flex;gap:10px}
+  .btn{font:600 13px Inter,sans-serif;border-radius:10px;padding:10px 15px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:default}
+  .btn.primary{background:var(--taupe);border-color:var(--taupe);color:#fff}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 16px}
+  .stat b{display:block;font-family:Jost,sans-serif;font-size:25px;font-weight:600;line-height:1.1}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+  .stat.attention b{color:var(--clay)}
+  .stat.waiting b{color:var(--amber)}
+
+  /* toolbar */
+  .tabs{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{font:600 13px Inter,sans-serif;color:#4a4643;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tabs .count{color:var(--muted);font-size:12.5px;margin-left:auto}
+
+  /* table */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .approve{display:flex;align-items:center;gap:12px;padding:11px 18px;background:linear-gradient(90deg,#f7f2e8,#fbf8f2);border-bottom:1px solid var(--line);font-size:13.5px}
+  .approve .dot{width:26px;height:26px;border-radius:8px;background:var(--taupe);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+  .approve b{font-weight:600}
+  .approve .go{margin-left:auto;font:600 12.5px Inter,sans-serif;color:var(--taupe-deep);border:1px solid #e0d5c4;background:#fff;border-radius:9px;padding:7px 12px}
+  table{width:100%;border-collapse:collapse}
+  thead th{font:600 11.5px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);background:#fbf8f3;white-space:nowrap}
+  tbody td{padding:11.5px 16px;border-bottom:1px solid #eee7dc;vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  .client{font-weight:600;font-size:14.5px}
+  .entity{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .svc{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;border-radius:8px;padding:6px 10px;white-space:nowrap}
+  .svc.smsf{background:var(--blue-bg);color:var(--blue)}
+  .svc.ato{background:#f1ece3;color:#6b5637}
+  .missing{font-size:13.5px;line-height:1.45;max-width:430px}
+  .missing small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .owner{display:flex;align-items:center;gap:9px;font-size:13.5px;white-space:nowrap}
+  .av{width:27px;height:27px;border-radius:50%;background:var(--cream-2);border:1px solid var(--line);display:grid;place-items:center;font:600 11px Inter,sans-serif;color:#5c5347}
+  .flag{display:inline-flex;align-items:center;gap:7px;font:600 12.5px Inter,sans-serif;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .flag i{width:7px;height:7px;border-radius:50%}
+  .flag.att{background:var(--clay-bg);color:var(--clay)} .flag.att i{background:var(--clay)}
+  .flag.wait{background:var(--amber-bg);color:var(--amber)} .flag.wait i{background:#c98a2a}
+  .flag.ok{background:var(--green-bg);color:var(--green)} .flag.ok i{background:var(--green)}
+  .flag.rev{background:#eef1f3;color:#41525c} .flag.rev i{background:#5c7684}
+
+  .foot{margin:16px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;display:flex;gap:20px;flex-wrap:wrap}
+  .foot b{color:#48423a;font-weight:600}
+  .note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="top">
+    <div class="lock">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 4 7.5l8 4.5 8-4.5L12 3Z"/><path d="M4 12.5 12 17l8-4.5"/><path d="M4 17.2 12 21.7l8-4.5"/>
+        </svg>
+      </span>
+      <div>
+        <div class="word">Simple <em>Stacks</em></div>
+        <div class="sub">Accounting · Tax · SMSF</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="simflag"><i></i>Simulated data · internal review</span>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>Client files — what’s missing, who’s on it</h1>
+      <p>Every open SMSF administration and ATO correspondence file in one view, with the one thing each file is waiting on and the person who owns the next step.</p>
+    </div>
+    <div class="right">
+      <span class="btn">Last updated 8:42am</span>
+      <span class="btn primary">Draft 3 client reminders</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>24</b><span>Open files across SMSF and ATO work</span></div>
+    <div class="stat waiting"><b>7</b><span>Waiting on the client</span></div>
+    <div class="stat attention"><b>4</b><span>Need a partner decision this week</span></div>
+    <div class="stat"><b>6 days</b><span>Median time a file waits for one document</span></div>
+  </div>
+
+  <div class="tabs">
+    <span class="tab on">All files · 24</span>
+    <span class="tab">SMSF administration · 15</span>
+    <span class="tab">ATO correspondence · 9</span>
+    <span class="tab">Needs attention · 4</span>
+    <span class="count">Fictional clients · no ATO, Class Super, MYOB or mailbox connected</span>
+  </div>
+
+  <div class="panel">
+    <div class="approve">
+      <span class="dot">✓</span>
+      <span><b>3 reminders drafted</b> for the files waiting longest — Marlow Family Trust, Okafor Super Fund, Petrova Family SMSF.</span>
+      <span class="go">Review drafts</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Client / entity</th>
+          <th style="width:15%">Service</th>
+          <th style="width:34%">What’s missing</th>
+          <th style="width:17%">Who’s handling it</th>
+          <th style="width:14%">Attention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="client">Marlow Family Trust</div><div class="entity">Marlow Super Fund · SMSF</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Member contribution statement for the June quarter has not come through.<small>Reminder drafted · chase again Friday if no reply</small></td>
+          <td><div class="owner"><span class="av">PN</span>Priya Nair</div></td>
+          <td><span class="flag wait"><i></i>Waiting 14 days</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Brightwater Pty Ltd</div><div class="entity">Director + company return</div></td>
+          <td><span class="svc ato">ATO correspondence</span></td>
+          <td class="missing">ATO notice of amended assessment arrived Saturday; position needs a decision before it is answered.<small>Deadline to respond: 21 days from issue</small></td>
+          <td><div class="owner"><span class="av">DS</span>Daniel Shi</div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Nguyen Super Fund</div><div class="entity">Two-member SMSF</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Annual return can’t be lodged — auditor is waiting on bank statements for two months of the year.<small>Statements requested from the trustee twice</small></td>
+          <td><div class="owner"><span class="av">SW</span>Sarah Whitcombe</div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Hartley &amp; Co Trust</div><div class="entity">Partnership distribution</div></td>
+          <td><span class="svc ato">ATO correspondence</span></td>
+          <td class="missing">Payment plan instalment three is due; ATO confirmation of the arrangement hasn’t been received yet.</td>
+          <td><div class="owner"><span class="av">JM</span>Jake Moreland</div></td>
+          <td><span class="flag ok"><i></i>On track</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Okafor Super Fund</div><div class="entity">Pension phase · SMSF</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Pension commencement paperwork is ready but awaiting trustee signature before it can be processed.<small>Sent 2 days ago · e-signature link open</small></td>
+          <td><div class="owner"><span class="av">SP</span>Simone Pearce</div></td>
+          <td><span class="flag wait"><i></i>Waiting 2 days</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Delaney Engineering</div><div class="entity">Quarterly BAS · Q2</div></td>
+          <td><span class="svc ato">ATO correspondence</span></td>
+          <td class="missing">BAS draft is complete and reconciled; needs a partner check before it goes to the client.</td>
+          <td><div class="owner"><span class="av">DS</span>Daniel Shi</div></td>
+          <td><span class="flag rev"><i></i>Ready to review</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Petrova Family SMSF</div><div class="entity">In-specie transfer</div></td>
+          <td><span class="svc smsf">SMSF administration</span></td>
+          <td class="missing">Auditor query on an in-specie share transfer — the response is drafted and waiting on the fund’s records.</td>
+          <td><div class="owner"><span class="av">OD</span>Operations desk</div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+        <tr>
+          <td><div class="client">Whitlock Family Group</div><div class="entity">Four related entities</div></td>
+          <td><span class="svc ato">ATO correspondence</span></td>
+          <td class="missing">Client portal shows the notice received but not yet allocated to an owner inside the firm.</td>
+          <td><div class="owner"><span class="av">SW</span>Sarah Whitcombe</div></td>
+          <td><span class="flag att"><i></i>Needs attention</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <span><b>Simulated data.</b> Every client, entity, document and date on this screen is fictional.</span>
+    <span>Internal review build for an accounting, tax and SMSF firm — no ATO, Class Super, MYOB or mailbox is connected, and nothing is sent from here.</span>
+  </div>
+
+</div>
+</body>
+</html>

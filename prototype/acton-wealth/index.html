@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>ActOn Wealth · Agent Hatchers Prototype</title>
-  <meta name="description" content="An unlisted Agent Hatchers preview for ActOn Wealth, exploring AI agents for a boutique Melbourne financial planning firm — client reporting, compliance admin and advice operations. Demonstration only; no client systems, bookings or payments are connected.">
+  <meta name="description" content="An unlisted Agent Hatchers concept demo for ActOn Wealth: financial planning covering investments, insurance, lending, retirement, aged care advice, SMSF and mortgage broking. Internal review only, with simulated clients, files and activity; no live systems, client data, payments or emails are connected.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 </head>
 <body>
   <noscript>This experience requires JavaScript.</noscript>
-  <aside aria-label="Prototype notice" style="padding:12px 20px;background:#d9e3df;color:#193e3a;text-align:center;font:13px/1.5 Inter,sans-serif;">
-    <strong>ActOn Wealth concept preview</strong> · Sample activity and integrations only. No client systems, bookings or payments are connected.
+  <aside aria-label="Prototype notice" style="padding:12px 20px;background:#e4eef7;color:#163a58;text-align:center;font:13px/1.5 Inter,sans-serif;">
+    <strong>ActOn Wealth concept demo</strong> · Boutique financial planning · Internal review build with simulated clients, files and activity. No live systems, client data, payments or emails are connected. <a href="advice-desk.html" style="color:inherit;font-weight:700;text-decoration:underline">Open the advice-desk screen &rarr;</a>
   </aside>
   <div id="prototype-app"></div>
   <script>
@@ -23,7 +23,9 @@
       company: "ActOn Wealth",
       industry: "professional-services",
       industryLabel: "Boutique financial planning",
-      recommendedAgents: ["operations", "documents", "invoices", "sales", "support", "marketing"]
+      recommendedAgents: ["support", "documents", "operations", "sales", "invoices"],
+      saveSessions: false,
+      signupUrl: "/"
     };
   </script>
   <script src="../app.js?v=109"></script>
