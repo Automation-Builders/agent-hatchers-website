@@ -491,7 +491,7 @@ We do not promise an app before checking it. If it matters for your decision to 
 title: Approvals
 summary: How your agent asks before it acts, and how you answer.
 level: Everyday
-updated: 2026-12-16
+updated: 2026-12-18
 editions: public customer staff
 ---
 
@@ -510,7 +510,7 @@ An agent sometimes runs a command on its own computer, for example to install a 
 
 In the chat of anyone outside the Owner side, the agent refuses the command at once and says so.
 
-Some actions cannot be approved at all. See [Built-in safeguards](learn:safeguards).
+Some actions are refused, or always stop for a person, whatever a skill says. See [Built-in safeguards](learn:safeguards).
 
 ## Decide what should need approval
 
@@ -624,7 +624,7 @@ Support arranges a handover. It is not a download button.
 title: Connect an app
 summary: Give an agent access to the software you already use.
 level: Everyday
-updated: 2026-12-16
+updated: 2026-12-18
 editions: public customer staff
 ---
 
@@ -650,7 +650,7 @@ Anyone who may use that agent can ask it to act with that account, including rea
 
 ## Email: drafts first
 
-A new Outlook connection starts on **Can send**. To keep a person in the loop, the Owner side switches it to **Drafts only** on the agent's **Integrations** tab, under Outlook's name: the agent writes the email and leaves it in Drafts for you to send. Gmail is read-only for now, so there is nothing to switch.
+A new Outlook connection starts on **Drafts only**: the agent writes the email and leaves it in Drafts for you to send. Once you trust it, the Owner side switches it to **Can send** on the agent's **Integrations** tab, under Outlook's name. A connection you already had keeps its mode. Gmail is read-only for now, so there is nothing to switch.
 
 ## The app I need is not listed
 
@@ -777,7 +777,7 @@ Your box accepts no connections from the internet; it reaches your systems by ca
 title: Common questions
 summary: Short answers to what people ask most, with a link to the full page.
 level: Basics
-updated: 2026-12-16
+updated: 2026-12-18
 editions: public customer staff
 ---
 
@@ -827,7 +827,7 @@ editions: public customer staff
 **A:** Coming soon for customers. See [Slack and Teams](learn:slack-and-teams).
 
 **Q:** Can an agent send email by itself?
-**A:** With Gmail, no: it is read-only for now. With Outlook, yes, unless it is set to **Drafts only**; a new connection starts on **Can send**. See [Connect an app](learn:connect-an-app).
+**A:** With Gmail, no: it is read-only for now. With Outlook, only once the Owner side switches it to **Can send**: a new connection starts on **Drafts only**, and one you already had keeps its mode. See [Connect an app](learn:connect-an-app).
 
 ## Plan and practical
 
